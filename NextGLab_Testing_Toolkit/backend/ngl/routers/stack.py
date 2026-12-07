@@ -1,4 +1,4 @@
-"""Aggregated testbed node health for the console diagram."""
+"""Aggregated toolkit stack node health for the console diagram."""
 
 from __future__ import annotations
 
@@ -13,7 +13,7 @@ from ngl.config import get_settings
 from ngl.routers import testcases
 from ngl.routers.settings import read_llm_settings
 
-router = APIRouter(prefix="/testbed", tags=["testbed"])
+router = APIRouter(prefix="/stack", tags=["stack"])
 
 
 def _status(ok: bool | None, detail: str = "") -> dict[str, Any]:
@@ -38,7 +38,7 @@ def _model_status(configured: str, gateway_ok: bool | None, gateway_detail: str)
 
 
 @router.get("")
-async def get_testbed():
+async def get_stack():
     settings = get_settings()
     gen = gen_state.snapshot()
     faiss_on_disk = (settings.faiss_dir / "index.faiss").is_file() and (

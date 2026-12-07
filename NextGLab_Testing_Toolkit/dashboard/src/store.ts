@@ -46,7 +46,6 @@ export type LlmSettings = {
   effective?: { gen?: string; val?: string; agent?: string; fixer?: string }
 }
 
-/** FAISS / encoder settings (device lives here, not under LLM). */
 export type FaissSettings = {
   hf_repo: string
   embedding_model: string
@@ -60,7 +59,7 @@ export type FaissSettings = {
   loading?: boolean
 }
 
-export type TestbedNode = { status: string; detail: string }
+export type StackNode = { status: string; detail: string }
 
 export type ProposedFix = {
   step: number
@@ -69,7 +68,6 @@ export type ProposedFix = {
   rationale: string
 }
 
-/** One Val-LLM compare point for the live progress chart (demo-style). */
 export type ValLivePoint = {
   step: number
   log_index: number
@@ -77,23 +75,32 @@ export type ValLivePoint = {
   confidence_score?: number
 }
 
-export type WorkspaceTab = 'library' | 'run' | 'trace' | 'logs' | 'sut' | 'settings'
+/** Experiment lifecycle shown in the Experiment block (not a workspace tab). */
+export type ExperimentStatus = 'setup' | 'running' | 'paused' | 'stopped' | 'completed' | 'failed'
+
+/** Top-level workspace tabs only — Experiment opens from a library case. */
+export type WorkspaceTab = 'library' | 'sut' | 'settings'
 
 type State = {
+  /** Validation experiment id (case + protocol log). */
   runId: string | null
+  /** Agent chat session id (separate from experiments). */
+  agentRunId: string | null
   messages: ChatMsg[]
   streaming: boolean
   statusLine: string
   checklist: ChecklistItem[]
   planMarkdown: string
   workspaceTab: WorkspaceTab
+  /** When true and on library tab, center shows Experiment for activeCaseId. */
+  experimentOpen: boolean
+  experimentStatus: ExperimentStatus
   testcases: TestCase[]
   activeCaseId: string | null
   apiOnline: boolean
   productName: string
   query: string
   stepsText: string
-  /** Draft steps from Gen-LLM before operator finalizes into the procedure. */
   draftSteps: string[]
   docs: RankedDoc[]
   runStage: RunStage
@@ -113,16 +120,27 @@ type State = {
   proposedFixes: ProposedFix[]
   llmSettings: LlmSettings | null
   faissSettings: FaissSettings | null
-  testbed: { nodes: Record<string, TestbedNode>; counts?: Record<string, number> } | null
+  stack: { nodes: Record<string, StackNode>; counts?: Record<string, number> } | null
   activity: string[]
+  logsDrawerOpen: boolean
+  valAbort: AbortController | null
+  /** 'pause' | 'cancel' — how the current abort was requested */
+  valAbortReason: 'pause' | 'cancel' | null
   set: (p: Partial<State>) => void
   appendMessage: (m: ChatMsg) => void
   patchLastAssistant: (content: string) => void
+  /** Open a library case and enter the Experiment block in setup. */
   loadCase: (id: string) => void
+  /** Return to library list (closes experiment view). */
+  backToLibrary: () => void
   pushActivity: (line: string) => void
   finalizeDraftSteps: () => void
   resetValLive: () => void
   appendValLivePoint: (p: ValLivePoint) => void
+  pauseValidation: () => void
+  cancelValidation: () => void
+  setAgentRunId: (id: string | null) => void
+  clearAgentChat: () => void
 }
 
 const uid = () => Math.random().toString(36).slice(2)
@@ -142,12 +160,15 @@ function stepsToText(steps: string[]): string {
 
 export const useStore = create<State>((set, get) => ({
   runId: localStorage.getItem('nextglab_run_id') || localStorage.getItem('ngl_run_id'),
+  agentRunId: localStorage.getItem('nextglab_agent_run_id'),
   messages: [],
   streaming: false,
   statusLine: 'idle',
   checklist: [],
   planMarkdown: '',
   workspaceTab: 'library',
+  experimentOpen: false,
+  experimentStatus: 'setup',
   testcases: [],
   activeCaseId: null,
   apiOnline: false,
@@ -173,8 +194,11 @@ export const useStore = create<State>((set, get) => ({
   proposedFixes: [],
   llmSettings: null,
   faissSettings: null,
-  testbed: null,
+  stack: null,
   activity: [],
+  logsDrawerOpen: false,
+  valAbort: null,
+  valAbortReason: null,
   set: (p) => set(p),
   appendMessage: (m) => set((s) => ({ messages: [...s.messages, m] })),
   patchLastAssistant: (content) =>
@@ -191,18 +215,21 @@ export const useStore = create<State>((set, get) => ({
   loadCase: (id) => {
     const tc = get().testcases.find((c) => c.id === id)
     if (!tc) return
+    if (get().valLiveRunning) {
+      get().pushActivity('Pause or Cancel the live experiment before opening another case')
+      return
+    }
     const stages = defaultStages()
     stages.author = 'done'
-    // Library cases already have the procedure — Gen-LLM is not used.
-    if (tc.steps.length) {
-      stages.generate = 'done'
-    }
+    if (tc.steps.length) stages.generate = 'done'
     set({
       activeCaseId: id,
       query: tc.query,
       stepsText: stepsToText(tc.steps),
       draftSteps: [],
-      workspaceTab: 'run',
+      workspaceTab: 'library',
+      experimentOpen: true,
+      experimentStatus: 'setup',
       runStage: tc.steps.length ? 'validate' : 'generate',
       runStages: stages,
       valResults: [],
@@ -213,12 +240,30 @@ export const useStore = create<State>((set, get) => ({
       valStatusText: '',
       valLastExplanation: '',
       valLiveRunning: false,
+      logsDrawerOpen: false,
+      logArtifactId: null,
+      logFileName: '',
+      logPath: '',
+      validationId: null,
+      debugId: null,
+      runId: null,
     })
     get().pushActivity(
       tc.steps.length
-        ? `Loaded library procedure: ${tc.title} (${tc.steps.length} steps)`
-        : `Opened draft case: ${tc.title} — use Gen-LLM to author steps`,
+        ? `Experiment setup · ${tc.title} (${tc.steps.length} steps)`
+        : `Experiment draft · ${tc.title} — Gen-LLM to author steps`,
     )
+  },
+  backToLibrary: () => {
+    if (get().valLiveRunning) {
+      get().pushActivity('Pause or Cancel before leaving the experiment')
+      return
+    }
+    set({
+      experimentOpen: false,
+      workspaceTab: 'library',
+      logsDrawerOpen: false,
+    })
   },
   pushActivity: (line) =>
     set((s) => ({
@@ -232,9 +277,11 @@ export const useStore = create<State>((set, get) => ({
       draftSteps: [],
       runStage: 'validate',
       runStages: { ...get().runStages, generate: 'done', author: 'done' },
-      workspaceTab: 'trace',
+      experimentOpen: true,
+      experimentStatus: 'setup',
+      workspaceTab: 'library',
     })
-    get().pushActivity(`Procedure finalized · ${draft.length} steps`)
+    get().pushActivity(`Procedure finalized · ${draft.length} steps — attach a protocol log, then Start`)
   },
   resetValLive: () =>
     set({
@@ -244,8 +291,61 @@ export const useStore = create<State>((set, get) => ({
       valLiveRunning: false,
       valResults: [],
     }),
-  appendValLivePoint: (p) =>
-    set((s) => ({ valLivePoints: [...s.valLivePoints, p] })),
+  appendValLivePoint: (p) => set((s) => ({ valLivePoints: [...s.valLivePoints, p] })),
+  pauseValidation: () => {
+    const ac = get().valAbort
+    set({ valAbortReason: 'pause' })
+    if (ac) {
+      try {
+        ac.abort()
+      } catch {
+        /* ignore */
+      }
+    }
+    set({
+      valAbort: null,
+      valLiveRunning: false,
+      experimentStatus: 'paused',
+      valStatusText: 'Paused',
+      runStages: { ...get().runStages, validate: 'pending' },
+    })
+    get().pushActivity('Experiment paused — prior experiments unlocked')
+  },
+  cancelValidation: () => {
+    const ac = get().valAbort
+    set({ valAbortReason: 'cancel' })
+    if (ac) {
+      try {
+        ac.abort()
+      } catch {
+        /* ignore */
+      }
+    }
+    set({
+      valAbort: null,
+      valLiveRunning: false,
+      experimentStatus: 'stopped',
+      valStatusText: 'Cancelled',
+      runStages: { ...get().runStages, validate: 'failed' },
+    })
+    get().pushActivity('Experiment cancelled')
+  },
+  setAgentRunId: (id) => {
+    if (id) localStorage.setItem('nextglab_agent_run_id', id)
+    else localStorage.removeItem('nextglab_agent_run_id')
+    set({ agentRunId: id })
+  },
+  clearAgentChat: () => {
+    localStorage.removeItem('nextglab_agent_run_id')
+    set({
+      agentRunId: null,
+      messages: [],
+      checklist: [],
+      planMarkdown: '',
+      statusLine: 'idle',
+      streaming: false,
+    })
+  },
 }))
 
 export { uid, stepsToText, defaultStages }

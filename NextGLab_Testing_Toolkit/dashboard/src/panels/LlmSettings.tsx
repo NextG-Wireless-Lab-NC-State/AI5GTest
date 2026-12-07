@@ -434,7 +434,7 @@ export function LlmSettings() {
                 />
                 <RoleEditor
                   title="Agent"
-                  hint="OpenCode conversational agent"
+                  hint="Conversational agent"
                   form={agent}
                   onChange={setAgent}
                   keySet={Boolean((llmSettings as any)?.agent?.api_key_set)}

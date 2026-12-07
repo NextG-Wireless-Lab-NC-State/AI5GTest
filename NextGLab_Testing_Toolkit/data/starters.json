@@ -1,4 +1,4 @@
 [
-  "Show the library procedure for the open case as from → message → to, then validate against my logs",
-  "Author a new case that is not in the library with Gen-LLM, save it, then debug unmatched steps on the SUT"
+  "I want to test an interface — what cases do we already have in the library that fit, and what can we run as an experiment now?",
+  "Walk the library for a good starting case, confirm with me, then open an experiment and validate once I attach a protocol log"
 ]

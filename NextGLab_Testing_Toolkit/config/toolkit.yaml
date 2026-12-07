@@ -40,9 +40,8 @@ llm:
   roles:
     generator: {}   # Gen-LLM
     validator: {}   # Val-LLM (+ Debug)
-    agent: {}       # OpenCode agent
+    agent: {}       # Conversational agent
     fixer: {}       # Autofix (inherits Val when empty)
-
 
 gen:
   hf_repo: prnshv/3gpp_RAG
@@ -50,7 +49,6 @@ gen:
   reranker_model: BAAI/bge-reranker-v2-m3
   retrieve_k: 100
   device: cpu   # cpu | cuda | cuda:0 | mps
-
 
 agent:
   name: nextglab-testing

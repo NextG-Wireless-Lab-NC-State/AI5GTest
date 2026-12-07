@@ -3,12 +3,14 @@ import { api } from '../api'
 import { useStore } from '../store'
 import type { TestCase } from '../types'
 
+/** Case catalog only — opening a case enters the Experiment block. */
 export function Library() {
-  const { testcases, activeCaseId, loadCase, set, pushActivity, apiOnline } = useStore()
+  const { testcases, activeCaseId, loadCase, set, pushActivity, apiOnline, valLiveRunning } =
+    useStore()
   const [adding, setAdding] = useState(false)
   const [title, setTitle] = useState('')
   const [category, setCategory] = useState('General')
-  const [query, setQuery] = useState('')
+  const [newQuery, setNewQuery] = useState('')
   const [error, setError] = useState('')
 
   async function refresh() {
@@ -24,26 +26,22 @@ export function Library() {
 
   async function create() {
     if (!title.trim()) return
-    const body = {
-      title: title.trim(),
-      category,
-      query,
-      steps: [],
-      tags: [],
-      status: 'draft',
-    }
     try {
-      const created = await api.createTestcase(body)
+      const created = await api.createTestcase({
+        title: title.trim(),
+        category,
+        query: newQuery,
+        steps: [],
+        tags: [],
+        status: 'draft',
+      })
       await refresh()
       const id = String(created.id || '')
-      pushActivity(`New draft case (Gen-LLM): ${title.trim()}`)
+      pushActivity(`New draft case: ${title.trim()}`)
       setAdding(false)
       setTitle('')
-      setQuery('')
-      if (id) {
-        // Empty library entry → Active Run Gen-LLM authoring path
-        useStore.getState().loadCase(id)
-      }
+      setNewQuery('')
+      if (id) loadCase(id)
     } catch (e: any) {
       alert(e?.message || e)
     }
@@ -63,11 +61,9 @@ export function Library() {
     <div className="h-full overflow-y-auto p-3 space-y-3">
       <div className="flex items-center justify-between gap-2">
         <div>
-          <div className="text-sm font-semibold text-slate-200">Test case library</div>
+          <div className="text-sm font-semibold text-slate-200">Test cases</div>
           <div className="text-xs text-slate-500">
-            Open an existing case to show its procedure. Add a draft to author with Gen-LLM.
-            {' · '}
-            {testcases.length} cases
+            Open a case to start an experiment · {testcases.length} in library
             {!apiOnline && ' · API offline'}
           </div>
         </div>
@@ -76,21 +72,21 @@ export function Library() {
             Refresh
           </button>
           <button className="btn text-xs" onClick={() => setAdding((v) => !v)} disabled={!apiOnline}>
-            Add case
+            Add
           </button>
         </div>
       </div>
 
       {error && <div className="text-xs text-status-err">{error}</div>}
+      {valLiveRunning && (
+        <div className="rounded border border-amber-500/30 bg-amber-950/20 px-3 py-2 text-xs text-amber-100">
+          An experiment is live — Pause or Cancel it before opening another case.
+        </div>
+      )}
 
       {adding && (
         <div className="rounded border border-console-border bg-console-bg p-3 space-y-2">
-          <input
-            className="input"
-            placeholder="Title"
-            value={title}
-            onChange={(e) => setTitle(e.target.value)}
-          />
+          <input className="input" placeholder="Title" value={title} onChange={(e) => setTitle(e.target.value)} />
           <input
             className="input"
             placeholder="Category"
@@ -98,22 +94,20 @@ export function Library() {
             onChange={(e) => setCategory(e.target.value)}
           />
           <textarea
-            className="input min-h-[70px]"
-            placeholder="Generation query for the agent"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            className="input min-h-[60px]"
+            placeholder="Gen-LLM query (drafts only)"
+            value={newQuery}
+            onChange={(e) => setNewQuery(e.target.value)}
           />
           <button className="btn" onClick={create} disabled={!title.trim()}>
-            Create
+            Create draft
           </button>
         </div>
       )}
 
       <div className="space-y-2">
         {!testcases.length && (
-          <p className="text-xs text-slate-600">
-            No cases loaded. Start the API and click Refresh, or add cases under data/testcases.
-          </p>
+          <p className="text-xs text-slate-600">No cases yet. Add a draft or drop JSON under data/testcases.</p>
         )}
         {testcases.map((tc) => (
           <div
@@ -125,24 +119,32 @@ export function Library() {
             }`}
           >
             <div className="flex items-start justify-between gap-2">
-              <div className="min-w-0">
+              <button
+                type="button"
+                className="min-w-0 flex-1 text-left"
+                onClick={() => loadCase(tc.id)}
+                disabled={valLiveRunning}
+              >
                 <div className="text-sm font-medium text-slate-200 truncate">{tc.title}</div>
                 <div className="mt-0.5 flex flex-wrap gap-1.5 text-[10px] font-mono text-slate-500">
                   <span className="chip">{tc.category}</span>
                   <span className="chip">{tc.status}</span>
                   <span>{tc.steps?.length || 0} steps</span>
-                  {tc.tags?.slice(0, 3).map((t) => (
-                    <span key={t} className="text-slate-600">
-                      #{t}
-                    </span>
-                  ))}
                 </div>
-              </div>
+              </button>
               <div className="flex gap-1 shrink-0">
-                <button className="btn-ghost text-xs" onClick={() => clone(tc.id)} disabled={!apiOnline}>
+                <button
+                  className="btn-ghost text-xs"
+                  onClick={() => clone(tc.id)}
+                  disabled={!apiOnline || valLiveRunning}
+                >
                   Clone
                 </button>
-                <button className="btn text-xs" onClick={() => loadCase(tc.id)}>
+                <button
+                  className="btn text-xs"
+                  onClick={() => loadCase(tc.id)}
+                  disabled={valLiveRunning}
+                >
                   Open
                 </button>
               </div>

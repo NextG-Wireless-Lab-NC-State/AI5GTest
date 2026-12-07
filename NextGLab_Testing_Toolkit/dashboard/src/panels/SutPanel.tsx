@@ -1,12 +1,28 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Loader2, RefreshCw, Save } from 'lucide-react'
 import { api } from '../api'
 import { useStore } from '../store'
 
+function isSampleCapture(path: string, name: string): boolean {
+  const p = `${path}/${name}`.toLowerCase()
+  return p.includes('sample') || p.includes('demo_') || p.includes('/demo')
+}
+
+function isNoiseFile(path: string): boolean {
+  const base = path.split(/[/\\]/).pop()?.toLowerCase() || ''
+  return base === 'readme.md' || base.startsWith('.')
+}
+
+/**
+ * SUT = the lab stack you are testing (CU/DU/gNB configs + packet dumps).
+ * Connect by pointing at that directory; captures feed Experiment validate.
+ */
 export function SutPanel() {
-  const { anomalies, stepsText, pushActivity } = useStore()
+  const { anomalies, stepsText, pushActivity, set, experimentOpen, activeCaseId } = useStore()
   const [info, setInfo] = useState<Record<string, unknown> | null>(null)
   const [tree, setTree] = useState<{ path: string; size: number; editable: boolean }[]>([])
+  const [captures, setCaptures] = useState<{ path: string; size: number; name: string }[]>([])
+  const [rootDraft, setRootDraft] = useState('')
   const [path, setPath] = useState('')
   const [content, setContent] = useState('')
   const [proposals, setProposals] = useState<Record<string, unknown>[]>([])
@@ -17,9 +33,15 @@ export function SutPanel() {
     setBusy('refresh')
     setError('')
     try {
-      const [i, t] = await Promise.all([api.getSut(), api.getSutTree(400)])
+      const [i, t, c] = await Promise.all([
+        api.getSut(),
+        api.getSutTree(400).catch(() => ({ items: [], count: 0 })),
+        api.listSutCaptures(100).catch(() => ({ items: [], count: 0 })),
+      ])
       setInfo(i)
-      setTree(t.items || [])
+      setRootDraft(String(i.root_configured || i.root || ''))
+      setTree((t.items || []).filter((f) => !isNoiseFile(f.path)))
+      setCaptures(c.items || [])
     } catch (e: any) {
       setError(e?.message || String(e))
     } finally {
@@ -30,6 +52,36 @@ export function SutPanel() {
   useEffect(() => {
     refresh()
   }, [refresh])
+
+  const realCaptures = useMemo(
+    () => captures.filter((c) => !isSampleCapture(c.path, c.name)),
+    [captures],
+  )
+  const sampleCaptures = useMemo(
+    () => captures.filter((c) => isSampleCapture(c.path, c.name)),
+    [captures],
+  )
+
+  async function connect() {
+    const root = rootDraft.trim()
+    if (!root) {
+      setError('Enter a path to your stack directory')
+      return
+    }
+    setBusy('connect')
+    setError('')
+    try {
+      const res = await api.putSutConnect({ root, enabled: true })
+      setInfo(res)
+      setRootDraft(String(res.root_configured || res.root || root))
+      pushActivity(`SUT connected · ${res.root}`)
+      await refresh()
+    } catch (e: any) {
+      setError(e?.message || String(e))
+    } finally {
+      setBusy(null)
+    }
+  }
 
   async function openFile(p: string) {
     setBusy('read')
@@ -60,7 +112,34 @@ export function SutPanel() {
     }
   }
 
-  async function remediate() {
+  async function importCapture(rel: string) {
+    setBusy('capture')
+    setError('')
+    try {
+      const res = await api.importSutCapture({ path: rel })
+      const art = (res.artifact || {}) as Record<string, string>
+      set({
+        logArtifactId: art.id || null,
+        logFileName: String(res.log_name || art.name || ''),
+        logPath: String(res.log_file || ''),
+        workspaceTab: 'library',
+        experimentOpen: true,
+      })
+      pushActivity(
+        `Packet capture attached · ${res.log_name || ''} · ${res.windows || 0} windows — open Experiment to validate`,
+      )
+    } catch (e: any) {
+      setError(e?.message || String(e))
+    } finally {
+      setBusy(null)
+    }
+  }
+
+  async function proposeFromAnomalies() {
+    if (!anomalies.length) {
+      setError('Run Debug on an experiment first — then propose config fixes from unmatched steps')
+      return
+    }
     const steps = stepsText
       .split('\n')
       .map((l) => l.trim())
@@ -70,10 +149,11 @@ export function SutPanel() {
         return m ? m[1].trim() : l
       })
     setBusy('remediate')
+    setError('')
     try {
       const res = await api.postSutRemediate({ steps, anomalies })
       setProposals((res.proposals as any) || [])
-      pushActivity(`SUT remediate: ${res.count || 0} proposals`)
+      pushActivity(`Proposed ${res.count || 0} SUT config fixes from Debug anomalies`)
       const firstPath = ((res.proposals as any) || []).find((p: any) => p.path)?.path
       if (firstPath) await openFile(String(firstPath))
     } catch (e: any) {
@@ -83,20 +163,21 @@ export function SutPanel() {
     }
   }
 
+  const connected = info?.connected === true
+  const rootLabel = String(info?.root || info?.root_configured || '')
+
   return (
     <div className="flex h-full min-h-0 flex-col">
-      <div className="flex items-center justify-between gap-2 border-b border-console-border px-3 py-2">
-        <div>
-          <div className="text-sm font-semibold text-slate-200">System under test</div>
-          <div className="text-[11px] text-slate-500 truncate max-w-[360px]">
-            {String(info?.root || '…')} · {info?.enabled === false ? 'disabled' : 'enabled'}
+      <div className="border-b border-console-border px-3 py-2 space-y-2">
+        <div className="flex items-start justify-between gap-2">
+          <div>
+            <div className="text-sm font-semibold text-slate-200">System under test</div>
+            <p className="mt-0.5 text-[11px] text-slate-500 max-w-xl">
+              Connect the folder for the stack you are testing (CU/DU/gNB configs + packet captures). Nothing
+              below appears until that path exists and Connect succeeds.
+            </p>
           </div>
-        </div>
-        <div className="flex gap-1.5">
-          <button className="btn-ghost text-xs" onClick={remediate} disabled={!!busy}>
-            From anomalies
-          </button>
-          <button className="btn-ghost" onClick={refresh} disabled={!!busy}>
+          <button className="btn-ghost shrink-0 p-1.5" onClick={refresh} disabled={!!busy} title="Refresh">
             {busy === 'refresh' ? (
               <Loader2 className="h-3.5 w-3.5 animate-spin" />
             ) : (
@@ -104,59 +185,177 @@ export function SutPanel() {
             )}
           </button>
         </div>
+
+        <div className="rounded border border-console-border bg-console-bg p-2.5 space-y-2">
+          <div className="flex flex-wrap items-center gap-2 text-[11px] font-mono text-slate-500">
+            <span className={`chip ${connected ? 'text-status-ok border-status-ok/30' : 'text-slate-500'}`}>
+              {connected ? 'connected' : 'not connected'}
+            </span>
+            {rootLabel ? (
+              <span className="truncate max-w-[min(100%,28rem)]" title={rootLabel}>
+                {rootLabel}
+              </span>
+            ) : (
+              <span>set a directory path, then Connect</span>
+            )}
+          </div>
+          <label className="block space-y-1">
+            <span className="text-[10px] uppercase tracking-wider text-slate-500">
+              Stack directory path
+            </span>
+            <div className="flex gap-2">
+              <input
+                className="input font-mono text-xs"
+                value={rootDraft}
+                onChange={(e) => setRootDraft(e.target.value)}
+                placeholder="e.g. ./sut  or  /path/to/your/oran-stack"
+              />
+              <button className="btn text-xs shrink-0" onClick={connect} disabled={!!busy || !rootDraft.trim()}>
+                {busy === 'connect' ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : null}
+                Connect
+              </button>
+            </div>
+          </label>
+          <p className="text-[10px] text-slate-600">
+            Point this at the folder that holds your stack configs (yaml/conf/scripts). Packet dumps for Val go
+            under that tree (or a <span className="font-mono">captures/</span> subfolder) as JSON windows
+            (ngap / f1ap / …).
+          </p>
+        </div>
       </div>
 
       {error && <div className="px-3 py-1 text-xs text-status-err">{error}</div>}
 
-      <div className="grid min-h-0 flex-1 grid-cols-1 md:grid-cols-[220px_1fr]">
-        <div className="min-h-0 overflow-y-auto border-r border-console-border">
-          {tree.map((f) => (
-            <button
-              key={f.path}
-              className={`block w-full truncate border-b border-console-border/40 px-2 py-1.5 text-left font-mono text-[10px] hover:bg-console-panel ${
-                path === f.path ? 'bg-sky-950/40 text-sky-300' : 'text-slate-400'
-              }`}
-              onClick={() => openFile(f.path)}
-              title={f.editable ? 'editable' : 'read-only'}
-            >
-              {f.editable ? '' : '🔒 '}
-              {f.path}
-            </button>
-          ))}
-          {!tree.length && <p className="p-2 text-xs text-slate-600">Empty SUT tree</p>}
+      {!connected ? (
+        <div className="flex-1 p-4 text-sm text-slate-500">
+          Connect a stack directory to browse packet captures and config files.
         </div>
-
-        <div className="flex min-h-0 flex-col p-2 gap-2">
-          {proposals.length > 0 && (
-            <div className="max-h-28 overflow-auto rounded border border-console-border bg-console-bg p-2 text-[11px] space-y-1">
-              {proposals.map((p, i) => (
-                <div key={i} className="text-slate-400">
-                  <span className="text-sky-400">{String(p.action)}</span> {String(p.path || '')} —{' '}
-                  {String(p.rationale || '').slice(0, 160)}
+      ) : (
+        <>
+          <div className="border-b border-console-border px-3 py-2 space-y-2">
+            <div className="text-xs font-semibold text-slate-300">Packet captures</div>
+            <p className="text-[11px] text-slate-500">
+              After you run the procedure on the stack, import a capture to attach it to the open experiment
+              {activeCaseId || experimentOpen ? '' : ' (open a library case first)'}.
+            </p>
+            {realCaptures.length > 0 && (
+              <div className="flex flex-wrap gap-1.5">
+                {realCaptures.map((c) => (
+                  <button
+                    key={c.path}
+                    className="btn-ghost text-[10px] font-mono"
+                    disabled={!!busy}
+                    onClick={() => importCapture(c.path)}
+                    title={c.path}
+                  >
+                    {busy === 'capture' ? <Loader2 className="h-3 w-3 animate-spin" /> : null}
+                    {c.name}
+                  </button>
+                ))}
+              </div>
+            )}
+            {!realCaptures.length && (
+              <p className="text-[11px] text-slate-600">
+                No live captures found yet. Drop protocol JSON under the connected stack path, then refresh.
+              </p>
+            )}
+            {sampleCaptures.length > 0 && (
+              <details className="text-[11px] text-slate-500">
+                <summary className="cursor-pointer text-slate-500 hover:text-slate-300">
+                  Sample dumps (try-out only · not your lab)
+                </summary>
+                <div className="mt-1.5 flex flex-wrap gap-1.5">
+                  {sampleCaptures.map((c) => (
+                    <button
+                      key={c.path}
+                      className="btn-ghost text-[10px] font-mono opacity-80"
+                      disabled={!!busy}
+                      onClick={() => importCapture(c.path)}
+                      title={c.path}
+                    >
+                      {c.name}
+                    </button>
+                  ))}
                 </div>
-              ))}
-            </div>
-          )}
-          <div className="flex items-center gap-2">
-            <input
-              className="input flex-1 font-mono text-xs"
-              value={path}
-              onChange={(e) => setPath(e.target.value)}
-              placeholder="relative path under SUT root"
-            />
-            <button className="btn text-xs" onClick={saveFile} disabled={!path || !!busy}>
-              {busy === 'save' ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Save className="h-3.5 w-3.5" />}
-              Save
+              </details>
+            )}
+          </div>
+
+          <div className="flex items-center justify-between gap-2 border-b border-console-border px-3 py-1.5">
+            <div className="text-xs font-semibold text-slate-300">Stack files</div>
+            <button
+              className="btn-ghost text-[10px]"
+              onClick={proposeFromAnomalies}
+              disabled={!!busy || !anomalies.length}
+              title={
+                anomalies.length
+                  ? 'Suggest config edits from Debug unmatched steps'
+                  : 'Run Debug on an experiment first'
+              }
+            >
+              {busy === 'remediate' ? <Loader2 className="h-3 w-3 animate-spin" /> : null}
+              Propose fixes from Debug
+              {anomalies.length ? ` (${anomalies.length})` : ''}
             </button>
           </div>
-          <textarea
-            className="input min-h-0 flex-1 font-mono text-[11px]"
-            value={content}
-            onChange={(e) => setContent(e.target.value)}
-            placeholder="Select a SUT file to edit remediations…"
-          />
-        </div>
-      </div>
+
+          <div className="grid min-h-0 flex-1 grid-cols-1 md:grid-cols-[220px_1fr]">
+            <div className="min-h-0 overflow-y-auto border-r border-console-border">
+              {tree.map((f) => (
+                <button
+                  key={f.path}
+                  className={`block w-full truncate border-b border-console-border/40 px-2 py-1.5 text-left font-mono text-[10px] hover:bg-console-panel ${
+                    path === f.path ? 'bg-sky-950/40 text-sky-300' : 'text-slate-400'
+                  }`}
+                  onClick={() => openFile(f.path)}
+                  title={f.editable ? 'editable' : 'read-only'}
+                >
+                  {f.editable ? '' : '🔒 '}
+                  {f.path}
+                </button>
+              ))}
+              {!tree.length && (
+                <p className="p-2 text-xs text-slate-600">No editable stack files yet under this path.</p>
+              )}
+            </div>
+
+            <div className="flex min-h-0 flex-col p-2 gap-2">
+              {proposals.length > 0 && (
+                <div className="max-h-28 overflow-auto rounded border border-console-border bg-console-bg p-2 text-[11px] space-y-1">
+                  {proposals.map((p, i) => (
+                    <div key={i} className="text-slate-400">
+                      <span className="text-sky-400">{String(p.action)}</span> {String(p.path || '')} —{' '}
+                      {String(p.rationale || '').slice(0, 160)}
+                    </div>
+                  ))}
+                </div>
+              )}
+              <div className="flex items-center gap-2">
+                <input
+                  className="input flex-1 font-mono text-xs"
+                  value={path}
+                  onChange={(e) => setPath(e.target.value)}
+                  placeholder="Config path under the connected stack…"
+                />
+                <button className="btn text-xs" onClick={saveFile} disabled={!path || !!busy}>
+                  {busy === 'save' ? (
+                    <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                  ) : (
+                    <Save className="h-3.5 w-3.5" />
+                  )}
+                  Save
+                </button>
+              </div>
+              <textarea
+                className="input min-h-0 flex-1 font-mono text-[11px]"
+                value={content}
+                onChange={(e) => setContent(e.target.value)}
+                placeholder="Select a stack config file to view or edit…"
+              />
+            </div>
+          </div>
+        </>
+      )}
     </div>
   )
 }

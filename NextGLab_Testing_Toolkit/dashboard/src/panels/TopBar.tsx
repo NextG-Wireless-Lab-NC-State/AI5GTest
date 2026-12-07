@@ -30,8 +30,8 @@ function Pill({
 }
 
 export function TopBar() {
-  const { runId, llmSettings, testbed, apiOnline, activeCaseId, productName } = useStore()
-  const nodes = testbed?.nodes || {}
+  const { runId, llmSettings, stack, apiOnline, activeCaseId, productName } = useStore()
+  const nodes = stack?.nodes || {}
   const eff = (llmSettings as any)?.effective || {}
 
   const faiss = nodes.faiss || nodes.specs
@@ -49,7 +49,7 @@ export function TopBar() {
           <span className="hidden sm:inline text-xs text-slate-500">FAISS · Gen · Val · Agent</span>
         </div>
         <div className="mt-0.5 flex flex-wrap gap-2 text-[11px] font-mono text-slate-500">
-          <span>run={runId ? runId.slice(0, 8) : '—'}</span>
+          {runId ? <span>exp={runId.slice(0, 8)}</span> : null}
           <span>case={activeCaseId || '—'}</span>
           <span>api={apiOnline ? 'up' : 'offline'}</span>
         </div>

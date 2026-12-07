@@ -1,4 +1,8 @@
-"""Run history API + autofix proposals."""
+"""Run history API + autofix proposals.
+
+A workspace run binds one test case + one protocol log. Only one
+validation stream is meant to be active in the console at a time.
+"""
 
 from __future__ import annotations
 
@@ -15,6 +19,8 @@ from ngl.config import get_settings
 
 router = APIRouter(prefix="/runs", tags=["runs"])
 
+ACTIVE_STATUSES = {"pending", "running", "validating", "debugging"}
+
 
 class AutofixRequest(BaseModel):
     steps: List[str] = Field(default_factory=list)
@@ -23,10 +29,104 @@ class AutofixRequest(BaseModel):
     run_id: Optional[str] = None
 
 
+class CreateRunRequest(BaseModel):
+    title: Optional[str] = None
+    case_id: Optional[str] = None
+    case_title: Optional[str] = None
+    steps: List[str] = Field(default_factory=list)
+    log_artifact_id: Optional[str] = None
+    log_file: Optional[str] = None
+    log_name: Optional[str] = None
+    kind: str = "validation"
+
+
+class StopRunRequest(BaseModel):
+    reason: str = "operator stop"
+
+
 @router.get("")
-def list_runs(limit: int = 50):
-    items = store.list_runs(limit=limit)
+def list_runs(
+    limit: int = 50,
+    status: Optional[str] = None,
+    kind: Optional[str] = None,
+):
+    items = store.list_runs(limit=max(limit * 4, limit) if kind else limit)
+    if kind:
+        want = kind.strip().lower()
+        filtered: list[dict[str, Any]] = []
+        for r in items:
+            meta = r.get("meta") or {}
+            rk = str(meta.get("kind") or "").lower()
+            is_validation = rk == "validation" or bool(
+                meta.get("case_id") or meta.get("log_file") or meta.get("log_artifact_id")
+            )
+            if want == "agent":
+                if rk == "agent" or (not rk and not is_validation):
+                    filtered.append(r)
+            elif want == "validation":
+                if is_validation:
+                    filtered.append(r)
+            elif rk == want:
+                filtered.append(r)
+        items = filtered[:limit]
+    if status == "active":
+        items = [r for r in items if str(r.get("status") or "") in ACTIVE_STATUSES]
+    elif status == "completed":
+        items = [
+            r
+            for r in items
+            if str(r.get("status") or "") in {"completed", "failed", "stopped", "done", "idle"}
+        ]
+    elif status:
+        items = [r for r in items if str(r.get("status") or "") == status]
     return {"items": items, "count": len(items)}
+
+
+@router.post("")
+def create_run(body: CreateRunRequest):
+    """Start a workspace run record for one case + one protocol log."""
+    title = (body.title or body.case_title or "Validation run").strip()
+    meta: dict[str, Any] = {
+        "kind": body.kind,
+        "case_id": body.case_id,
+        "case_title": body.case_title or title,
+        "steps": body.steps,
+        "log_artifact_id": body.log_artifact_id,
+        "log_file": body.log_file,
+        "log_name": body.log_name,
+        "val_results": [],
+        "val_live_points": [],
+        "anomalies": [],
+    }
+    row = store.create_run(title=title, meta=meta)
+    store.update_run(row["id"], status="pending")
+    return store.get_run(row["id"]) or row
+
+
+class PatchRunRequest(BaseModel):
+    status: Optional[str] = None
+    meta: Optional[dict[str, Any]] = None
+
+
+@router.patch("/{run_id}")
+def patch_run(run_id: str, body: PatchRunRequest):
+    row = store.get_run(run_id)
+    if not row:
+        raise HTTPException(404, "run not found")
+    store.update_run(run_id, status=body.status, meta=body.meta)
+    return store.get_run(run_id)
+
+
+@router.post("/{run_id}/stop")
+def stop_run(run_id: str, body: StopRunRequest | None = None):
+    row = store.get_run(run_id)
+    if not row:
+        raise HTTPException(404, "run not found")
+    reason = (body.reason if body else "operator stop") or "operator stop"
+    meta = dict(row.get("meta") or {})
+    meta["stop_reason"] = reason
+    store.update_run(run_id, status="stopped", meta=meta)
+    return store.get_run(run_id)
 
 
 @router.get("/{run_id}")
@@ -52,7 +152,15 @@ def get_run(run_id: str):
             "steps_path": meta.get("steps_path"),
             "validation_id": meta.get("validation_id"),
             "debug_id": meta.get("debug_id"),
+            "log_artifact_id": meta.get("log_artifact_id"),
+            "log_file": meta.get("log_file"),
+            "log_name": meta.get("log_name"),
         },
+        "case_id": meta.get("case_id"),
+        "steps": meta.get("steps") or [],
+        "val_results": meta.get("val_results") or [],
+        "val_live_points": meta.get("val_live_points") or [],
+        "anomalies": meta.get("anomalies") or [],
     }
 
 

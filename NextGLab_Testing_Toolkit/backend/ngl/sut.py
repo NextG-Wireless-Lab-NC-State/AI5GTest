@@ -239,3 +239,104 @@ def propose_sut_fixes_from_anomalies(
             }
         )
     return proposals
+
+def _looks_like_protocol_log(path: Path) -> bool:
+    """Heuristic: JSON array of packet/window objects (AI5GTest-Demo style)."""
+    if path.suffix.lower() != ".json":
+        return False
+    try:
+        data = json.loads(path.read_text(encoding="utf-8", errors="replace"))
+    except Exception:
+        return False
+    if not isinstance(data, list) or not data:
+        return False
+    first = data[0]
+    if not isinstance(first, dict):
+        return False
+    keys = {k.lower() for k in first.keys()}
+    markers = {
+        "ngap",
+        "f1ap",
+        "e1ap",
+        "xnapi",
+        "xnap",
+        "s1ap",
+        "user_dlt",
+        "protocol",
+        "protocol_tree",
+        "message_type",
+        "frame_number",
+    }
+    return bool(keys & markers)
+
+
+def list_protocol_captures(*, limit: int = 100) -> list[dict[str, Any]]:
+    """List JSON protocol captures under the SUT root (packet dumps for Val)."""
+    root = sut_root()
+    out: list[dict[str, Any]] = []
+    for path in sorted(root.rglob("*.json")):
+        if ".nextglab_backups" in path.parts:
+            continue
+        if not _looks_like_protocol_log(path):
+            continue
+        rel = _rel(path)
+        out.append(
+            {
+                "path": rel,
+                "size": path.stat().st_size,
+                "name": path.name,
+            }
+        )
+        if len(out) >= limit:
+            break
+    return out
+
+
+def import_protocol_capture(rel_path: str, *, dest_name: str | None = None) -> dict[str, Any]:
+    """Copy a SUT protocol JSON into data/logs and register an artifact."""
+    from ngl import store
+    from ngl.config import get_settings
+
+    root = sut_root()
+    src = (root / rel_path).resolve()
+    _rel(src)
+    if not src.is_file():
+        raise SutError(f"Capture not found: {rel_path}")
+    if not _looks_like_protocol_log(src):
+        raise SutError(f"Not a protocol log JSON: {rel_path}")
+
+    settings = get_settings()
+    settings.logs_dir.mkdir(parents=True, exist_ok=True)
+    name = (dest_name or src.name).replace("\\", "/").split("/")[-1]
+    if not name.endswith(".json"):
+        name += ".json"
+    dest = (settings.logs_dir / name).resolve()
+    dest.write_bytes(src.read_bytes())
+
+    # Peek window count for the operator
+    try:
+        windows = json.loads(dest.read_text(encoding="utf-8"))
+        n = len(windows) if isinstance(windows, list) else 0
+    except Exception:
+        n = 0
+
+    sut_rel = rel_path.replace("\\", "/")
+    art = store.save_artifact(
+        kind="logs",
+        name=name,
+        path=str(dest),
+        meta={"source": "sut", "sut_path": sut_rel, "windows": n},
+    )
+    # Prefer a path Val/Debug can resolve via logs_dir / name
+    try:
+        log_file = str(dest.relative_to(settings.data_dir.parent)).replace("\\", "/")
+    except ValueError:
+        log_file = f"data/logs/{name}"
+    return {
+        "ok": True,
+        "artifact": art,
+        "log_file": log_file,
+        "log_name": name,
+        "windows": n,
+        "sut_path": sut_rel,
+    }

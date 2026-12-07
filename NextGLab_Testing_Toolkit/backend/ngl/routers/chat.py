@@ -53,14 +53,21 @@ async def chat_interrupt(run_id: str = Query(...)):
 
 async def _ensure_run(body: ChatMessageIn) -> tuple[str, str]:
     text = body.text()
+    agent_meta = {"kind": "agent"}
     if body.new_run or not body.run_id:
-        run = store.create_run(title=text[:80])
+        run = store.create_run(title=text[:80], meta=agent_meta)
         run_id = run["id"]
     else:
         run_id = body.run_id
         if not store.get_run(run_id):
-            run = store.create_run(title=text[:80], meta={"resumed": True})
+            run = store.create_run(
+                title=text[:80],
+                meta={**agent_meta, "resumed": True},
+            )
             run_id = run["id"]
+        else:
+            # Ensure kind is tagged for prior-chat listing
+            store.update_run(run_id, meta=agent_meta)
     store.append_message(run_id, "user", text)
     store.update_run(run_id, status="running")
     return run_id, text
@@ -70,17 +77,14 @@ async def _ensure_run(body: ChatMessageIn) -> tuple[str, str]:
 async def chat(body: ChatMessageIn):
     settings = get_settings()
     if not settings.uses_agent_engine:
-        raise HTTPException(400, "AGENT_BACKEND must be opencode")
+        raise HTTPException(400, "Agent backend is not enabled")
     try:
         run_id, text = await _ensure_run(body)
     except ValueError as exc:
         raise HTTPException(400, str(exc)) from exc
 
     if not await opencode_bridge.opencode_reachable():
-        msg = (
-            "OpenCode agent is not reachable. Start it with "
-            "`./scripts/run_opencode_serve.sh` (or `.ps1`)."
-        )
+        msg = "Agent is not reachable. Check Agent status in the top bar and start the agent service."
         store.append_message(run_id, "assistant", msg)
         store.update_run(run_id, status="idle")
         return {
@@ -119,7 +123,7 @@ async def chat(body: ChatMessageIn):
 async def chat_stream(body: ChatMessageIn):
     settings = get_settings()
     if not settings.uses_agent_engine:
-        raise HTTPException(400, "AGENT_BACKEND must be opencode")
+        raise HTTPException(400, "Agent backend is not enabled")
     try:
         run_id, text = await _ensure_run(body)
     except ValueError as exc:
@@ -131,8 +135,8 @@ async def chat_stream(body: ChatMessageIn):
 
         if not await opencode_bridge.opencode_reachable():
             msg = (
-                "OpenCode agent is not reachable. Start it with "
-                "`./scripts/run_opencode_serve.sh` (or `.ps1`)."
+                "Agent is not reachable. Check Agent status in the top bar "
+                "and start the agent service."
             )
             store.append_message(run_id, "assistant", msg)
             store.update_run(run_id, status="idle")

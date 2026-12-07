@@ -20,7 +20,7 @@ export const api = {
   getHealth: () => fetch('/health').then(handle<Record<string, unknown>>),
   getEnvConnection: () =>
     fetch('/api/env/connection').then(handle<Record<string, unknown>>),
-  getTestbed: () => fetch('/api/testbed').then(handle<Record<string, unknown>>),
+  getStack: () => fetch('/api/stack').then(handle<Record<string, unknown>>),
   getTestcases: () =>
     fetch('/api/testcases').then(
       handle<{ items: Record<string, unknown>[]; count: number }>,
@@ -129,6 +129,46 @@ export const api = {
       headers: JSON_HEADERS,
       body: JSON.stringify(body),
     }).then(handle<Record<string, unknown>>),
+  listRuns: (params?: { limit?: number; status?: string; kind?: string }) => {
+    const q = new URLSearchParams()
+    if (params?.limit) q.set('limit', String(params.limit))
+    if (params?.status) q.set('status', params.status)
+    if (params?.kind) q.set('kind', params.kind)
+    const qs = q.toString()
+    return fetch(`/api/runs${qs ? `?${qs}` : ''}`).then(
+      handle<{ items: Record<string, unknown>[]; count: number }>,
+    )
+  },
+  createRun: (body: Record<string, unknown>) =>
+    fetch('/api/runs', {
+      method: 'POST',
+      headers: JSON_HEADERS,
+      body: JSON.stringify(body),
+    }).then(handle<Record<string, unknown>>),
+  getRun: (id: string) =>
+    fetch(`/api/runs/${encodeURIComponent(id)}`).then(handle<Record<string, unknown>>),
+  stopRun: (id: string, reason = 'operator stop') =>
+    fetch(`/api/runs/${encodeURIComponent(id)}/stop`, {
+      method: 'POST',
+      headers: JSON_HEADERS,
+      body: JSON.stringify({ reason }),
+    }).then(handle<Record<string, unknown>>),
+  patchRun: (id: string, body: { status?: string; meta?: Record<string, unknown> }) =>
+    fetch(`/api/runs/${encodeURIComponent(id)}`, {
+      method: 'PATCH',
+      headers: JSON_HEADERS,
+      body: JSON.stringify(body),
+    }).then(handle<Record<string, unknown>>),
+  listSutCaptures: (limit = 100) =>
+    fetch(`/api/sut/captures?limit=${limit}`).then(
+      handle<{ items: { path: string; size: number; name: string }[]; count: number }>,
+    ),
+  importSutCapture: (body: { path: string; dest_name?: string }) =>
+    fetch('/api/sut/captures/import', {
+      method: 'POST',
+      headers: JSON_HEADERS,
+      body: JSON.stringify(body),
+    }).then(handle<Record<string, unknown>>),
   listLogs: (params?: { kind?: string; limit?: number }) => {
     const q = new URLSearchParams()
     if (params?.kind) q.set('kind', params.kind)
@@ -141,6 +181,12 @@ export const api = {
   getLog: (id: string) =>
     fetch(`/api/logs/${encodeURIComponent(id)}`).then(handle<Record<string, unknown>>),
   getSut: () => fetch('/api/sut').then(handle<Record<string, unknown>>),
+  putSutConnect: (body: { root: string; enabled?: boolean }) =>
+    fetch('/api/sut/connect', {
+      method: 'POST',
+      headers: JSON_HEADERS,
+      body: JSON.stringify(body),
+    }).then(handle<Record<string, unknown>>),
   getSutTree: (limit = 500) =>
     fetch(`/api/sut/tree?limit=${limit}`).then(
       handle<{ items: { path: string; size: number; editable: boolean }[]; count: number }>,
@@ -184,7 +230,7 @@ export const api = {
       method: 'POST',
     }).then(handle<Record<string, unknown>>),
   postChatStream: async function* (
-    body: { message: string; run_id?: string },
+    body: { message: string; run_id?: string; new_run?: boolean },
     signal?: AbortSignal,
   ): AsyncGenerator<ChatStreamEvent, void, unknown> {
     const res = await fetch('/api/chat/stream', {

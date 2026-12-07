@@ -54,8 +54,74 @@ def env_connection() -> dict[str, Any]:
 
 
 @tool
-def get_testbed() -> dict[str, Any]:
-    return _http("GET", "/api/testbed")
+def get_stack() -> dict[str, Any]:
+    return _http("GET", "/api/stack")
+
+
+@tool
+def list_runs(limit: int = 50, status: str = "", kind: str = "") -> dict[str, Any]:
+    """List runs. kind: agent (chats) | validation (experiments). status: active | completed | empty."""
+    q = f"?limit={limit}"
+    if status:
+        q += f"&status={status}"
+    if kind:
+        q += f"&kind={kind}"
+    return _http("GET", f"/api/runs{q}")
+
+
+@tool
+def get_run(run_id: str) -> dict[str, Any]:
+    return _http("GET", f"/api/runs/{run_id}")
+
+
+@tool
+def create_run(
+    case_id: str = "",
+    case_title: str = "",
+    steps: Optional[list[str]] = None,
+    log_artifact_id: str = "",
+    log_file: str = "",
+    log_name: str = "",
+    title: str = "",
+) -> dict[str, Any]:
+    """Bind one test case + one protocol log as a workspace run."""
+    body: dict[str, Any] = {
+        "steps": steps or [],
+        "kind": "validation",
+    }
+    if case_id:
+        body["case_id"] = case_id
+    if case_title:
+        body["case_title"] = case_title
+    if title:
+        body["title"] = title
+    if log_artifact_id:
+        body["log_artifact_id"] = log_artifact_id
+    if log_file:
+        body["log_file"] = log_file
+    if log_name:
+        body["log_name"] = log_name
+    return _http("POST", "/api/runs", json=body)
+
+
+@tool
+def stop_run(run_id: str, reason: str = "operator stop") -> dict[str, Any]:
+    return _http("POST", f"/api/runs/{run_id}/stop", json={"reason": reason})
+
+
+@tool
+def list_sut_captures(limit: int = 100) -> dict[str, Any]:
+    """Protocol packet captures under the SUT root (JSON windows for Val)."""
+    return _http("GET", f"/api/sut/captures?limit={limit}")
+
+
+@tool
+def import_sut_capture(path: str, dest_name: str = "") -> dict[str, Any]:
+    """Copy a SUT protocol JSON into data/logs and attach as an artifact for Validate."""
+    body: dict[str, Any] = {"path": path}
+    if dest_name:
+        body["dest_name"] = dest_name
+    return _http("POST", "/api/sut/captures/import", json=body)
 
 
 @tool
@@ -399,16 +465,6 @@ def update_faiss_settings(
             "device": device,
         },
     )
-
-
-@tool
-def list_runs(limit: int = 20) -> dict[str, Any]:
-    return _http("GET", "/api/runs", params={"limit": limit})
-
-
-@tool
-def get_run(run_id: str) -> dict[str, Any]:
-    return _http("GET", f"/api/runs/{run_id}")
 
 
 @tool

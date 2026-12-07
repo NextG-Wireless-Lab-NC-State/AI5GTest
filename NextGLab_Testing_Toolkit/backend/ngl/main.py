@@ -16,7 +16,7 @@ from ngl.routers import (
     runs,
     settings as settings_router,
     sut,
-    testbed,
+    stack,
     testcases,
     val,
 )
@@ -42,7 +42,7 @@ app.include_router(runs.router, prefix="/api")
 app.include_router(chat.router, prefix="/api")
 app.include_router(testcases.router, prefix="/api")
 app.include_router(settings_router.router, prefix="/api")
-app.include_router(testbed.router, prefix="/api")
+app.include_router(stack.router, prefix="/api")
 app.include_router(sut.router, prefix="/api")
 app.include_router(logs.router, prefix="/api")
 

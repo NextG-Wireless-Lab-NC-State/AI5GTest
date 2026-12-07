@@ -1,22 +1,19 @@
 import { useStore, type WorkspaceTab } from '../store'
-import { ActiveRun } from './ActiveRun'
-import { LiveTrace } from './LiveTrace'
+import { Experiment } from './Experiment'
 import { Library } from './Library'
 import { LlmSettings } from './LlmSettings'
 import { SutPanel } from './SutPanel'
-import { ValDebugLogs } from './ValDebugLogs'
 
 const TABS: { id: WorkspaceTab; label: string }[] = [
   { id: 'library', label: 'Library' },
-  { id: 'run', label: 'Active Run' },
-  { id: 'trace', label: 'Live Trace' },
-  { id: 'logs', label: 'Val/Debug Logs' },
   { id: 'sut', label: 'SUT' },
   { id: 'settings', label: 'Settings' },
 ]
 
 export function CenterWorkspace() {
-  const { workspaceTab, set } = useStore()
+  const { workspaceTab, set, experimentOpen, valLiveRunning } = useStore()
+  const showExperiment = workspaceTab === 'library' && experimentOpen
+
   return (
     <div className="flex h-full min-h-0 flex-col">
       <div className="flex flex-wrap border-b border-console-border bg-console-panel">
@@ -28,17 +25,22 @@ export function CenterWorkspace() {
                 ? 'text-sky-300 border-b-2 border-sky-400'
                 : 'text-slate-500 hover:text-slate-300'
             }`}
-            onClick={() => set({ workspaceTab: t.id })}
+            onClick={() => {
+              if (t.id !== 'library' && valLiveRunning) {
+                useStore.getState().pushActivity('Pause or Cancel the live experiment first')
+                return
+              }
+              set({ workspaceTab: t.id })
+            }}
           >
             {t.label}
+            {t.id === 'library' && showExperiment && valLiveRunning ? ' · live' : ''}
+            {t.id === 'library' && showExperiment && !valLiveRunning ? ' · experiment' : ''}
           </button>
         ))}
       </div>
-      <div className="min-h-0 flex-1 overflow-hidden">
-        {workspaceTab === 'library' && <Library />}
-        {workspaceTab === 'run' && <ActiveRun />}
-        {workspaceTab === 'trace' && <LiveTrace />}
-        {workspaceTab === 'logs' && <ValDebugLogs />}
+      <div className="relative min-h-0 flex-1 overflow-hidden">
+        {workspaceTab === 'library' && (showExperiment ? <Experiment /> : <Library />)}
         {workspaceTab === 'sut' && <SutPanel />}
         {workspaceTab === 'settings' && <LlmSettings />}
       </div>

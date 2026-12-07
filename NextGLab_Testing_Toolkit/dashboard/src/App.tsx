@@ -2,7 +2,7 @@ import { useEffect } from 'react'
 import { Panel, PanelGroup, PanelResizeHandle } from 'react-resizable-panels'
 import { api } from './api'
 import { TopBar } from './panels/TopBar'
-import { TestbedGraph } from './panels/TestbedGraph'
+import { StackGraph } from './panels/StackGraph'
 import { Activity } from './panels/Activity'
 import { CenterWorkspace } from './panels/CenterWorkspace'
 import { Conversation } from './panels/Conversation'
@@ -42,21 +42,21 @@ export default function App() {
           apiOnline: true,
           productName: String(health.product || 'NextGLab Testing Toolkit'),
         })
-        const [tb, cases, llm, faiss] = await Promise.all([
-          api.getTestbed().catch(() => null),
+        const [st, cases, llm, faiss] = await Promise.all([
+          api.getStack().catch(() => null),
           api.getTestcases().catch(() => null),
           api.getLlmSettings().catch(() => null),
           api.getFaissSettings().catch(() => null),
         ])
         if (!alive) return
-        if (tb) {
+        if (st) {
           set({
-            testbed: {
-              nodes: (tb.nodes as any) || {},
-              counts: (tb.counts as any) || {},
+            stack: {
+              nodes: (st.nodes as any) || {},
+              counts: (st.counts as any) || {},
             },
-            productName: String(tb.product || useStore.getState().productName),
-            llmSettings: (llm as any) || (tb.llm as any) || useStore.getState().llmSettings,
+            productName: String(st.product || useStore.getState().productName),
+            llmSettings: (llm as any) || (st.llm as any) || useStore.getState().llmSettings,
           })
         }
         if (llm) set({ llmSettings: llm as any })
@@ -68,7 +68,7 @@ export default function App() {
         if (!alive) return
         set({
           apiOnline: false,
-          testbed: {
+          stack: {
             nodes: {
               faiss: { status: 'unknown', detail: 'API offline' },
               specs: { status: 'unknown', detail: 'API offline' },
@@ -99,11 +99,11 @@ export default function App() {
       <PanelGroup direction="horizontal" className="min-h-0 flex-1">
         <Panel defaultSize={28} minSize={18} className="min-w-0">
           <div className="flex h-full min-h-0 flex-col border-r border-console-border">
-            <div className="panel-header text-sky-300/90">Testbed</div>
+            <div className="panel-header text-sky-300/90">Stack</div>
             <PanelGroup direction="vertical" className="min-h-0 flex-1">
               <Panel defaultSize={62} minSize={30}>
                 <Fill>
-                  <TestbedGraph />
+                  <StackGraph />
                 </Fill>
               </Panel>
               <RowHandle />
@@ -123,12 +123,7 @@ export default function App() {
 
         <Panel defaultSize={42} minSize={28} className="min-w-0">
           <div className="flex h-full min-h-0 flex-col border-r border-console-border">
-            <div className="panel-header">
-              Workspace
-              <span className="ml-2 font-mono text-[10px] font-normal normal-case text-slate-500">
-                library · run · live trace · logs · SUT · settings
-              </span>
-            </div>
+            <div className="panel-header">Workspace</div>
             <div className="min-h-0 flex-1 overflow-hidden">
               <CenterWorkspace />
             </div>
@@ -138,11 +133,8 @@ export default function App() {
         <ColHandle />
 
         <Panel defaultSize={30} minSize={22} className="min-w-0">
-          <div className="flex h-full min-h-0 flex-col">
-            <div className="panel-header text-sky-300/90">NextGLab Agent</div>
-            <div className="min-h-0 flex-1 overflow-hidden">
-              <Conversation />
-            </div>
+          <div className="flex h-full min-h-0 flex-col overflow-hidden">
+            <Conversation />
           </div>
         </Panel>
       </PanelGroup>

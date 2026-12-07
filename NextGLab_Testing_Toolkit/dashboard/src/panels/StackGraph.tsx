@@ -58,9 +58,9 @@ function HealthNode({
 
 const nodeTypes = { health: HealthNode }
 
-export function TestbedGraph() {
-  const testbed = useStore((s) => s.testbed)
-  const nodesMap = testbed?.nodes || {}
+export function StackGraph() {
+  const stack = useStore((s) => s.stack)
+  const nodesMap = stack?.nodes || {}
 
   const { nodes, edges } = useMemo(() => {
     const nodes: Node[] = NODE_META.map((n) => ({

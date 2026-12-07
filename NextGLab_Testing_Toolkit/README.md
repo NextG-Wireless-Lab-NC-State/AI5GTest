@@ -4,7 +4,7 @@ Enterprise console for **AI-RAN / O-RAN** procedural testing: Gen-LLM (RAG steps
 
 | Surface | Default | Role |
 |---------|---------|------|
-| Dashboard | http://127.0.0.1:5173 | Testbed, library, active run, Val/Debug logs, SUT, settings, agent |
+| Dashboard | http://127.0.0.1:5173 | Stack, library → experiment, SUT captures, settings, agent |
 | API | http://127.0.0.1:8000 | Control plane |
 | OpenCode | http://127.0.0.1:4096 | Agent + MCP |
 

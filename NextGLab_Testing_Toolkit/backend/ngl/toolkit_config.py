@@ -74,6 +74,33 @@ def sut_config() -> dict[str, Any]:
     return dict(load_toolkit().get("sut") or {})
 
 
+def update_sut_root(root: str, *, enabled: bool | None = None) -> dict[str, Any]:
+    """Persist sut.root (and optional enabled) into config/toolkit.yaml."""
+    active = _REPO_ROOT / "config" / "toolkit.yaml"
+    if not active.is_file():
+        raise FileNotFoundError(f"Missing {active}")
+    try:
+        import yaml  # type: ignore
+    except Exception as exc:  # noqa: BLE001
+        raise RuntimeError("PyYAML required to update toolkit.yaml") from exc
+
+    data = _load_yaml(active)
+    sut = dict(data.get("sut") or {})
+    sut["root"] = root.strip()
+    sut["linked"] = True  # operator explicitly Connected from the UI
+    if enabled is not None:
+        sut["enabled"] = bool(enabled)
+    else:
+        sut["enabled"] = True
+    data["sut"] = sut
+    active.write_text(
+        yaml.safe_dump(data, default_flow_style=False, sort_keys=False),
+        encoding="utf-8",
+    )
+    clear_toolkit_cache()
+    return sut_config()
+
+
 def starters() -> list[str]:
     path = _REPO_ROOT / "data" / "starters.json"
     if path.is_file():
