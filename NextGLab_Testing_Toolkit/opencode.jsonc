@@ -1,0 +1,62 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "{env:OPENCODE_MODEL}",
+  "default_agent": "nextglab-testing",
+  "instructions": ["AGENTS.md"],
+  "provider": {
+    "ollama": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Ollama",
+      "options": {
+        "baseURL": "{env:OLLAMA_BASE_URL}",
+        "apiKey": "ollama"
+      },
+      "models": {}
+    },
+    "litellm": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "LiteLLM",
+      "options": {
+        "baseURL": "{env:LITELLM_BASE_URL}",
+        "apiKey": "{env:LITELLM_API_KEY}"
+      },
+      "models": {}
+    }
+  },
+  "permissions": [
+    { "action": "*", "resource": "*", "effect": "allow" },
+    { "action": "edit", "resource": "*", "effect": "allow" },
+    { "action": "bash", "resource": "*", "effect": "allow" },
+    { "action": "shell", "resource": "*", "effect": "allow" },
+    { "action": "read", "resource": "*.env", "effect": "ask" },
+    { "action": "read", "resource": "*.env.*", "effect": "ask" },
+    { "action": "read", "resource": "*.env.example", "effect": "allow" },
+    { "action": "shell", "resource": "git push *", "effect": "ask" },
+    { "action": "bash", "resource": "git push *", "effect": "ask" }
+  ],
+  "mcp": {
+    "servers": {
+      "nextglab-testing": {
+        "type": "local",
+        "command": ["python", "scripts/ngl_testing_mcp.py"],
+        "environment": {
+          "NEXTGLAB_API_BASE": "http://127.0.0.1:8000"
+        },
+        "codemode": false
+      }
+    }
+  },
+  "agents": {
+    "nextglab-testing": {
+      "description": "NextGLab AI-RAN/O-RAN testing agent with SUT remediation",
+      "mode": "primary",
+      "color": "#0ea5e9"
+    },
+    "plan": {
+      "description": "Read-only planner"
+    }
+  },
+  "experimental": {
+    "todo": true
+  }
+}

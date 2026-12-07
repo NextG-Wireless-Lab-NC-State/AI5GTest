@@ -1,0 +1,17 @@
+[
+  {
+    "protocol": "mac-nr",
+    "message": "RRCSetupRequest",
+    "entities": { "UEId": 1, "GNB-DU-ID": 10 }
+  },
+  {
+    "protocol": "mac-nr",
+    "message": "RRCSetup",
+    "entities": { "UEId": 1, "GNB-DU-ID": 10 }
+  },
+  {
+    "protocol": "f1ap",
+    "message": "ULRRCMessageTransfer",
+    "entities": { "GNB-DU-ID": 10, "GNB-CU-ID": 20 }
+  }
+]

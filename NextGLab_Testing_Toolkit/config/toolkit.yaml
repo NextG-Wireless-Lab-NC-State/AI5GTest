@@ -1,0 +1,61 @@
+# Active NextGLab lab configuration (edit for your site).
+product:
+  name: NextGLab Testing Toolkit
+  short_name: NextGLab
+  org: NextG Wireless Lab
+
+paths:
+  data_dir: ./data
+  testcases_dir: ./data/testcases
+  logs_dir: ./data/logs
+  exports_dir: ./data/exports
+  runs_dir: ./data/runs
+  faiss_dir: ./data/faiss
+
+sut:
+  enabled: true
+  root: ./sut
+  editable_globs:
+    - "**/*.conf"
+    - "**/*.yaml"
+    - "**/*.yml"
+    - "**/*.json"
+    - "**/*.py"
+    - "**/*.sh"
+    - "**/*.txt"
+  deny_globs:
+    - "**/.env"
+    - "**/secrets/**"
+    - "**/*.pem"
+    - "**/*.key"
+
+llm:
+  model: ""
+  api_base: ""
+  temperature: 0.2
+  top_p: 0.7
+  max_tokens: 4000
+  device: cpu
+  # Shared model applies to Gen, Val, and Agent when role models are empty.
+  roles:
+    generator: {}   # Gen-LLM
+    validator: {}   # Val-LLM (+ Debug)
+    agent: {}       # OpenCode agent
+    fixer: {}       # Autofix (inherits Val when empty)
+
+
+gen:
+  hf_repo: prnshv/3gpp_RAG
+  embedding_model: BAAI/bge-large-en-v1.5
+  reranker_model: BAAI/bge-reranker-v2-m3
+  retrieve_k: 100
+  device: cpu   # cpu | cuda | cuda:0 | mps
+
+
+agent:
+  name: nextglab-testing
+  backend: opencode
+  base_url: http://127.0.0.1:4096
+
+dashboard:
+  poll_interval_ms: 5000

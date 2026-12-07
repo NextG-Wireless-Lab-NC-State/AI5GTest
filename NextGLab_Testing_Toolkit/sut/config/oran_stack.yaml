@@ -1,0 +1,28 @@
+# Example SUT config — replace with your lab stack settings.
+# The agent may edit this file when Val/Debug show message or entity mismatches.
+
+stack:
+  name: lab-oran
+  interfaces:
+    mac-nr:
+      enabled: true
+      peers: [UE, gNB-DU]
+    f1ap:
+      enabled: true
+      peers: [gNB-DU, gNB-CU-CP]
+    ngap:
+      enabled: true
+      peers: [gNB-CU, AMF]
+    e1ap:
+      enabled: true
+      peers: [gNB-CU-CP, gNB-CU-UP]
+
+message_aliases: {}
+# Map alternate spellings observed in logs to canonical names used in test steps.
+# Example:
+#   ULRRCMessageTransfer: UL RRC MESSAGE TRANSFER
+
+entity_ids: {}
+# Bind lab IDs used in logs, e.g.:
+#   GNB-DU-ID: "10"
+#   GNB-CU-ID: "20"

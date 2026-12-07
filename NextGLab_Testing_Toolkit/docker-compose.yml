@@ -1,0 +1,35 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: infra/docker/Dockerfile.backend
+    container_name: ngl-backend
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      DATA_DIR: /data
+      NGL_DB_PATH: /data/ngl.sqlite3
+      AI5G_LLM_BACKEND: litellm
+      OPENCODE_BASE_URL: http://host.docker.internal:4096
+    volumes:
+      - ./data:/data
+      - ./config:/app/config:ro
+      - ./backend:/app/backend
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  dashboard:
+    build:
+      context: .
+      dockerfile: infra/docker/Dockerfile.dashboard
+    container_name: ngl-dashboard
+    ports:
+      - "5173:5173"
+    environment:
+      VITE_BACKEND_URL: http://localhost:8000
+    depends_on:
+      - backend
+
+# OpenCode runs on the host (not in compose), same pattern as RIC_AGENT.

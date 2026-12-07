@@ -1,0 +1,13 @@
+{
+  "id": "f1-setup",
+  "title": "F1 Setup",
+  "category": "F1AP",
+  "query": "Generate numbered test steps for F1 Setup procedure between gNB-DU and gNB-CU-CP.",
+  "steps": [
+    "The gNB-DU sends F1SetupRequest to the gNB-CU-CP over f1ap.",
+    "The gNB-CU-CP replies with F1SetupResponse to the gNB-DU over f1ap."
+  ],
+  "tags": ["f1ap", "setup"],
+  "status": "ready",
+  "last_run": null
+}

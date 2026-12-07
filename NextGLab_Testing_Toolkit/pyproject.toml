@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nextglab-testing-toolkit"
+version = "1.0.0"
+description = "NextGLab Testing Toolkit — AI-RAN/O-RAN Val/Debug/Gen console with OpenCode agent and SUT remediation"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "fastapi>=0.115.0",
+  "uvicorn[standard]>=0.32.0",
+  "httpx>=0.27.0",
+  "pydantic>=2.0",
+  "pydantic-settings>=2.0",
+  "python-multipart>=0.0.9",
+  "structlog>=24.0",
+  "langchain>=0.2.0",
+  "langchain-community>=0.2.0",
+  "langchain-core>=0.2.0",
+  "langchain-aws>=0.1.0",
+  "faiss-cpu>=1.7.4",
+  "torch>=2.2,<2.7",
+  "transformers<5",
+  "sentence-transformers>=2.2.0",
+  "huggingface-hub>=0.20.0",
+  "litellm>=1.55.0",
+  "numpy>=1.26,<2.2",
+  "mcp>=1.0.0",
+  "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[tool.setuptools.packages.find]
+where = ["backend"]
+
+[project.scripts]
+nextglab-api = "ngl.main:main"

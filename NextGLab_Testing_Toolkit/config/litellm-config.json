@@ -1,0 +1,17 @@
+{
+  "llm": {
+    "model": "",
+    "api_key": null,
+    "api_base": null,
+    "temperature": 0.2,
+    "top_p": 0.7,
+    "max_tokens": 4000
+  },
+  "device": "cpu",
+  "roles": {
+    "generator": {},
+    "validator": {},
+    "agent": {},
+    "fixer": {}
+  }
+}

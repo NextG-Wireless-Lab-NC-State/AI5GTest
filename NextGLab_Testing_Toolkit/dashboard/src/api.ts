@@ -1,0 +1,231 @@
+const JSON_HEADERS = { 'Content-Type': 'application/json' }
+
+async function handle<T>(res: Response): Promise<T> {
+  if (!res.ok) {
+    const text = await res.text().catch(() => res.statusText)
+    throw new Error(`${res.status}: ${text}`)
+  }
+  return res.json() as Promise<T>
+}
+
+export type ChatStreamEvent =
+  | { type: 'token'; delta: string }
+  | { type: 'status'; status: string }
+  | { type: 'activity'; line: string }
+  | { type: 'latency'; ttft_ms?: number }
+  | { type: 'done'; result: Record<string, unknown> }
+  | { type: 'error'; error: string }
+
+export const api = {
+  getHealth: () => fetch('/health').then(handle<Record<string, unknown>>),
+  getEnvConnection: () =>
+    fetch('/api/env/connection').then(handle<Record<string, unknown>>),
+  getTestbed: () => fetch('/api/testbed').then(handle<Record<string, unknown>>),
+  getTestcases: () =>
+    fetch('/api/testcases').then(
+      handle<{ items: Record<string, unknown>[]; count: number }>,
+    ),
+  createTestcase: (body: Record<string, unknown>) =>
+    fetch('/api/testcases', {
+      method: 'POST',
+      headers: JSON_HEADERS,
+      body: JSON.stringify(body),
+    }).then(handle<Record<string, unknown>>),
+  updateTestcase: (id: string, body: Record<string, unknown>) =>
+    fetch(`/api/testcases/${encodeURIComponent(id)}`, {
+      method: 'PUT',
+      headers: JSON_HEADERS,
+      body: JSON.stringify(body),
+    }).then(handle<Record<string, unknown>>),
+  cloneTestcase: (id: string) =>
+    fetch(`/api/testcases/${encodeURIComponent(id)}/clone`, { method: 'POST' }).then(
+      handle<Record<string, unknown>>,
+    ),
+  getLlmSettings: () => fetch('/api/settings/llm').then(handle<Record<string, unknown>>),
+  putLlmSettings: (body: Record<string, unknown>) =>
+    fetch('/api/settings/llm', {
+      method: 'PUT',
+      headers: JSON_HEADERS,
+      body: JSON.stringify(body),
+    }).then(handle<Record<string, unknown>>),
+  getFaissSettings: () => fetch('/api/settings/faiss').then(handle<Record<string, unknown>>),
+  putFaissSettings: (body: Record<string, unknown>) =>
+    fetch('/api/settings/faiss', {
+      method: 'PUT',
+      headers: JSON_HEADERS,
+      body: JSON.stringify(body),
+    }).then(handle<Record<string, unknown>>),
+  getGenStatus: () => fetch('/api/gen/status').then(handle<Record<string, unknown>>),
+  postGenLoad: (body: Record<string, unknown> = {}) =>
+    fetch('/api/gen/load', {
+      method: 'POST',
+      headers: JSON_HEADERS,
+      body: JSON.stringify(body),
+    }).then(handle<Record<string, unknown>>),
+  postGenSearch: (body: Record<string, unknown>) =>
+    fetch('/api/gen/search', {
+      method: 'POST',
+      headers: JSON_HEADERS,
+      body: JSON.stringify(body),
+    }).then(handle<Record<string, unknown>>),
+  postGenExport: (body: { steps: string[]; filename?: string }) =>
+    fetch('/api/gen/export', {
+      method: 'POST',
+      headers: JSON_HEADERS,
+      body: JSON.stringify(body),
+    }).then(handle<Record<string, unknown>>),
+  postValRun: (body: Record<string, unknown>) =>
+    fetch('/api/val/run', {
+      method: 'POST',
+      headers: JSON_HEADERS,
+      body: JSON.stringify(body),
+    }).then(handle<Record<string, unknown>>),
+  postValRunStream: async function* (
+    body: Record<string, unknown>,
+    signal?: AbortSignal,
+  ): AsyncGenerator<Record<string, unknown>, void, unknown> {
+    const res = await fetch('/api/val/run/stream', {
+      method: 'POST',
+      headers: JSON_HEADERS,
+      body: JSON.stringify(body),
+      signal,
+    })
+    if (!res.ok) {
+      const text = await res.text().catch(() => res.statusText)
+      throw new Error(`${res.status}: ${text}`)
+    }
+    if (!res.body) throw new Error('No response body for val stream')
+    const reader = res.body.getReader()
+    const decoder = new TextDecoder()
+    let buf = ''
+    while (true) {
+      const { done, value } = await reader.read()
+      if (done) break
+      buf += decoder.decode(value, { stream: true })
+      const parts = buf.split('\n')
+      buf = parts.pop() || ''
+      for (const line of parts) {
+        const trimmed = line.trim()
+        if (!trimmed.startsWith('data:')) continue
+        const raw = trimmed.slice(5).trim()
+        if (!raw || raw === '[DONE]') continue
+        try {
+          yield JSON.parse(raw) as Record<string, unknown>
+        } catch {
+          /* ignore */
+        }
+      }
+    }
+  },
+  postDebugRun: (body: Record<string, unknown>) =>
+    fetch('/api/debug/run', {
+      method: 'POST',
+      headers: JSON_HEADERS,
+      body: JSON.stringify(body),
+    }).then(handle<Record<string, unknown>>),
+  postAutofix: (body: Record<string, unknown>) =>
+    fetch('/api/runs/autofix', {
+      method: 'POST',
+      headers: JSON_HEADERS,
+      body: JSON.stringify(body),
+    }).then(handle<Record<string, unknown>>),
+  listLogs: (params?: { kind?: string; limit?: number }) => {
+    const q = new URLSearchParams()
+    if (params?.kind) q.set('kind', params.kind)
+    if (params?.limit) q.set('limit', String(params.limit))
+    const qs = q.toString()
+    return fetch(`/api/logs${qs ? `?${qs}` : ''}`).then(
+      handle<{ items: Record<string, unknown>[]; count: number }>,
+    )
+  },
+  getLog: (id: string) =>
+    fetch(`/api/logs/${encodeURIComponent(id)}`).then(handle<Record<string, unknown>>),
+  getSut: () => fetch('/api/sut').then(handle<Record<string, unknown>>),
+  getSutTree: (limit = 500) =>
+    fetch(`/api/sut/tree?limit=${limit}`).then(
+      handle<{ items: { path: string; size: number; editable: boolean }[]; count: number }>,
+    ),
+  getSutFile: (path: string) =>
+    fetch(`/api/sut/file?path=${encodeURIComponent(path)}`).then(
+      handle<{ path: string; content: string; size: number }>,
+    ),
+  putSutFile: (body: { path: string; content: string; reason?: string }) =>
+    fetch('/api/sut/file', {
+      method: 'PUT',
+      headers: JSON_HEADERS,
+      body: JSON.stringify(body),
+    }).then(handle<Record<string, unknown>>),
+  postSutPatch: (body: { path: string; old: string; new: string; reason?: string }) =>
+    fetch('/api/sut/patch', {
+      method: 'POST',
+      headers: JSON_HEADERS,
+      body: JSON.stringify(body),
+    }).then(handle<Record<string, unknown>>),
+  postSutRemediate: (body: Record<string, unknown>) =>
+    fetch('/api/sut/remediate', {
+      method: 'POST',
+      headers: JSON_HEADERS,
+      body: JSON.stringify(body),
+    }).then(handle<Record<string, unknown>>),
+  uploadArtifact: async (kind: string, file: File) => {
+    const fd = new FormData()
+    fd.append('kind', kind)
+    fd.append('file', file)
+    return fetch('/api/artifacts/upload', { method: 'POST', body: fd }).then(
+      handle<Record<string, unknown>>,
+    )
+  },
+  getChatStarters: () =>
+    fetch('/api/chat/starters').then(
+      handle<{ items: string[]; count: number; source?: string }>,
+    ),
+  interruptChat: (runId: string) =>
+    fetch(`/api/chat/interrupt?run_id=${encodeURIComponent(runId)}`, {
+      method: 'POST',
+    }).then(handle<Record<string, unknown>>),
+  postChatStream: async function* (
+    body: { message: string; run_id?: string },
+    signal?: AbortSignal,
+  ): AsyncGenerator<ChatStreamEvent, void, unknown> {
+    const res = await fetch('/api/chat/stream', {
+      method: 'POST',
+      headers: JSON_HEADERS,
+      body: JSON.stringify(body),
+      signal,
+    })
+    if (!res.ok) {
+      const text = await res.text().catch(() => res.statusText)
+      throw new Error(`${res.status}: ${text}`)
+    }
+    if (!res.body) throw new Error('No response body for chat stream')
+    const reader = res.body.getReader()
+    const decoder = new TextDecoder()
+    let buf = ''
+    while (true) {
+      const { done, value } = await reader.read()
+      if (done) break
+      buf += decoder.decode(value, { stream: true })
+      const parts = buf.split('\n')
+      buf = parts.pop() || ''
+      for (const line of parts) {
+        const trimmed = line.trim()
+        if (!trimmed.startsWith('data:')) continue
+        const raw = trimmed.slice(5).trim()
+        if (!raw || raw === '[DONE]') continue
+        try {
+          const ev = JSON.parse(raw) as Record<string, unknown>
+          const type = String(ev.type || '')
+          if (type === 'token') yield { type: 'token', delta: String(ev.delta || '') }
+          else if (type === 'status') yield { type: 'status', status: String(ev.status || 'working') }
+          else if (type === 'activity') yield { type: 'activity', line: String(ev.line || '') }
+          else if (type === 'latency') yield { type: 'latency', ttft_ms: ev.ttft_ms as number }
+          else if (type === 'done')
+            yield { type: 'done', result: (ev.result as Record<string, unknown>) || {} }
+          else if (type === 'error') yield { type: 'error', error: String(ev.error || 'error') }
+        } catch {
+          /* ignore */
+        }
+      }
+    }
+  },
+}

@@ -1,0 +1,19 @@
+FROM python:3.10-slim
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    build-essential git \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+COPY pyproject.toml README.md ./
+COPY backend ./backend
+COPY config ./config
+COPY AGENTS.md ./
+
+RUN pip install --no-cache-dir -U pip && pip install --no-cache-dir -e .
+
+ENV DATA_DIR=/data
+ENV AI5G_LLM_BACKEND=litellm
+ENV PYTHONPATH=/app/backend
+EXPOSE 8000
+CMD ["uvicorn", "ngl.main:app", "--host", "0.0.0.0", "--port", "8000"]

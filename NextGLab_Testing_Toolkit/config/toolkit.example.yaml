@@ -1,0 +1,70 @@
+# NextGLab Testing Toolkit — copy to toolkit.yaml and edit for your lab.
+# Nothing here is baked into the product; all paths and identities come from this file.
+
+product:
+  name: NextGLab Testing Toolkit
+  short_name: NextGLab
+  org: NextG Wireless Lab
+
+paths:
+  data_dir: ./data
+  testcases_dir: ./data/testcases
+  logs_dir: ./data/logs
+  exports_dir: ./data/exports
+  runs_dir: ./data/runs
+  faiss_dir: ./data/faiss
+
+# System under test — agent may read/edit files here to remediate failures found by Val/Debug.
+sut:
+  enabled: true
+  # Absolute or repo-relative path to the SUT workspace (configs, stacks, test harness).
+  root: ./sut
+  # Optional allowlist of relative globs the agent may edit (empty = all under root).
+  editable_globs:
+    - "**/*.conf"
+    - "**/*.yaml"
+    - "**/*.yml"
+    - "**/*.json"
+    - "**/*.py"
+    - "**/*.sh"
+    - "**/*.txt"
+  # Files matching these are never written.
+  deny_globs:
+    - "**/.env"
+    - "**/secrets/**"
+    - "**/*.pem"
+    - "**/*.key"
+
+llm:
+  # Leave model empty to require LITELLM / env configuration at runtime.
+  model: ""
+  api_base: ""
+  temperature: 0.2
+  top_p: 0.7
+  max_tokens: 4000
+  device: cpu
+  # Leave role models empty to use the shared llm.model for Gen, Val, and Agent.
+  roles:
+    generator: {}   # Gen-LLM override
+    validator: {}   # Val-LLM (+ Debug) override
+    agent: {}       # OpenCode agent override
+    fixer: {}       # Autofix; inherits validator when empty
+
+
+gen:
+  # FAISS dataset + encoder/reranker (required for Gen-LLM on new cases).
+  hf_repo: prnshv/3gpp_RAG
+  embedding_model: BAAI/bge-large-en-v1.5
+  reranker_model: BAAI/bge-reranker-v2-m3
+  retrieve_k: 100
+  device: cpu   # cpu | cuda | cuda:0 | mps — also editable in Settings → FAISS
+
+
+agent:
+  name: nextglab-testing
+  backend: opencode
+  base_url: ""
+  # Chat starters are loaded from data/starters.json when present; otherwise empty.
+
+dashboard:
+  poll_interval_ms: 5000

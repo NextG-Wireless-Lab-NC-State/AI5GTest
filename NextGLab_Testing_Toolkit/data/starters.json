@@ -1,0 +1,4 @@
+[
+  "Show the library procedure for the open case as from → message → to, then validate against my logs",
+  "Author a new case that is not in the library with Gen-LLM, save it, then debug unmatched steps on the SUT"
+]
