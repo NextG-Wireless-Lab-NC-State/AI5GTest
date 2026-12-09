@@ -243,7 +243,12 @@ export function SutPanel() {
       ) : (
         <>
           <div className="border-b border-console-border px-3 py-2 space-y-2">
-            <div className="text-xs font-semibold text-slate-300">Packet captures</div>
+            <div className="text-xs font-semibold text-slate-300">
+              Packet captures
+              {captures.length > 0 ? (
+                <span className="ml-1.5 font-normal text-slate-500">({captures.length})</span>
+              ) : null}
+            </div>
             <p className="text-[11px] text-slate-500">
               Listed from the connected stack. <span className="text-slate-300">Drag</span> a capture onto
               the Agent chat to ask questions or run a test case — clicking does not pick a case.
@@ -252,14 +257,17 @@ export function SutPanel() {
               <p className="text-[11px] text-sky-400/90 font-mono">{dragHint}</p>
             ) : null}
             {captures.length > 0 ? (
-              <div className="flex flex-col gap-1">
+              <div
+                className="flex max-h-[156px] flex-col gap-1 overflow-y-auto pr-1"
+                aria-label={`Packet captures (${captures.length})`}
+              >
                 {captures.map((c) => (
                   <div
                     key={c.path}
                     draggable={!busy}
                     onDragStart={(e) => onCaptureDragStart(e, c)}
                     onDragEnd={onCaptureDragEnd}
-                    className="flex items-center gap-1 rounded border border-console-border/60 bg-console-bg px-1.5 py-1 text-[10px] font-mono text-slate-300 cursor-grab active:cursor-grabbing hover:border-sky-700/50"
+                    className="flex h-7 shrink-0 items-center gap-1 rounded border border-console-border/60 bg-console-bg px-1.5 text-[10px] font-mono text-slate-300 cursor-grab active:cursor-grabbing hover:border-sky-700/50"
                     title={`${c.path}\nDrag to Agent chat`}
                   >
                     <GripVertical className="h-3 w-3 shrink-0 text-slate-600" aria-hidden />
