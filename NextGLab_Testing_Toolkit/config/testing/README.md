@@ -29,6 +29,7 @@ DEEPSEEK_API_KEY=your-key-here
 - `OPENCODE_MODEL=deepseek/deepseek-chat` (OpenCode Agent)
 - `DEEPSEEK_API_KEY` exported for both LiteLLM and OpenCode
 - Installs OpenCode CLI if missing (required for Agent chat)
+- Waits up to 30 s for OpenCode to report the `nextglab-testing` MCP server as connected, and exits with an error if it does not (the dashboard **Tools** pill shows the same status)
 
 ## Run
 
@@ -47,4 +48,6 @@ DEEPSEEK_API_KEY=your-key-here
 .\scripts\start_testing.ps1
 ```
 
-Open the dashboard URL printed by the script. SUT is already linked to `sut/testing`; import a capture from the SUT tab (or ask the Agent) and try prompts.
+Open the dashboard URL printed by the script. SUT is already linked to `sut/testing`. Drag a capture from **SUT → Packet captures** onto the Agent chat and ask, for example, “run this for tc 05” — the Experiment opens mid-turn and Live Progress fills in as Val compares each step.
+
+Sample prompts that work against the bundled captures: “what test cases can we run”, “validate UE Initial Access” (TC-07), “run this for tc 05” with `tc-05-gnb-du-initiated-ue-context-release.json` attached.

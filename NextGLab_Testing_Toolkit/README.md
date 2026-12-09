@@ -14,7 +14,7 @@ Someone cloning this repo must install **all** of the following. The agent canno
 | **Node.js 20+** and **npm** or **pnpm** | Operator dashboard (Agent + Experiment UI) | [nodejs.org](https://nodejs.org/) |
 | **Git** | Clone this repo | OS / Xcode CLT / Git for Windows |
 | **LLM gateway** (LiteLLM or OpenAI-compatible) | Every Gen / Val / Debug / Agent model call | Set `LITELLM_BASE_URL`, `LITELLM_API_KEY`, model id in `.env` and `config/litellm-config.json` |
-| **Agent runtime** (local agent CLI + service on the URL in `.env`) | Agent chat, MCP tools to library / SUT / Val | Install the agent CLI, set `OPENCODE_*` (see `.env.example`), keep the agent service running with the toolkit |
+| **Agent runtime** (OpenCode CLI + service on the URL in `.env`) | Agent chat, MCP tools to library / SUT / Val | Installed by `ensure_deps` when missing; set `OPENCODE_*` (see `.env.example`). The toolkit MCP server is launched by `scripts/run_ngl_mcp.mjs` (Node, cross-platform Python lookup) |
 | **Wireshark `tshark` on PATH** (preferred) **and** Python **`pyshark`** via `pip install -e ".[pcap]"` | Agent/chat PCAP ingest and conversion to Val windows | [wireshark.org](https://www.wireshark.org/) — enable CLI/`tshark` on PATH. Bootstrap installs the `[pcap]` extra. |
 | **Connected SUT directory** | Agent finds lab captures/configs and remediates | Point `sut.root` in `config/toolkit.yaml`, **Connect** in the SUT tab (stack configs + `captures/`) |
 
@@ -47,6 +47,8 @@ For a shared API preset (DeepSeek Chat) plus a bundled SUT with sample protocol 
 1. Put your DeepSeek key in `.env` as `DEEPSEEK_API_KEY=…` (gitignored — never commit).
 2. Run `./scripts/start_testing.sh` (or `.\scripts\start_testing.ps1`).
 
+The script re-runs `ensure_deps`, uses `deepseek/deepseek-chat` for Gen/Val (LiteLLM) and the Agent (OpenCode), links the SUT to `sut/testing`, and waits up to 30 s for the Agent's toolkit tools to connect — it stops with an error rather than starting an Agent without tools.
+
 Details: `config/testing/README.md`. The committed preset has **no** API key; only the model / SUT wiring is in git.
 
 ## How to use it
@@ -69,18 +71,26 @@ Details: `config/testing/README.md`. The committed preset has **no** API key; on
    - ensure SUT is connected (`sut_info`), list/import captures (`list_sut_captures` / `import_sut_capture`) or ingest an attached/path PCAP (`ingest_capture`);
    - `create_run` + `run_validation`;
    - summarize results so the console opens the **Experiment** pane.
-4. Or **attach a PCAP / JSON** in the chat composer and name the case — same path, no second confirmation needed.
+4. Or **attach a PCAP / JSON** in the chat composer — or **drag a capture from the SUT tab** onto the chat — and name the case (e.g. “run this for tc 05”). Same path, no second confirmation needed.
+
+While a turn runs:
+
+- Agent text streams in; tool calls and provider retries show in the activity list.
+- Your message shows a chip for each attached capture (name · window count), also after reopening the chat.
+- The **Experiment** pane opens as soon as the agent creates the run, and **Live Progress** plots each step against the log window it was compared with, updating every few seconds until pass/fail.
+- The top bar **Tools** pill shows whether the Agent's toolkit tools (MCP server `nextglab-testing`) are connected. If it is not *connected*, the agent cannot reach the library or Val — restart the stack and run `doctor`.
 
 ### 3. Connect the system under test
 
 1. Open the **SUT** tab → path to lab stack → **Connect**.
 2. Captures (JSON windows and/or PCAPs the agent can ingest) live under that tree, often `captures/`.
-3. Without a connected SUT, the agent cannot collect lab logs or remediate configs.
+3. **Packet captures** lists them (five rows visible, scroll for more). Drag one onto the Agent chat to attach it; clicking a row does not pick a case. With an Experiment open, **to exp** attaches it to that experiment only.
+4. Without a connected SUT, the agent cannot collect lab logs or remediate configs.
 
 ### 4. Manual Library → Experiment (same APIs)
 
 1. **Library** → open a case → **Experiment**.
-2. Attach a capture → **Start validate** → pause/cancel as needed.
+2. Attach a capture → **Start validate** → watch **Live Progress** (step × log window) → pause/cancel as needed.
 3. On failure: Debug / logs, then SUT remediations (or ask the Agent).
 
 ### 5. Author a new procedure

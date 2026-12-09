@@ -59,6 +59,21 @@ Local notes (America/New_York).
 - Agent chat stream: bridge surfaces provider rate-limit retries; `/api/chat/stream` forwards bridge `content` on `done`
 - `scripts/ensure_deps.sh` / `.ps1` — shared default installer (venv + pip `[pcap]`, dashboard npm, OpenCode, tshark when apt/sudo allow); bootstrap and all start scripts call it before launching
 
+### Agent ↔ toolkit tools
+
+- MCP server launched via `scripts/run_ngl_mcp.mjs` (finds the venv / `python3` / `py` on any OS) — fixes `spawn python` failures
+- `/api/stack` reports `agent_tools`; top bar **Tools** pill; `doctor` and `start_testing` check the MCP server is connected
+- Agent instructions: call toolkit MCP tools directly; `run_validation` blocks and the same turn reports pass/fail
+- Bridge keeps the event stream open through long tool calls, maps tool ids → names, and forwards run / validation ids mid-turn (`artifacts` stream event) so the Experiment opens while the agent works
+- No more “Untitled case” Experiment when a turn produced no case / run ids
+
+### Console
+
+- SUT **Packet captures**: drag a capture onto Agent chat to attach it; list shows five rows and scrolls, with a count
+- Chat: user messages show attachment chips (name · windows), restored when a chat is reopened
+- **Live Progress** for agent-driven validation: `/api/val/run` writes partial points / results / status onto the run after every comparison; the console polls and plots step × log window
+- Fixed stored `val_live_points` missing `log_index` (graph was empty for agent runs); older runs are re-plotted from `val_results`
+
 ## 2026-12-08 (evening) — Val→Debug, PCAP analyzer, Files workspace
 
 ### Validate → Debug
