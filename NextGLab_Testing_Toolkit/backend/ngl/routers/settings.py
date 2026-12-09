@@ -128,12 +128,14 @@ def read_llm_settings() -> dict[str, Any]:
             llm.get("api_key")
             or settings.litellm_api_key
             or settings.llm_api_key
+            or settings.deepseek_api_key
             or settings.gemini_api_key
         ),
         "api_key_masked": _mask_key(
             llm.get("api_key")
             or settings.litellm_api_key
             or settings.llm_api_key
+            or settings.deepseek_api_key
             or settings.gemini_api_key
         ),
         "temperature": float(llm.get("temperature", 0.2)),
