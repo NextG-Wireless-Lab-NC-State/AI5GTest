@@ -3,7 +3,7 @@ import { Paperclip, Square, Send, X } from 'lucide-react'
 import { api } from '../api'
 import { ChatMarkdown } from '../components/ChatMarkdown'
 import { SUT_CAPTURE_DRAG_TYPE } from './SutPanel'
-import { uid, useStore } from '../store'
+import { livePointsFromRun, uid, useStore } from '../store'
 
 const ACTIVE_RUN_STATUSES = new Set(['pending', 'running', 'validating'])
 const RUN_POLL_MS = 4000
@@ -68,6 +68,12 @@ export function Conversation() {
               | 'assistant'
               | 'system',
             content: String(m.content || ''),
+            attachments: Array.isArray(m.meta?.attachments)
+              ? m.meta.attachments.map((a: any) => ({
+                  name: String(a.name || a.path || 'capture'),
+                  windows: typeof a.windows === 'number' ? a.windows : undefined,
+                }))
+              : undefined,
           })),
           checklist: (row.checklist as any) || [],
           planMarkdown: String(row.plan_markdown || ''),
@@ -127,7 +133,8 @@ export function Conversation() {
       logPath: String(meta.log_file || ''),
       logFileName: String(meta.log_name || state.logFileName || ''),
       valResults: (row.val_results as any) || (meta.val_results as any) || [],
-      valLivePoints: (row.val_live_points as any) || (meta.val_live_points as any) || [],
+      valLivePoints: livePointsFromRun(row, meta),
+      valLastExplanation: String(meta.val_last_explanation || state.valLastExplanation || ''),
       anomalies: (row.anomalies as any) || (meta.anomalies as any) || [],
       validationId: resolvedVal || String(meta.validation_id || '') || null,
       experimentStatus: inFlight
@@ -139,7 +146,7 @@ export function Conversation() {
             : status === 'stopped'
               ? 'stopped'
               : 'completed',
-      valStatusText: inFlight ? 'Agent is validating…' : status,
+      valStatusText: inFlight ? String(meta.val_status || 'Agent is validating…') : status,
       valLiveRunning: false,
       runStage: 'validate',
       runStages: {
@@ -396,7 +403,14 @@ export function Conversation() {
 
     setDraft('')
     setPending([])
-    appendMessage({ id: uid(), role: 'user', content: display })
+    appendMessage({
+      id: uid(),
+      role: 'user',
+      content: display,
+      attachments: attachments.length
+        ? attachments.map((a) => ({ name: a.name, windows: a.windows }))
+        : undefined,
+    })
     appendMessage({ id: uid(), role: 'assistant', content: '' })
     set({ streaming: true, statusLine: 'working' })
     setStreamAct([])
@@ -562,6 +576,21 @@ export function Conversation() {
               ) : (
                 m.content
               )}
+              {m.attachments?.length ? (
+                <div className="mt-1.5 flex flex-wrap gap-1.5">
+                  {m.attachments.map((a, i) => (
+                    <span
+                      key={`${a.name}-${i}`}
+                      className="inline-flex items-center gap-1 rounded border border-sky-800/60 bg-console-bg px-2 py-0.5 text-[10px] font-mono text-sky-200"
+                      title="Attached capture"
+                    >
+                      <Paperclip className="h-3 w-3" />
+                      {a.name}
+                      {a.windows != null ? ` · ${a.windows}w` : ''}
+                    </span>
+                  ))}
+                </div>
+              ) : null}
             </div>
           </div>
         ))}

@@ -91,8 +91,12 @@ def val_run(req: ValRunRequest):
 
     config = settings.role_llm("validator")
     try:
-        results = run_validation(steps=steps, log_data=log_data, config=config)
+        results = run_validation(
+            steps=steps, log_data=log_data, config=config, event_cb=_run_progress_cb(req)
+        )
     except Exception as exc:  # noqa: BLE001
+        if req.run_id:
+            store.update_run(req.run_id, status="failed", meta={"error": str(exc)})
         raise HTTPException(500, str(exc)) from exc
 
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
@@ -131,20 +135,61 @@ def val_run(req: ValRunRequest):
     }
 
 
+def _live_point(step: Any, log_index: Any, label: Any, confidence: Any) -> dict[str, Any]:
+    """Same shape the dashboard ProgressChart plots (step × log window)."""
+    return {
+        "step": int(step or 0),
+        "log_index": int(log_index),
+        "label": str(label or ""),
+        "confidence_score": confidence or 0,
+    }
+
+
 def _live_points_from_results(results: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    return [
+        _live_point(r.get("step"), r["log_window"], r.get("label"), r.get("confidence_score"))
+        for r in results
+        if r.get("log_window") is not None
+    ]
+
+
+def _run_progress_cb(req: ValRunRequest):
+    """Persist Val progress onto the experiment run so pollers (agent-driven runs) see it live."""
+    if not req.run_id:
+        return None
     points: list[dict[str, Any]] = []
-    for row in results:
-        step = int(row.get("step") or 0)
-        label = str(row.get("label") or "").upper()
-        points.append(
-            {
-                "step": step,
-                "ok": label == "YES",
-                "label": label,
-                "confidence": row.get("confidence_score"),
+    partial: list[dict[str, Any]] = []
+
+    def cb(ev: dict[str, Any]) -> None:
+        etype = ev.get("type")
+        meta: dict[str, Any] = {}
+        if etype == "start":
+            meta = {"val_results": [], "val_live_points": [], "val_status": ev.get("status")}
+        elif etype == "compare":
+            points.append(
+                _live_point(
+                    ev.get("step"), ev.get("log_index"), ev.get("label"), ev.get("confidence_score")
+                )
+            )
+            if isinstance(ev.get("result"), dict):
+                partial.append(ev["result"])
+            meta = {
+                "val_live_points": points,
+                "val_results": partial,
+                "val_status": ev.get("status"),
+                "val_last_explanation": str(ev.get("explanation") or "")[:1200],
             }
-        )
-    return points
+        elif etype == "miss" and isinstance(ev.get("result"), dict):
+            partial.append(ev["result"])
+            meta = {"val_results": partial, "val_status": ev.get("status")}
+        if not meta:
+            return
+        try:
+            store.update_run(req.run_id, status="running", meta=meta)
+        except Exception:  # noqa: BLE001
+            pass
+
+    return cb
 
 
 def _write_experiment_results(
@@ -170,6 +215,7 @@ def _write_experiment_results(
                 "val_results": results,
                 "val_live_points": _live_points_from_results(results),
                 "val_summary": summary,
+                "val_status": f"Val-LLM complete · {yes}/{total_steps} steps matched",
             },
         )
     except Exception:  # noqa: BLE001

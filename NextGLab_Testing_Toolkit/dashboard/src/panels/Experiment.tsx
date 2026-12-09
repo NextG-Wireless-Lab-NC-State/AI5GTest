@@ -3,7 +3,7 @@ import { ArrowLeft, Loader2, Pause, X } from 'lucide-react'
 import { api } from '../api'
 import { ProgressChart } from '../components/ProgressChart'
 import { parseProcedure } from '../procedure'
-import { stepsToText, useStore } from '../store'
+import { livePointsFromRun, stepsToText, useStore } from '../store'
 import { LogsDrawer } from './LogsDrawer'
 
 function parseSteps(text: string): string[] {
@@ -454,7 +454,7 @@ export function Experiment() {
         logPath: logFile,
         logFileName: logName || (logFile ? logFile.split(/[/\\]/).pop() || '' : ''),
         valResults: (row.val_results as any) || (meta.val_results as any) || [],
-        valLivePoints: (row.val_live_points as any) || (meta.val_live_points as any) || [],
+        valLivePoints: livePointsFromRun(row, meta),
         anomalies: (row.anomalies as any) || (meta.anomalies as any) || [],
         validationId: String(meta.validation_id || '') || null,
         debugId: String(meta.debug_id || '') || null,

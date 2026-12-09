@@ -7,6 +7,7 @@ export type ChatMsg = {
   content: string
   options?: string[]
   activity?: string[]
+  attachments?: { name: string; windows?: number }[]
 }
 
 export type RankedDoc = {
@@ -73,6 +74,32 @@ export type ValLivePoint = {
   log_index: number
   label: string
   confidence_score?: number
+}
+
+/** Chart points from a stored run; older runs saved points without log_index, so fall back to results. */
+export function livePointsFromRun(
+  row: Record<string, unknown>,
+  meta: Record<string, unknown>,
+): ValLivePoint[] {
+  const raw = ((row.val_live_points || meta.val_live_points) as Record<string, unknown>[]) || []
+  const pts = raw
+    .map((p) => ({
+      step: Number(p.step),
+      log_index: Number(p.log_index ?? p.log_window),
+      label: String(p.label || ''),
+      confidence_score: Number(p.confidence_score ?? p.confidence ?? 0),
+    }))
+    .filter((p) => p.step > 0 && Number.isFinite(p.log_index))
+  if (pts.length) return pts
+  const results = ((row.val_results || meta.val_results) as Record<string, unknown>[]) || []
+  return results
+    .filter((r) => r.log_window != null)
+    .map((r) => ({
+      step: Number(r.step),
+      log_index: Number(r.log_window),
+      label: String(r.label || ''),
+      confidence_score: Number(r.confidence_score || 0),
+    }))
 }
 
 /** Experiment lifecycle shown in the Experiment block (not a workspace tab). */
