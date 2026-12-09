@@ -25,7 +25,9 @@ GEMINI_API_KEY=your-key-here
 
 - `NGL_TOOLKIT_CONFIG=config/testing/toolkit.yaml`
 - `LITELLM_CONFIG_PATH=config/testing/litellm-config.local.json`
-- `DEFAULT_LLM_MODEL` / `OPENCODE_MODEL=gemini/gemma-4-26b-a4b-it`
+- `DEFAULT_LLM_MODEL=gemini/gemma-4-26b-a4b-it` (LiteLLM Val/Gen)
+- `OPENCODE_MODEL=google/gemma-4-26b-a4b-it` (OpenCode Agent catalog)
+- Installs OpenCode CLI if missing (required for Agent chat)
 
 ## Run
 

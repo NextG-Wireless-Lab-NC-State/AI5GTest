@@ -44,8 +44,24 @@ fi
 if ! command -v tshark >/dev/null 2>&1; then
   echo "REQUIRED: tshark not on PATH — install Wireshark CLI tools. Doctor will fail until fixed."
 fi
+
+# Agent runtime is required for the product — install OpenCode if missing.
+export PATH="${HOME}/.opencode/bin:${PATH}"
 if ! command -v opencode >/dev/null 2>&1; then
-  echo "REQUIRED: Agent CLI not on PATH — install/configure agent runtime (.env OPENCODE_*). Doctor will fail until fixed."
+  echo "Installing OpenCode Agent CLI (required)…"
+  if command -v curl >/dev/null 2>&1; then
+    curl -fsSL https://opencode.ai/v2/install | bash
+    export PATH="${HOME}/.opencode/bin:${PATH}"
+  elif command -v npm >/dev/null 2>&1; then
+    npm install -g @opencode/cli@latest
+  else
+    echo "ERROR: cannot install OpenCode — need curl or npm." >&2
+  fi
+fi
+if command -v opencode >/dev/null 2>&1; then
+  echo "OpenCode: $(opencode --version 2>/dev/null | head -1) ($(command -v opencode))"
+else
+  echo "REQUIRED: OpenCode still missing — install from https://opencode.ai (curl -fsSL https://opencode.ai/v2/install | bash)."
 fi
 
 echo ""

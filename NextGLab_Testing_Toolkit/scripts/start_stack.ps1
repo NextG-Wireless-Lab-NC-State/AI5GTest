@@ -2,8 +2,37 @@
 $Root = Split-Path -Parent $PSScriptRoot
 Set-Location $Root
 
+$envFile = Join-Path $Root ".env"
+if (Test-Path $envFile) {
+  Get-Content $envFile | ForEach-Object {
+    $line = $_.Trim()
+    if (-not $line -or $line.StartsWith("#")) { return }
+    $i = $line.IndexOf("=")
+    if ($i -lt 1) { return }
+    $name = $line.Substring(0, $i).Trim()
+    $val = $line.Substring($i + 1).Trim()
+    if (-not [string]::IsNullOrWhiteSpace($name)) {
+      Set-Item -Path "Env:$name" -Value $val
+    }
+  }
+}
+
 $env:PYTHONPATH = Join-Path $Root "backend"
 $env:AI5G_LLM_BACKEND = if ($env:AI5G_LLM_BACKEND) { $env:AI5G_LLM_BACKEND } else { "litellm" }
+
+$ocBin = Join-Path $env:USERPROFILE ".opencode\bin"
+if (Test-Path $ocBin) { $env:Path = "$ocBin;$env:Path" }
+if (-not (Get-Command opencode -ErrorAction SilentlyContinue)) {
+  Write-Host "Installing OpenCode Agent CLI (required)…"
+  if (Get-Command npm -ErrorAction SilentlyContinue) {
+    npm install -g @opencode/cli@latest
+  } else {
+    throw "OpenCode not on PATH — Agent is required. Install: npm i -g @opencode/cli"
+  }
+}
+if (-not (Get-Command opencode -ErrorAction SilentlyContinue)) {
+  throw "OpenCode still missing after install — Agent is required."
+}
 
 @("faiss", "exports", "logs", "runs", "uploads") | ForEach-Object {
   New-Item -ItemType Directory -Force -Path (Join-Path "data" $_) | Out-Null
@@ -22,12 +51,8 @@ if (Test-Path "dashboard\node_modules") {
   Write-Warning "dashboard deps missing — run bootstrap first"
 }
 
-if (Get-Command opencode -ErrorAction SilentlyContinue) {
-  Write-Host "Starting OpenCode on :4096…"
-  Start-Process -FilePath "powershell" -ArgumentList "-File", (Join-Path $Root "scripts\run_opencode_serve.ps1") -WorkingDirectory $Root
-} else {
-  Write-Warning "opencode missing — Agent Window will be offline"
-}
+Write-Host "Starting OpenCode on :4096…"
+Start-Process -FilePath "powershell" -ArgumentList "-File", (Join-Path $Root "scripts\run_opencode_serve.ps1") -WorkingDirectory $Root
 
 Start-Sleep -Seconds 2
 try {

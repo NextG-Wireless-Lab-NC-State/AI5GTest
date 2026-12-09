@@ -55,10 +55,35 @@ export NGL_TOOLKIT_CONFIG="$TOOLKIT_CFG"
 export LITELLM_CONFIG_PATH="$LOCAL_CFG"
 export AI5G_LLM_BACKEND="${AI5G_LLM_BACKEND:-litellm}"
 export LLM_BACKEND="${LLM_BACKEND:-litellm}"
+# LiteLLM (Val/Gen) uses gemini/…; OpenCode catalog uses google/…
 export DEFAULT_LLM_MODEL="${DEFAULT_LLM_MODEL:-gemini/gemma-4-26b-a4b-it}"
-export OPENCODE_MODEL="${OPENCODE_MODEL:-gemini/gemma-4-26b-a4b-it}"
+export OPENCODE_MODEL="${OPENCODE_MODEL:-google/gemma-4-26b-a4b-it}"
 export GEMINI_API_KEY="$KEY"
 export LITELLM_API_KEY="${LITELLM_API_KEY:-$KEY}"
+export PATH="${HOME}/.opencode/bin:${PATH}"
+
+# OpenCode is required for Agent chat — install if missing (same as bootstrap).
+if ! command -v opencode >/dev/null 2>&1; then
+  echo "Installing OpenCode Agent CLI (required for testing mode)…"
+  if command -v curl >/dev/null 2>&1; then
+    curl -fsSL https://opencode.ai/v2/install | bash
+    export PATH="${HOME}/.opencode/bin:${PATH}"
+  elif command -v npm >/dev/null 2>&1; then
+    npm install -g @opencode/cli@latest
+  fi
+fi
+if ! command -v opencode >/dev/null 2>&1; then
+  echo "ERROR: OpenCode not on PATH after install attempt. Agent is required." >&2
+  echo "  Install: curl -fsSL https://opencode.ai/v2/install | bash" >&2
+  exit 1
+fi
+if [[ -z "${OPENCODE_PASSWORD:-}" ]]; then
+  # Stable local password so the toolkit bridge can authenticate.
+  export OPENCODE_PASSWORD="ngl-testing-local"
+  if [[ -f .env ]] && ! grep -q '^OPENCODE_PASSWORD=' .env; then
+    echo "OPENCODE_PASSWORD=${OPENCODE_PASSWORD}" >> .env
+  fi
+fi
 
 mkdir -p data/{faiss,exports,logs,runs,uploads}
 export PYTHONPATH="${ROOT}/backend:${PYTHONPATH:-}"
@@ -66,7 +91,8 @@ export PYTHONPATH="${ROOT}/backend:${PYTHONPATH:-}"
 echo "=== NextGLab TESTING mode ==="
 echo "  toolkit:  $NGL_TOOLKIT_CONFIG"
 echo "  llm cfg:  $LITELLM_CONFIG_PATH"
-echo "  model:    $DEFAULT_LLM_MODEL"
+echo "  val/gen:  $DEFAULT_LLM_MODEL"
+echo "  agent:    $OPENCODE_MODEL ($(opencode --version 2>/dev/null | head -1))"
 echo "  SUT:      ./sut/testing (pre-linked captures)"
 echo "  key:      from env (not written to GitHub)"
 echo ""
@@ -84,14 +110,9 @@ else
   echo "WARN: dashboard deps missing — run bootstrap first"
 fi
 
-if command -v opencode >/dev/null 2>&1; then
-  echo "Starting OpenCode on :4096…"
-  ./scripts/run_opencode_serve.sh &
-  OC_PID=$!
-else
-  OC_PID=""
-  echo "WARN: opencode missing — Agent Window will be offline (Val/Debug/Settings still work)"
-fi
+echo "Starting OpenCode on :4096…"
+./scripts/run_opencode_serve.sh &
+OC_PID=$!
 
 sleep 2
 curl -s http://127.0.0.1:8000/api/env/connection | python3 -m json.tool || true

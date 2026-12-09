@@ -7,6 +7,23 @@ if [[ -f .venv/bin/activate ]]; then
   # shellcheck disable=SC1091
   source .venv/bin/activate
 fi
+if [[ -f .env ]]; then
+  set -a
+  # shellcheck disable=SC1091
+  source .env
+  set +a
+fi
+
+export PATH="${HOME}/.opencode/bin:${PATH}"
+if ! command -v opencode >/dev/null 2>&1; then
+  echo "Installing OpenCode Agent CLI (required)…"
+  curl -fsSL https://opencode.ai/v2/install | bash
+  export PATH="${HOME}/.opencode/bin:${PATH}"
+fi
+if ! command -v opencode >/dev/null 2>&1; then
+  echo "ERROR: OpenCode not on PATH — Agent is required. Run bootstrap or: curl -fsSL https://opencode.ai/v2/install | bash" >&2
+  exit 1
+fi
 
 mkdir -p data/{faiss,exports,logs,runs,uploads}
 export PYTHONPATH="${ROOT}/backend:${PYTHONPATH:-}"
@@ -25,14 +42,9 @@ else
   echo "WARN: dashboard deps missing — run bootstrap first"
 fi
 
-if command -v opencode >/dev/null 2>&1; then
-  echo "Starting OpenCode on :4096…"
-  ./scripts/run_opencode_serve.sh &
-  OC_PID=$!
-else
-  OC_PID=""
-  echo "WARN: opencode missing — Agent Window will be offline"
-fi
+echo "Starting OpenCode on :4096…"
+./scripts/run_opencode_serve.sh &
+OC_PID=$!
 
 sleep 2
 curl -s http://127.0.0.1:8000/api/env/connection | python3 -m json.tool || true

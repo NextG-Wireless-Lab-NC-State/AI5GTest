@@ -56,11 +56,29 @@ $env:NGL_TOOLKIT_CONFIG = $ToolkitCfg
 $env:LITELLM_CONFIG_PATH = $LocalCfg
 $env:AI5G_LLM_BACKEND = if ($env:AI5G_LLM_BACKEND) { $env:AI5G_LLM_BACKEND } else { "litellm" }
 $env:LLM_BACKEND = if ($env:LLM_BACKEND) { $env:LLM_BACKEND } else { "litellm" }
+# LiteLLM (Val/Gen) uses gemini/…; OpenCode catalog uses google/…
 $env:DEFAULT_LLM_MODEL = if ($env:DEFAULT_LLM_MODEL) { $env:DEFAULT_LLM_MODEL } else { "gemini/gemma-4-26b-a4b-it" }
-$env:OPENCODE_MODEL = if ($env:OPENCODE_MODEL) { $env:OPENCODE_MODEL } else { "gemini/gemma-4-26b-a4b-it" }
+$env:OPENCODE_MODEL = if ($env:OPENCODE_MODEL) { $env:OPENCODE_MODEL } else { "google/gemma-4-26b-a4b-it" }
 $env:GEMINI_API_KEY = $Key
 if (-not $env:LITELLM_API_KEY) { $env:LITELLM_API_KEY = $Key }
 $env:PYTHONPATH = Join-Path $Root "backend"
+
+$ocBin = Join-Path $env:USERPROFILE ".opencode\bin"
+if (Test-Path $ocBin) { $env:Path = "$ocBin;$env:Path" }
+if (-not (Get-Command opencode -ErrorAction SilentlyContinue)) {
+  Write-Host "Installing OpenCode Agent CLI (required for testing mode)…"
+  if (Get-Command npm -ErrorAction SilentlyContinue) {
+    npm install -g @opencode/cli@latest
+  } else {
+    throw "OpenCode not on PATH. Install: npm i -g @opencode/cli  (required for Agent)"
+  }
+}
+if (-not (Get-Command opencode -ErrorAction SilentlyContinue)) {
+  throw "OpenCode still missing after install — Agent is required."
+}
+if (-not $env:OPENCODE_PASSWORD) {
+  $env:OPENCODE_PASSWORD = "ngl-testing-local"
+}
 
 @("faiss", "exports", "logs", "runs", "uploads") | ForEach-Object {
   New-Item -ItemType Directory -Force -Path (Join-Path "data" $_) | Out-Null
@@ -69,7 +87,8 @@ $env:PYTHONPATH = Join-Path $Root "backend"
 Write-Host "=== NextGLab TESTING mode ==="
 Write-Host "  toolkit:  $($env:NGL_TOOLKIT_CONFIG)"
 Write-Host "  llm cfg:  $($env:LITELLM_CONFIG_PATH)"
-Write-Host "  model:    $($env:DEFAULT_LLM_MODEL)"
+Write-Host "  val/gen:  $($env:DEFAULT_LLM_MODEL)"
+Write-Host "  agent:    $($env:OPENCODE_MODEL) ($(opencode --version))"
 Write-Host "  SUT:      ./sut/testing (pre-linked captures)"
 Write-Host "  key:      from env (not written to GitHub)"
 Write-Host ""
@@ -85,12 +104,8 @@ if (Test-Path "dashboard\node_modules") {
   Write-Warning "dashboard deps missing — run bootstrap first"
 }
 
-if (Get-Command opencode -ErrorAction SilentlyContinue) {
-  Write-Host "Starting OpenCode on :4096…"
-  Start-Process -FilePath "powershell" -ArgumentList "-File", (Join-Path $Root "scripts\run_opencode_serve.ps1") -WorkingDirectory $Root
-} else {
-  Write-Warning "opencode missing — Agent Window will be offline (Val/Debug/Settings still work)"
-}
+Write-Host "Starting OpenCode on :4096…"
+Start-Process -FilePath "powershell" -ArgumentList "-File", (Join-Path $Root "scripts\run_opencode_serve.ps1") -WorkingDirectory $Root
 
 Start-Sleep -Seconds 2
 try {

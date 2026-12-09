@@ -46,8 +46,27 @@ Pop-Location
 if (-not (Get-Command tshark -ErrorAction SilentlyContinue)) {
   Write-Warning "REQUIRED: tshark not on PATH — install Wireshark CLI tools. Doctor will fail until fixed."
 }
+
+# Agent runtime is required — install OpenCode if missing.
+$ocBin = Join-Path $env:USERPROFILE ".opencode\bin"
+if (Test-Path $ocBin) {
+  $env:Path = "$ocBin;$env:Path"
+}
 if (-not (Get-Command opencode -ErrorAction SilentlyContinue)) {
-  Write-Warning "REQUIRED: Agent CLI not on PATH — install/configure agent runtime (.env OPENCODE_*). Doctor will fail until fixed."
+  Write-Host "Installing OpenCode Agent CLI (required)…"
+  if (Get-Command npm -ErrorAction SilentlyContinue) {
+    npm install -g @opencode/cli@latest
+  } elseif (Get-Command curl.exe -ErrorAction SilentlyContinue) {
+    curl.exe -fsSL https://opencode.ai/v2/install | bash
+    if (Test-Path $ocBin) { $env:Path = "$ocBin;$env:Path" }
+  } else {
+    Write-Warning "Cannot install OpenCode automatically — install from https://opencode.ai (npm i -g @opencode/cli)."
+  }
+}
+if (Get-Command opencode -ErrorAction SilentlyContinue) {
+  Write-Host "OpenCode: $(opencode --version) ($(Get-Command opencode).Source)"
+} else {
+  Write-Warning "REQUIRED: OpenCode still missing — Agent chat will not work until installed."
 }
 
 Write-Host ""
