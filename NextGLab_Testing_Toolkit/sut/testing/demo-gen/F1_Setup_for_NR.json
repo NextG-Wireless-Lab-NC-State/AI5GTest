@@ -1,0 +1,1006 @@
+{
+    "title": "F1 Setup for NR",
+    "prompt": "Give the procedure for F1 Setup, succesfull operation between gNB-CU and gNB-DU for O-RAN NR C-Plane",
+    "final_prompt": "\nYou are an O-RAN assistant for question-answering tasks. Use the following pieces of retrieved context to answer the question in as much detail as possible. These are the relevant documents from the official O-RAN Specifications:\n\n#### 8.2.3.2 Successful Operation\n\nFigure 8.2.3.2-1: F1 Setup procedure: Successful Operation\n\nThe gNB-DU initiates the procedure by sending a F1 SETUP REQUEST message\nincluding the appropriate data to the gNB-CU. The gNB-CU responds with a\nF1 SETUP RESPONSE message including the appropriate data.\n\nThe exchanged data shall be stored in respective node and used as long\nas there is an operational TNL association. When this procedure is\nfinished, the F1 interface is operational and other F1 messages may be\nexchanged.\n\nIf the F1 SETUP REQUEST message contains the *gNB-DU Name* IE, the\ngNB-CU may use this IE as a human readable name of the gNB-DU. If the F1\nSETUP REQUEST message contains the *Extended gNB-DU Name* IE, the gNB-CU\nmay use this IE as a human readable name of the gNB-DU and shall ignore\nthe *gNB-DU Name* IE if included.\n\nDocument: \n\n#### 8.2.3.2 Successful Operation\n\nFigure 8.2.3.2-1: F1 Setup procedure: Successful Operation\n\nThe gNB-DU initiates the procedure by sending a F1 SETUP REQUEST message\nincluding the appropriate data to the gNB-CU. The gNB-CU responds with a\nF1 SETUP RESPONSE message including the appropriate data.\n\nThe exchanged data shall be stored in respective node and used as long\nas there is an operational TNL association. When this procedure is\nfinished, the F1 interface is operational and other F1 messages may be\nexchanged.\n\nIf the F1 SETUP REQUEST message contains the *gNB-DU Name* IE, the\ngNB-CU may use this IE as a human readable name of the gNB-DU.\n\nIf the F1 SETUP REQUEST message contains the *gNB-DU Served Cells List*\nIE, the gNB-CU shall take into account as specified in TS 38.401 \\[4\\].\n\nFor NG-RAN, the gNB-DU shall include the *gNB-DU System Information* IE\nand the *TAI Slice Support List* IE.\n\nDocument: \n\nThe following list of initial conditions are applicable for this specific test case:\nF1 Setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2]\n2.3.1.14.4 \tProcedure\n1.\tPerform the gNB-CU Configuration Update procedure to activate cells in gNB-DU.\nAn example of how this procedure can be performed (or triggered) is listed below. The exact method to perform (or trigger) this procedure is out of scope of this specification and is left up to the implementation of the DUT.\na.\tStimulate cell activation. One of the possible methods can be to make use of O&M command in the gNB-CU in order to activate cells.\n2.\tPerform the gNB-CU Configuration Update procedure to deactivate cells in gNB-DU. \nAn example of how this procedure can be performed (or triggered) is listed below. The exact method to perform (or trigger) this procedure is out of scope of this specification and is left up to the implementation of the DUT.\n\nDocument: \n\nThe following list of initial conditions are applicable for this specific test case:\nF1 Setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2]\n2.3.1.13.4 \tProcedure\n1.\tPerform the gNB-DU Configuration Update procedure to add cells in gNB-DU.\nAn example of how this procedure can be performed (or triggered) is listed below. The exact method to perform (or trigger) this procedure is out of scope of this specification and is left up to the implementation of the DUT.\na.\tStimulate recovery from cell failure. One of the possible methods can be to make use of O&M command in the gNB-DU in order to make the gNB-DU\u2019s cell recover after the transition to its cell failure status.\n2.\tPerform the gNB-DU Configuration Update procedure to delete cells in gNB-DU.\n\nDocument: \n\nThe following list of initial conditions are applicable for this specific test case:\nF1 Setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2]\n2.3.1.17.4 \tProcedure\n1.\tPerform the gNB-CU Configuration Update procedure to activate cells in gNB-DU.\nAn example of how this procedure can be performed (or triggered) is listed below. The exact method to perform (or trigger) this procedure is out of scope of this specification and is left up to the implementation of the DUT.\na.\tStimulate cell activation. One of the possible methods can be to make use of O&M command in the gNB-CU in order to activate cells.\n2.\tPerform the gNB-CU Configuration Update procedure to deactivate cells in gNB-DU. \nAn example of how this procedure can be performed (or triggered) is listed below. The exact method to perform (or trigger) this procedure is out of scope of this specification and is left up to the implementation of the DUT.\n\nDocument: \n\nThe following list of initial conditions are applicable for this specific test case:\nF1 Setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2]\n2.3.1.16.4 \tProcedure\n1.\tPerform the gNB-DU Configuration Update procedure to add cells in gNB-DU.\nAn example of how this procedure can be performed (or triggered) is listed below. The exact method to perform (or trigger) this procedure is out of scope of this specification and is left up to the implementation of the DUT.\na.\tStimulate recovery from cell failure. One of the possible methods can be to make use of O&M command in the gNB-DU in order to make the gNB-DU\u2019s cell recover after the transition to its cell failure status.\n2.\tPerform the gNB-DU Configuration Update procedure to delete cells in gNB-DU.\n\nDocument: \n\nThe following list of initial conditions are applicable for this specific test case:\nF1 Setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2]\n2.3.1.52.4 \tProcedure\n1.\tPerform the System Information Delivery procedure.\nAn example of how this procedure can be performed (or triggered) is listed below. The exact method to perform (or trigger) this procedure is out of scope of this specification and is left up to the implementation of the DUT.\na.\tOne of the possible methods can be to make use of O&M command in the gNB-CU to change any Other SI (SIB2 \u2013 SIB9), eg, SIB Type2: Cell re-selection information common for intra-frequency, inter-frequency and/or inter-RAT cell re-selection. Depending on DUT implementation cell lock/unlock may be required.\n2.3.1.52.5\tExpected Results and Log Observations\n2.3.1.52.5.1\tExpected Results\nThe System Information Delivery procedure is successfully completed.\n\nDocument: \n\nThe following list of initial conditions are applicable for this specific test case:\nF1 Setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2]\n2.3.1.52.4 \tProcedure\n1.\tPerform the System Information Delivery procedure.\nAn example of how this procedure can be performed (or triggered) is listed below. The exact method to perform (or trigger) this procedure is out of scope of this specification and is left up to the implementation of the DUT.\na.\tOne of the possible methods can be to make use of O&M command in the gNB-CU to change any Other SI (SIB2 - SIB9), eg, SIB Type2: Cell re-selection information common for intra-frequency, inter-frequency and/or inter-RAT cell re-selection. Depending on DUT implementation cell lock/unlock may be required.\n2.3.1.52.5\tExpected Results and Log Observations\n2.3.1.52.5.1\tExpected Results\nThe System Information Delivery procedure is successfully completed.\n\nDocument: \n\nThe following list of initial conditions are applicable for this specific test case:\nF1 Setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2] \nMultiple Test UEs or emulated UEs have registered to the network, ie, Registration procedure and Service Request procedure specified in the NR C-Plane profile specification [2] has been successfully completed\nData transfer between the Application Test Server and Test UE or UE emulator is possible\n2.3.1.30.4 \tProcedure\n1.\t Perform the gNB-DU initiated Reset procedure over F1 to indicate the release of all allocated UE contexts.\nAn example of how this procedure can be performed (or triggered) is listed below. The exact method to perform (or trigger) this procedure is out of scope of this specification and is left up to the implementation of the DUT.\n\nDocument: \n\nThe following list of initial conditions are applicable for this specific test case:\nF1 Setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2] \nMultiple Test UEs or emulated UEs have registered to the network, ie, Registration procedure and Service Request procedure specified in the NR C-plane profile specification [2] has been successfully completed\nData transfer between the Application Test Server and Test UE or UE emulator is possible\n2.3.1.30.4 \tProcedure\n1.\t Perform the gNB-DU initiated Reset procedure over F1 to indicate the release of all allocated UE contexts.\nAn example of how this procedure can be performed (or triggered) is listed below. The exact method to perform (or trigger) this procedure is out of scope of this specification and is left up to the implementation of the DUT.\n\nDocument: \n\nThe following list of initial conditions are applicable for this specific test case:\nF1 Setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2] \nMultiple Test UEs or emulated UEs have registered to the network, ie, Registration procedure and Service Request procedure specified in the NR C-Plane profile specification [2] has been successfully completed\nData transfer between the Application Test Server and Test UE or UE emulator is possible\n2.3.1.29.4 \tProcedure\n1.\t Perform the gNB-CU initiated Reset procedure over F1 to indicate the release of all allocated UE contexts.\nAn example of how this procedure can be performed (or triggered) is listed below. The exact method to perform (or trigger) this procedure is out of scope of this specification and is left up to the implementation of the DUT.\n\nDocument: \n\nThe following list of initial conditions are applicable for this specific test case:\nF1 Setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2] \nMultiple Test UEs or emulated UEs have registered to the network, ie, Registration procedure and Service Request procedure specified in the NR C-plane profile specification [2] has been successfully completed\nData transfer between the Application Test Server and Test UE or UE emulator is possible\n2.3.1.29.4 \tProcedure\n1.\t Perform the gNB-CU initiated Reset procedure over F1 to indicate the release of all allocated UE contexts.\nAn example of how this procedure can be performed (or triggered) is listed below. The exact method to perform (or trigger) this procedure is out of scope of this specification and is left up to the implementation of the DUT.\n\nDocument: \n\nF1 setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2] for both MgNB and SgNB\nTest UE or UE emulator has registered to the network, ie, Registration procedure and Service Request procedure specified in the NR C-Plane profile specification [2] has been successfully completed\nTest UE or UE emulator is within the coverage area of the MgNB cell and SgNB cell\nS-NG-RAN NODE ADDITION procedure between the MgNB and SgNB has been successfully completed according to NR C-Plane profile specification [2]\nData transmission has not been performed via the MgNB, eg, keeping SN terminated split bearer with NR radio quality low enough\n\nDocument: \n\nThe F1 Setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2] for MgNB, SgNB and T-gNB\nTest UE or UE emulator has registered to the network, ie, the registration procedure specified in NR C-Plane profile specification [2] has been successfully completed\nTest UE or UE emulator is within the coverage area of the MgNB cell and SgNB cell\nData transfer between the application test server and Test UE or UE emulator is possible\nS-NG-RAN NODE ADDITION procedure between the MgNB and SgNB has been successfully completed according to NR C-Plane profile specification\n2.3.1.54.4 \tProcedure\n1.\tPerform data transfer in both directions between the Application Test Server and the Test UE or UE emulator.\n2.\tPerform the Master Node to gNB Change Procedure as described in step 2 in Section 2.4.1.12.4.\n\nDocument: \n\nThe following list of initial conditions are applicable for this specific test case:\nEN-DC X2 setup procedure has been successfully completed between the eNB and en-gNB according to the NR C-Plane profile specification [2]\nF1 setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2]\nTest UE or UE emulator has registered to the network, ie, Attach procedure and Service Request procedure specified in 3GPP TS 23.401 [8] has been completed\nTest UE or UE emulator is within the coverage area of the eNB cell and en-gNB cell\nSecondary Node Addition (Option 3x) procedure between eNB and en-gNB has been successfully completed according to NR C-Plane profile specification [2]\n2.3.2.19.4 \tProcedure\n1.\tSend Downlink User Data PDU(s) from gNB-CU to gNB-DU with Assistance Information Report polling Flag IE whose value is set to \u20181\u2019. This procedure shall be performed before the assistance information to be reported by the gNB-DU becomes available.\n\n\nThe current input from the user is mentioned below:\nGive the procedure for F1 Setup, succesfull operation between gNB-CU and gNB-DU for O-RAN NR C-Plane\n\nIt can happen that some documents in the provided context have incomplete information and other documets complete that.\nIf you see some overlap in some steps combine that to obtain the final response.\nTry to generate a detailed response and clearly mention the response in a step by step manner.\nOnly mention the steps and no other information.\nThe steps should be numbered.\n",
+    "context": "#### 8.2.3.2 Successful Operation\n\nFigure 8.2.3.2-1: F1 Setup procedure: Successful Operation\n\nThe gNB-DU initiates the procedure by sending a F1 SETUP REQUEST message\nincluding the appropriate data to the gNB-CU. The gNB-CU responds with a\nF1 SETUP RESPONSE message including the appropriate data.\n\nThe exchanged data shall be stored in respective node and used as long\nas there is an operational TNL association. When this procedure is\nfinished, the F1 interface is operational and other F1 messages may be\nexchanged.\n\nIf the F1 SETUP REQUEST message contains the *gNB-DU Name* IE, the\ngNB-CU may use this IE as a human readable name of the gNB-DU. If the F1\nSETUP REQUEST message contains the *Extended gNB-DU Name* IE, the gNB-CU\nmay use this IE as a human readable name of the gNB-DU and shall ignore\nthe *gNB-DU Name* IE if included.\n\nDocument: \n\n#### 8.2.3.2 Successful Operation\n\nFigure 8.2.3.2-1: F1 Setup procedure: Successful Operation\n\nThe gNB-DU initiates the procedure by sending a F1 SETUP REQUEST message\nincluding the appropriate data to the gNB-CU. The gNB-CU responds with a\nF1 SETUP RESPONSE message including the appropriate data.\n\nThe exchanged data shall be stored in respective node and used as long\nas there is an operational TNL association. When this procedure is\nfinished, the F1 interface is operational and other F1 messages may be\nexchanged.\n\nIf the F1 SETUP REQUEST message contains the *gNB-DU Name* IE, the\ngNB-CU may use this IE as a human readable name of the gNB-DU.\n\nIf the F1 SETUP REQUEST message contains the *gNB-DU Served Cells List*\nIE, the gNB-CU shall take into account as specified in TS 38.401 \\[4\\].\n\nFor NG-RAN, the gNB-DU shall include the *gNB-DU System Information* IE\nand the *TAI Slice Support List* IE.\n\nDocument: \n\nThe following list of initial conditions are applicable for this specific test case:\nF1 Setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2]\n2.3.1.14.4 \tProcedure\n1.\tPerform the gNB-CU Configuration Update procedure to activate cells in gNB-DU.\nAn example of how this procedure can be performed (or triggered) is listed below. The exact method to perform (or trigger) this procedure is out of scope of this specification and is left up to the implementation of the DUT.\na.\tStimulate cell activation. One of the possible methods can be to make use of O&M command in the gNB-CU in order to activate cells.\n2.\tPerform the gNB-CU Configuration Update procedure to deactivate cells in gNB-DU. \nAn example of how this procedure can be performed (or triggered) is listed below. The exact method to perform (or trigger) this procedure is out of scope of this specification and is left up to the implementation of the DUT.\n\nDocument: \n\nThe following list of initial conditions are applicable for this specific test case:\nF1 Setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2]\n2.3.1.13.4 \tProcedure\n1.\tPerform the gNB-DU Configuration Update procedure to add cells in gNB-DU.\nAn example of how this procedure can be performed (or triggered) is listed below. The exact method to perform (or trigger) this procedure is out of scope of this specification and is left up to the implementation of the DUT.\na.\tStimulate recovery from cell failure. One of the possible methods can be to make use of O&M command in the gNB-DU in order to make the gNB-DU\u2019s cell recover after the transition to its cell failure status.\n2.\tPerform the gNB-DU Configuration Update procedure to delete cells in gNB-DU.\n\nDocument: \n\nThe following list of initial conditions are applicable for this specific test case:\nF1 Setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2]\n2.3.1.17.4 \tProcedure\n1.\tPerform the gNB-CU Configuration Update procedure to activate cells in gNB-DU.\nAn example of how this procedure can be performed (or triggered) is listed below. The exact method to perform (or trigger) this procedure is out of scope of this specification and is left up to the implementation of the DUT.\na.\tStimulate cell activation. One of the possible methods can be to make use of O&M command in the gNB-CU in order to activate cells.\n2.\tPerform the gNB-CU Configuration Update procedure to deactivate cells in gNB-DU. \nAn example of how this procedure can be performed (or triggered) is listed below. The exact method to perform (or trigger) this procedure is out of scope of this specification and is left up to the implementation of the DUT.\n\nDocument: \n\nThe following list of initial conditions are applicable for this specific test case:\nF1 Setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2]\n2.3.1.16.4 \tProcedure\n1.\tPerform the gNB-DU Configuration Update procedure to add cells in gNB-DU.\nAn example of how this procedure can be performed (or triggered) is listed below. The exact method to perform (or trigger) this procedure is out of scope of this specification and is left up to the implementation of the DUT.\na.\tStimulate recovery from cell failure. One of the possible methods can be to make use of O&M command in the gNB-DU in order to make the gNB-DU\u2019s cell recover after the transition to its cell failure status.\n2.\tPerform the gNB-DU Configuration Update procedure to delete cells in gNB-DU.\n\nDocument: \n\nThe following list of initial conditions are applicable for this specific test case:\nF1 Setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2]\n2.3.1.52.4 \tProcedure\n1.\tPerform the System Information Delivery procedure.\nAn example of how this procedure can be performed (or triggered) is listed below. The exact method to perform (or trigger) this procedure is out of scope of this specification and is left up to the implementation of the DUT.\na.\tOne of the possible methods can be to make use of O&M command in the gNB-CU to change any Other SI (SIB2 \u2013 SIB9), eg, SIB Type2: Cell re-selection information common for intra-frequency, inter-frequency and/or inter-RAT cell re-selection. Depending on DUT implementation cell lock/unlock may be required.\n2.3.1.52.5\tExpected Results and Log Observations\n2.3.1.52.5.1\tExpected Results\nThe System Information Delivery procedure is successfully completed.\n\nDocument: \n\nThe following list of initial conditions are applicable for this specific test case:\nF1 Setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2]\n2.3.1.52.4 \tProcedure\n1.\tPerform the System Information Delivery procedure.\nAn example of how this procedure can be performed (or triggered) is listed below. The exact method to perform (or trigger) this procedure is out of scope of this specification and is left up to the implementation of the DUT.\na.\tOne of the possible methods can be to make use of O&M command in the gNB-CU to change any Other SI (SIB2 - SIB9), eg, SIB Type2: Cell re-selection information common for intra-frequency, inter-frequency and/or inter-RAT cell re-selection. Depending on DUT implementation cell lock/unlock may be required.\n2.3.1.52.5\tExpected Results and Log Observations\n2.3.1.52.5.1\tExpected Results\nThe System Information Delivery procedure is successfully completed.\n\nDocument: \n\nThe following list of initial conditions are applicable for this specific test case:\nF1 Setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2] \nMultiple Test UEs or emulated UEs have registered to the network, ie, Registration procedure and Service Request procedure specified in the NR C-Plane profile specification [2] has been successfully completed\nData transfer between the Application Test Server and Test UE or UE emulator is possible\n2.3.1.30.4 \tProcedure\n1.\t Perform the gNB-DU initiated Reset procedure over F1 to indicate the release of all allocated UE contexts.\nAn example of how this procedure can be performed (or triggered) is listed below. The exact method to perform (or trigger) this procedure is out of scope of this specification and is left up to the implementation of the DUT.\n\nDocument: \n\nThe following list of initial conditions are applicable for this specific test case:\nF1 Setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2] \nMultiple Test UEs or emulated UEs have registered to the network, ie, Registration procedure and Service Request procedure specified in the NR C-plane profile specification [2] has been successfully completed\nData transfer between the Application Test Server and Test UE or UE emulator is possible\n2.3.1.30.4 \tProcedure\n1.\t Perform the gNB-DU initiated Reset procedure over F1 to indicate the release of all allocated UE contexts.\nAn example of how this procedure can be performed (or triggered) is listed below. The exact method to perform (or trigger) this procedure is out of scope of this specification and is left up to the implementation of the DUT.\n\nDocument: \n\nThe following list of initial conditions are applicable for this specific test case:\nF1 Setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2] \nMultiple Test UEs or emulated UEs have registered to the network, ie, Registration procedure and Service Request procedure specified in the NR C-Plane profile specification [2] has been successfully completed\nData transfer between the Application Test Server and Test UE or UE emulator is possible\n2.3.1.29.4 \tProcedure\n1.\t Perform the gNB-CU initiated Reset procedure over F1 to indicate the release of all allocated UE contexts.\nAn example of how this procedure can be performed (or triggered) is listed below. The exact method to perform (or trigger) this procedure is out of scope of this specification and is left up to the implementation of the DUT.\n\nDocument: \n\nThe following list of initial conditions are applicable for this specific test case:\nF1 Setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2] \nMultiple Test UEs or emulated UEs have registered to the network, ie, Registration procedure and Service Request procedure specified in the NR C-plane profile specification [2] has been successfully completed\nData transfer between the Application Test Server and Test UE or UE emulator is possible\n2.3.1.29.4 \tProcedure\n1.\t Perform the gNB-CU initiated Reset procedure over F1 to indicate the release of all allocated UE contexts.\nAn example of how this procedure can be performed (or triggered) is listed below. The exact method to perform (or trigger) this procedure is out of scope of this specification and is left up to the implementation of the DUT.\n\nDocument: \n\nF1 setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2] for both MgNB and SgNB\nTest UE or UE emulator has registered to the network, ie, Registration procedure and Service Request procedure specified in the NR C-Plane profile specification [2] has been successfully completed\nTest UE or UE emulator is within the coverage area of the MgNB cell and SgNB cell\nS-NG-RAN NODE ADDITION procedure between the MgNB and SgNB has been successfully completed according to NR C-Plane profile specification [2]\nData transmission has not been performed via the MgNB, eg, keeping SN terminated split bearer with NR radio quality low enough\n\nDocument: \n\nThe F1 Setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2] for MgNB, SgNB and T-gNB\nTest UE or UE emulator has registered to the network, ie, the registration procedure specified in NR C-Plane profile specification [2] has been successfully completed\nTest UE or UE emulator is within the coverage area of the MgNB cell and SgNB cell\nData transfer between the application test server and Test UE or UE emulator is possible\nS-NG-RAN NODE ADDITION procedure between the MgNB and SgNB has been successfully completed according to NR C-Plane profile specification\n2.3.1.54.4 \tProcedure\n1.\tPerform data transfer in both directions between the Application Test Server and the Test UE or UE emulator.\n2.\tPerform the Master Node to gNB Change Procedure as described in step 2 in Section 2.4.1.12.4.\n\nDocument: \n\nThe following list of initial conditions are applicable for this specific test case:\nEN-DC X2 setup procedure has been successfully completed between the eNB and en-gNB according to the NR C-Plane profile specification [2]\nF1 setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2]\nTest UE or UE emulator has registered to the network, ie, Attach procedure and Service Request procedure specified in 3GPP TS 23.401 [8] has been completed\nTest UE or UE emulator is within the coverage area of the eNB cell and en-gNB cell\nSecondary Node Addition (Option 3x) procedure between eNB and en-gNB has been successfully completed according to NR C-Plane profile specification [2]\n2.3.2.19.4 \tProcedure\n1.\tSend Downlink User Data PDU(s) from gNB-CU to gNB-DU with Assistance Information Report polling Flag IE whose value is set to \u20181\u2019. This procedure shall be performed before the assistance information to be reported by the gNB-DU becomes available.",
+    "top_documents": [
+        {
+            "page_content": "#### 8.2.3.2 Successful Operation\n\nFigure 8.2.3.2-1: F1 Setup procedure: Successful Operation\n\nThe gNB-DU initiates the procedure by sending a F1 SETUP REQUEST message\nincluding the appropriate data to the gNB-CU. The gNB-CU responds with a\nF1 SETUP RESPONSE message including the appropriate data.\n\nThe exchanged data shall be stored in respective node and used as long\nas there is an operational TNL association. When this procedure is\nfinished, the F1 interface is operational and other F1 messages may be\nexchanged.\n\nIf the F1 SETUP REQUEST message contains the *gNB-DU Name* IE, the\ngNB-CU may use this IE as a human readable name of the gNB-DU. If the F1\nSETUP REQUEST message contains the *Extended gNB-DU Name* IE, the gNB-CU\nmay use this IE as a human readable name of the gNB-DU and shall ignore\nthe *gNB-DU Name* IE if included.",
+            "metadata": {
+                "source": "docs2/mds/38473-gf0.md"
+            }
+        },
+        {
+            "page_content": "#### 8.2.3.2 Successful Operation\n\nFigure 8.2.3.2-1: F1 Setup procedure: Successful Operation\n\nThe gNB-DU initiates the procedure by sending a F1 SETUP REQUEST message\nincluding the appropriate data to the gNB-CU. The gNB-CU responds with a\nF1 SETUP RESPONSE message including the appropriate data.\n\nThe exchanged data shall be stored in respective node and used as long\nas there is an operational TNL association. When this procedure is\nfinished, the F1 interface is operational and other F1 messages may be\nexchanged.\n\nIf the F1 SETUP REQUEST message contains the *gNB-DU Name* IE, the\ngNB-CU may use this IE as a human readable name of the gNB-DU.\n\nIf the F1 SETUP REQUEST message contains the *gNB-DU Served Cells List*\nIE, the gNB-CU shall take into account as specified in TS 38.401 \\[4\\].\n\nFor NG-RAN, the gNB-DU shall include the *gNB-DU System Information* IE\nand the *TAI Slice Support List* IE.",
+            "metadata": {
+                "source": "docs2/mds/38473-fh0.md"
+            }
+        },
+        {
+            "page_content": "The following list of initial conditions are applicable for this specific test case:\nF1 Setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2]\n2.3.1.14.4 \tProcedure\n1.\tPerform the gNB-CU Configuration Update procedure to activate cells in gNB-DU.\nAn example of how this procedure can be performed (or triggered) is listed below. The exact method to perform (or trigger) this procedure is out of scope of this specification and is left up to the implementation of the DUT.\na.\tStimulate cell activation. One of the possible methods can be to make use of O&M command in the gNB-CU in order to activate cells.\n2.\tPerform the gNB-CU Configuration Update procedure to deactivate cells in gNB-DU. \nAn example of how this procedure can be performed (or triggered) is listed below. The exact method to perform (or trigger) this procedure is out of scope of this specification and is left up to the implementation of the DUT.",
+            "metadata": {
+                "source": "docs_oran1/docs/O-RAN.WG5.IOT.0-R003-v09.00.docx"
+            }
+        },
+        {
+            "page_content": "The following list of initial conditions are applicable for this specific test case:\nF1 Setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2]\n2.3.1.13.4 \tProcedure\n1.\tPerform the gNB-DU Configuration Update procedure to add cells in gNB-DU.\nAn example of how this procedure can be performed (or triggered) is listed below. The exact method to perform (or trigger) this procedure is out of scope of this specification and is left up to the implementation of the DUT.\na.\tStimulate recovery from cell failure. One of the possible methods can be to make use of O&M command in the gNB-DU in order to make the gNB-DU\u2019s cell recover after the transition to its cell failure status.\n2.\tPerform the gNB-DU Configuration Update procedure to delete cells in gNB-DU.",
+            "metadata": {
+                "source": "docs_oran1/docs/O-RAN.WG5.IOT.0-R003-v09.00.docx"
+            }
+        },
+        {
+            "page_content": "The following list of initial conditions are applicable for this specific test case:\nF1 Setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2]\n2.3.1.17.4 \tProcedure\n1.\tPerform the gNB-CU Configuration Update procedure to activate cells in gNB-DU.\nAn example of how this procedure can be performed (or triggered) is listed below. The exact method to perform (or trigger) this procedure is out of scope of this specification and is left up to the implementation of the DUT.\na.\tStimulate cell activation. One of the possible methods can be to make use of O&M command in the gNB-CU in order to activate cells.\n2.\tPerform the gNB-CU Configuration Update procedure to deactivate cells in gNB-DU. \nAn example of how this procedure can be performed (or triggered) is listed below. The exact method to perform (or trigger) this procedure is out of scope of this specification and is left up to the implementation of the DUT.",
+            "metadata": {
+                "source": "docs_oran1/docs/O-RAN.WG5.IOT.0-R003-v09.00.docx"
+            }
+        },
+        {
+            "page_content": "The following list of initial conditions are applicable for this specific test case:\nF1 Setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2]\n2.3.1.16.4 \tProcedure\n1.\tPerform the gNB-DU Configuration Update procedure to add cells in gNB-DU.\nAn example of how this procedure can be performed (or triggered) is listed below. The exact method to perform (or trigger) this procedure is out of scope of this specification and is left up to the implementation of the DUT.\na.\tStimulate recovery from cell failure. One of the possible methods can be to make use of O&M command in the gNB-DU in order to make the gNB-DU\u2019s cell recover after the transition to its cell failure status.\n2.\tPerform the gNB-DU Configuration Update procedure to delete cells in gNB-DU.",
+            "metadata": {
+                "source": "docs_oran1/docs/O-RAN.WG5.IOT.0-R003-v09.00.docx"
+            }
+        },
+        {
+            "page_content": "The following list of initial conditions are applicable for this specific test case:\nF1 Setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2]\n2.3.1.52.4 \tProcedure\n1.\tPerform the System Information Delivery procedure.\nAn example of how this procedure can be performed (or triggered) is listed below. The exact method to perform (or trigger) this procedure is out of scope of this specification and is left up to the implementation of the DUT.\na.\tOne of the possible methods can be to make use of O&M command in the gNB-CU to change any Other SI (SIB2 \u2013 SIB9), eg, SIB Type2: Cell re-selection information common for intra-frequency, inter-frequency and/or inter-RAT cell re-selection. Depending on DUT implementation cell lock/unlock may be required.\n2.3.1.52.5\tExpected Results and Log Observations\n2.3.1.52.5.1\tExpected Results\nThe System Information Delivery procedure is successfully completed.",
+            "metadata": {
+                "source": "/home/prgajjar/pranshav/docs_oran_new/Newer Releases - March 2025/O-RAN.WG5.IOT.0-R004-v11.00.docx"
+            }
+        },
+        {
+            "page_content": "The following list of initial conditions are applicable for this specific test case:\nF1 Setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2]\n2.3.1.52.4 \tProcedure\n1.\tPerform the System Information Delivery procedure.\nAn example of how this procedure can be performed (or triggered) is listed below. The exact method to perform (or trigger) this procedure is out of scope of this specification and is left up to the implementation of the DUT.\na.\tOne of the possible methods can be to make use of O&M command in the gNB-CU to change any Other SI (SIB2 - SIB9), eg, SIB Type2: Cell re-selection information common for intra-frequency, inter-frequency and/or inter-RAT cell re-selection. Depending on DUT implementation cell lock/unlock may be required.\n2.3.1.52.5\tExpected Results and Log Observations\n2.3.1.52.5.1\tExpected Results\nThe System Information Delivery procedure is successfully completed.",
+            "metadata": {
+                "source": "docs_oran1/docs/O-RAN.WG5.IOT.0-R003-v09.00.docx"
+            }
+        },
+        {
+            "page_content": "The following list of initial conditions are applicable for this specific test case:\nF1 Setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2] \nMultiple Test UEs or emulated UEs have registered to the network, ie, Registration procedure and Service Request procedure specified in the NR C-Plane profile specification [2] has been successfully completed\nData transfer between the Application Test Server and Test UE or UE emulator is possible\n2.3.1.30.4 \tProcedure\n1.\t Perform the gNB-DU initiated Reset procedure over F1 to indicate the release of all allocated UE contexts.\nAn example of how this procedure can be performed (or triggered) is listed below. The exact method to perform (or trigger) this procedure is out of scope of this specification and is left up to the implementation of the DUT.",
+            "metadata": {
+                "source": "/home/prgajjar/pranshav/docs_oran_new/Newer Releases - March 2025/O-RAN.WG5.IOT.0-R004-v11.00.docx"
+            }
+        },
+        {
+            "page_content": "The following list of initial conditions are applicable for this specific test case:\nF1 Setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2] \nMultiple Test UEs or emulated UEs have registered to the network, ie, Registration procedure and Service Request procedure specified in the NR C-plane profile specification [2] has been successfully completed\nData transfer between the Application Test Server and Test UE or UE emulator is possible\n2.3.1.30.4 \tProcedure\n1.\t Perform the gNB-DU initiated Reset procedure over F1 to indicate the release of all allocated UE contexts.\nAn example of how this procedure can be performed (or triggered) is listed below. The exact method to perform (or trigger) this procedure is out of scope of this specification and is left up to the implementation of the DUT.",
+            "metadata": {
+                "source": "docs_oran1/docs/O-RAN.WG5.IOT.0-R003-v09.00.docx"
+            }
+        },
+        {
+            "page_content": "The following list of initial conditions are applicable for this specific test case:\nF1 Setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2] \nMultiple Test UEs or emulated UEs have registered to the network, ie, Registration procedure and Service Request procedure specified in the NR C-Plane profile specification [2] has been successfully completed\nData transfer between the Application Test Server and Test UE or UE emulator is possible\n2.3.1.29.4 \tProcedure\n1.\t Perform the gNB-CU initiated Reset procedure over F1 to indicate the release of all allocated UE contexts.\nAn example of how this procedure can be performed (or triggered) is listed below. The exact method to perform (or trigger) this procedure is out of scope of this specification and is left up to the implementation of the DUT.",
+            "metadata": {
+                "source": "/home/prgajjar/pranshav/docs_oran_new/Newer Releases - March 2025/O-RAN.WG5.IOT.0-R004-v11.00.docx"
+            }
+        },
+        {
+            "page_content": "The following list of initial conditions are applicable for this specific test case:\nF1 Setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2] \nMultiple Test UEs or emulated UEs have registered to the network, ie, Registration procedure and Service Request procedure specified in the NR C-plane profile specification [2] has been successfully completed\nData transfer between the Application Test Server and Test UE or UE emulator is possible\n2.3.1.29.4 \tProcedure\n1.\t Perform the gNB-CU initiated Reset procedure over F1 to indicate the release of all allocated UE contexts.\nAn example of how this procedure can be performed (or triggered) is listed below. The exact method to perform (or trigger) this procedure is out of scope of this specification and is left up to the implementation of the DUT.",
+            "metadata": {
+                "source": "docs_oran1/docs/O-RAN.WG5.IOT.0-R003-v09.00.docx"
+            }
+        },
+        {
+            "page_content": "F1 setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2] for both MgNB and SgNB\nTest UE or UE emulator has registered to the network, ie, Registration procedure and Service Request procedure specified in the NR C-Plane profile specification [2] has been successfully completed\nTest UE or UE emulator is within the coverage area of the MgNB cell and SgNB cell\nS-NG-RAN NODE ADDITION procedure between the MgNB and SgNB has been successfully completed according to NR C-Plane profile specification [2]\nData transmission has not been performed via the MgNB, eg, keeping SN terminated split bearer with NR radio quality low enough",
+            "metadata": {
+                "source": "/home/prgajjar/pranshav/docs_oran_new/Newer Releases - March 2025/O-RAN.WG5.IOT.0-R004-v11.00.docx"
+            }
+        },
+        {
+            "page_content": "The F1 Setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2] for MgNB, SgNB and T-gNB\nTest UE or UE emulator has registered to the network, ie, the registration procedure specified in NR C-Plane profile specification [2] has been successfully completed\nTest UE or UE emulator is within the coverage area of the MgNB cell and SgNB cell\nData transfer between the application test server and Test UE or UE emulator is possible\nS-NG-RAN NODE ADDITION procedure between the MgNB and SgNB has been successfully completed according to NR C-Plane profile specification\n2.3.1.54.4 \tProcedure\n1.\tPerform data transfer in both directions between the Application Test Server and the Test UE or UE emulator.\n2.\tPerform the Master Node to gNB Change Procedure as described in step 2 in Section 2.4.1.12.4.",
+            "metadata": {
+                "source": "docs_oran1/docs/O-RAN.WG5.IOT.0-R003-v09.00.docx"
+            }
+        },
+        {
+            "page_content": "The following list of initial conditions are applicable for this specific test case:\nEN-DC X2 setup procedure has been successfully completed between the eNB and en-gNB according to the NR C-Plane profile specification [2]\nF1 setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2]\nTest UE or UE emulator has registered to the network, ie, Attach procedure and Service Request procedure specified in 3GPP TS 23.401 [8] has been completed\nTest UE or UE emulator is within the coverage area of the eNB cell and en-gNB cell\nSecondary Node Addition (Option 3x) procedure between eNB and en-gNB has been successfully completed according to NR C-Plane profile specification [2]\n2.3.2.19.4 \tProcedure\n1.\tSend Downlink User Data PDU(s) from gNB-CU to gNB-DU with Assistance Information Report polling Flag IE whose value is set to \u20181\u2019. This procedure shall be performed before the assistance information to be reported by the gNB-DU becomes available.",
+            "metadata": {
+                "source": "docs_oran1/docs/O-RAN.WG5.IOT.0-R003-v09.00.docx"
+            }
+        }
+    ],
+    "unique_sources": [
+        "docs2/mds/38473-gf0.md",
+        "docs2/mds/38473-fh0.md",
+        "docs_oran1/docs/O-RAN.WG5.IOT.0-R003-v09.00.docx",
+        "/home/prgajjar/pranshav/docs_oran_new/Newer Releases - March 2025/O-RAN.WG5.IOT.0-R004-v11.00.docx"
+    ],
+    "ranked_results": [
+        {
+            "score": 5.156595230102539,
+            "document": {
+                "page_content": "#### 8.2.3.2 Successful Operation\n\nFigure 8.2.3.2-1: F1 Setup procedure: Successful Operation\n\nThe gNB-DU initiates the procedure by sending a F1 SETUP REQUEST message\nincluding the appropriate data to the gNB-CU. The gNB-CU responds with a\nF1 SETUP RESPONSE message including the appropriate data.\n\nThe exchanged data shall be stored in respective node and used as long\nas there is an operational TNL association. When this procedure is\nfinished, the F1 interface is operational and other F1 messages may be\nexchanged.\n\nIf the F1 SETUP REQUEST message contains the *gNB-DU Name* IE, the\ngNB-CU may use this IE as a human readable name of the gNB-DU. If the F1\nSETUP REQUEST message contains the *Extended gNB-DU Name* IE, the gNB-CU\nmay use this IE as a human readable name of the gNB-DU and shall ignore\nthe *gNB-DU Name* IE if included.",
+                "metadata": {
+                    "source": "docs2/mds/38473-gf0.md"
+                }
+            }
+        },
+        {
+            "score": 5.156595230102539,
+            "document": {
+                "page_content": "#### 8.2.3.2 Successful Operation\n\nFigure 8.2.3.2-1: F1 Setup procedure: Successful Operation\n\nThe gNB-DU initiates the procedure by sending a F1 SETUP REQUEST message\nincluding the appropriate data to the gNB-CU. The gNB-CU responds with a\nF1 SETUP RESPONSE message including the appropriate data.\n\nThe exchanged data shall be stored in respective node and used as long\nas there is an operational TNL association. When this procedure is\nfinished, the F1 interface is operational and other F1 messages may be\nexchanged.\n\nIf the F1 SETUP REQUEST message contains the *gNB-DU Name* IE, the\ngNB-CU may use this IE as a human readable name of the gNB-DU. If the F1\nSETUP REQUEST message contains the *Extended gNB-DU Name* IE, the gNB-CU\nmay use this IE as a human readable name of the gNB-DU and shall ignore\nthe *gNB-DU Name* IE if included.",
+                "metadata": {
+                    "source": "docs2/mds/38473-h60.md"
+                }
+            }
+        },
+        {
+            "score": 5.052412986755371,
+            "document": {
+                "page_content": "#### 8.2.3.2 Successful Operation\n\nFigure 8.2.3.2-1: F1 Setup procedure: Successful Operation\n\nThe gNB-DU initiates the procedure by sending a F1 SETUP REQUEST message\nincluding the appropriate data to the gNB-CU. The gNB-CU responds with a\nF1 SETUP RESPONSE message including the appropriate data.\n\nThe exchanged data shall be stored in respective node and used as long\nas there is an operational TNL association. When this procedure is\nfinished, the F1 interface is operational and other F1 messages may be\nexchanged.\n\nIf the F1 SETUP REQUEST message contains the *gNB-DU Name* IE, the\ngNB-CU may use this IE as a human readable name of the gNB-DU.\n\nIf the F1 SETUP REQUEST message contains the *gNB-DU Served Cells List*\nIE, the gNB-CU shall take into account as specified in TS 38.401 \\[4\\].\n\nFor NG-RAN, the gNB-DU shall include the *gNB-DU System Information* IE\nand the *TAI Slice Support List* IE.",
+                "metadata": {
+                    "source": "docs2/mds/38473-fh0.md"
+                }
+            }
+        },
+        {
+            "score": 4.4890899658203125,
+            "document": {
+                "page_content": "The following list of initial conditions are applicable for this specific test case:\nF1 Setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2]\n2.3.1.14.4 \tProcedure\n1.\tPerform the gNB-CU Configuration Update procedure to activate cells in gNB-DU.\nAn example of how this procedure can be performed (or triggered) is listed below. The exact method to perform (or trigger) this procedure is out of scope of this specification and is left up to the implementation of the DUT.\na.\tStimulate cell activation. One of the possible methods can be to make use of O&M command in the gNB-CU in order to activate cells.\n2.\tPerform the gNB-CU Configuration Update procedure to deactivate cells in gNB-DU. \nAn example of how this procedure can be performed (or triggered) is listed below. The exact method to perform (or trigger) this procedure is out of scope of this specification and is left up to the implementation of the DUT.",
+                "metadata": {
+                    "source": "docs_oran1/docs/O-RAN.WG5.IOT.0-R003-v09.00.docx"
+                }
+            }
+        },
+        {
+            "score": 4.4890899658203125,
+            "document": {
+                "page_content": "The following list of initial conditions are applicable for this specific test case:\nF1 Setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2]\n2.3.1.14.4 \tProcedure\n1.\tPerform the gNB-CU Configuration Update procedure to activate cells in gNB-DU.\nAn example of how this procedure can be performed (or triggered) is listed below. The exact method to perform (or trigger) this procedure is out of scope of this specification and is left up to the implementation of the DUT.\na.\tStimulate cell activation. One of the possible methods can be to make use of O&M command in the gNB-CU in order to activate cells.\n2.\tPerform the gNB-CU Configuration Update procedure to deactivate cells in gNB-DU. \nAn example of how this procedure can be performed (or triggered) is listed below. The exact method to perform (or trigger) this procedure is out of scope of this specification and is left up to the implementation of the DUT.",
+                "metadata": {
+                    "source": "/home/prgajjar/pranshav/docs_oran_new/Newer Releases - March 2025/O-RAN.WG5.IOT.0-R004-v11.00.docx"
+                }
+            }
+        },
+        {
+            "score": 4.4890899658203125,
+            "document": {
+                "page_content": "The following list of initial conditions are applicable for this specific test case:\nF1 Setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2]\n2.3.1.14.4 \tProcedure\n1.\tPerform the gNB-CU Configuration Update procedure to activate cells in gNB-DU.\nAn example of how this procedure can be performed (or triggered) is listed below. The exact method to perform (or trigger) this procedure is out of scope of this specification and is left up to the implementation of the DUT.\na.\tStimulate cell activation. One of the possible methods can be to make use of O&M command in the gNB-CU in order to activate cells.\n2.\tPerform the gNB-CU Configuration Update procedure to deactivate cells in gNB-DU. \nAn example of how this procedure can be performed (or triggered) is listed below. The exact method to perform (or trigger) this procedure is out of scope of this specification and is left up to the implementation of the DUT.",
+                "metadata": {
+                    "source": "/home/prgajjar/pranshav/docs_oran_new/Newer Releases - March 2025/O-RAN.WG5.TS.IOT.0-R004-v12.00.docx"
+                }
+            }
+        },
+        {
+            "score": 4.465543746948242,
+            "document": {
+                "page_content": "The following list of initial conditions are applicable for this specific test case:\nF1 Setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2]\n2.3.1.13.4 \tProcedure\n1.\tPerform the gNB-DU Configuration Update procedure to add cells in gNB-DU.\nAn example of how this procedure can be performed (or triggered) is listed below. The exact method to perform (or trigger) this procedure is out of scope of this specification and is left up to the implementation of the DUT.\na.\tStimulate recovery from cell failure. One of the possible methods can be to make use of O&M command in the gNB-DU in order to make the gNB-DU\u2019s cell recover after the transition to its cell failure status.\n2.\tPerform the gNB-DU Configuration Update procedure to delete cells in gNB-DU.",
+                "metadata": {
+                    "source": "docs_oran1/docs/O-RAN.WG5.IOT.0-R003-v09.00.docx"
+                }
+            }
+        },
+        {
+            "score": 4.465543746948242,
+            "document": {
+                "page_content": "The following list of initial conditions are applicable for this specific test case:\nF1 Setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2]\n2.3.1.13.4 \tProcedure\n1.\tPerform the gNB-DU Configuration Update procedure to add cells in gNB-DU.\nAn example of how this procedure can be performed (or triggered) is listed below. The exact method to perform (or trigger) this procedure is out of scope of this specification and is left up to the implementation of the DUT.\na.\tStimulate recovery from cell failure. One of the possible methods can be to make use of O&M command in the gNB-DU in order to make the gNB-DU\u2019s cell recover after the transition to its cell failure status.\n2.\tPerform the gNB-DU Configuration Update procedure to delete cells in gNB-DU.",
+                "metadata": {
+                    "source": "/home/prgajjar/pranshav/docs_oran_new/Newer Releases - March 2025/O-RAN.WG5.IOT.0-R004-v11.00.docx"
+                }
+            }
+        },
+        {
+            "score": 4.465543746948242,
+            "document": {
+                "page_content": "The following list of initial conditions are applicable for this specific test case:\nF1 Setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2]\n2.3.1.13.4 \tProcedure\n1.\tPerform the gNB-DU Configuration Update procedure to add cells in gNB-DU.\nAn example of how this procedure can be performed (or triggered) is listed below. The exact method to perform (or trigger) this procedure is out of scope of this specification and is left up to the implementation of the DUT.\na.\tStimulate recovery from cell failure. One of the possible methods can be to make use of O&M command in the gNB-DU in order to make the gNB-DU\u2019s cell recover after the transition to its cell failure status.\n2.\tPerform the gNB-DU Configuration Update procedure to delete cells in gNB-DU.",
+                "metadata": {
+                    "source": "/home/prgajjar/pranshav/docs_oran_new/Newer Releases - March 2025/O-RAN.WG5.TS.IOT.0-R004-v12.00.docx"
+                }
+            }
+        },
+        {
+            "score": 4.401627540588379,
+            "document": {
+                "page_content": "The following list of initial conditions are applicable for this specific test case:\nF1 Setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2]\n2.3.1.17.4 \tProcedure\n1.\tPerform the gNB-CU Configuration Update procedure to activate cells in gNB-DU.\nAn example of how this procedure can be performed (or triggered) is listed below. The exact method to perform (or trigger) this procedure is out of scope of this specification and is left up to the implementation of the DUT.\na.\tStimulate cell activation. One of the possible methods can be to make use of O&M command in the gNB-CU in order to activate cells.\n2.\tPerform the gNB-CU Configuration Update procedure to deactivate cells in gNB-DU. \nAn example of how this procedure can be performed (or triggered) is listed below. The exact method to perform (or trigger) this procedure is out of scope of this specification and is left up to the implementation of the DUT.",
+                "metadata": {
+                    "source": "docs_oran1/docs/O-RAN.WG5.IOT.0-R003-v09.00.docx"
+                }
+            }
+        },
+        {
+            "score": 4.401627540588379,
+            "document": {
+                "page_content": "The following list of initial conditions are applicable for this specific test case:\nF1 Setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2]\n2.3.1.17.4 \tProcedure\n1.\tPerform the gNB-CU Configuration Update procedure to activate cells in gNB-DU.\nAn example of how this procedure can be performed (or triggered) is listed below. The exact method to perform (or trigger) this procedure is out of scope of this specification and is left up to the implementation of the DUT.\na.\tStimulate cell activation. One of the possible methods can be to make use of O&M command in the gNB-CU in order to activate cells.\n2.\tPerform the gNB-CU Configuration Update procedure to deactivate cells in gNB-DU. \nAn example of how this procedure can be performed (or triggered) is listed below. The exact method to perform (or trigger) this procedure is out of scope of this specification and is left up to the implementation of the DUT.",
+                "metadata": {
+                    "source": "/home/prgajjar/pranshav/docs_oran_new/Newer Releases - March 2025/O-RAN.WG5.IOT.0-R004-v11.00.docx"
+                }
+            }
+        },
+        {
+            "score": 4.401627540588379,
+            "document": {
+                "page_content": "The following list of initial conditions are applicable for this specific test case:\nF1 Setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2]\n2.3.1.17.4 \tProcedure\n1.\tPerform the gNB-CU Configuration Update procedure to activate cells in gNB-DU.\nAn example of how this procedure can be performed (or triggered) is listed below. The exact method to perform (or trigger) this procedure is out of scope of this specification and is left up to the implementation of the DUT.\na.\tStimulate cell activation. One of the possible methods can be to make use of O&M command in the gNB-CU in order to activate cells.\n2.\tPerform the gNB-CU Configuration Update procedure to deactivate cells in gNB-DU. \nAn example of how this procedure can be performed (or triggered) is listed below. The exact method to perform (or trigger) this procedure is out of scope of this specification and is left up to the implementation of the DUT.",
+                "metadata": {
+                    "source": "/home/prgajjar/pranshav/docs_oran_new/Newer Releases - March 2025/O-RAN.WG5.TS.IOT.0-R004-v12.00.docx"
+                }
+            }
+        },
+        {
+            "score": 4.346800804138184,
+            "document": {
+                "page_content": "The following list of initial conditions are applicable for this specific test case:\nF1 Setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2]\n2.3.1.16.4 \tProcedure\n1.\tPerform the gNB-DU Configuration Update procedure to add cells in gNB-DU.\nAn example of how this procedure can be performed (or triggered) is listed below. The exact method to perform (or trigger) this procedure is out of scope of this specification and is left up to the implementation of the DUT.\na.\tStimulate recovery from cell failure. One of the possible methods can be to make use of O&M command in the gNB-DU in order to make the gNB-DU\u2019s cell recover after the transition to its cell failure status.\n2.\tPerform the gNB-DU Configuration Update procedure to delete cells in gNB-DU.",
+                "metadata": {
+                    "source": "docs_oran1/docs/O-RAN.WG5.IOT.0-R003-v09.00.docx"
+                }
+            }
+        },
+        {
+            "score": 4.346800804138184,
+            "document": {
+                "page_content": "The following list of initial conditions are applicable for this specific test case:\nF1 Setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2]\n2.3.1.16.4 \tProcedure\n1.\tPerform the gNB-DU Configuration Update procedure to add cells in gNB-DU.\nAn example of how this procedure can be performed (or triggered) is listed below. The exact method to perform (or trigger) this procedure is out of scope of this specification and is left up to the implementation of the DUT.\na.\tStimulate recovery from cell failure. One of the possible methods can be to make use of O&M command in the gNB-DU in order to make the gNB-DU\u2019s cell recover after the transition to its cell failure status.\n2.\tPerform the gNB-DU Configuration Update procedure to delete cells in gNB-DU.",
+                "metadata": {
+                    "source": "/home/prgajjar/pranshav/docs_oran_new/Newer Releases - March 2025/O-RAN.WG5.IOT.0-R004-v11.00.docx"
+                }
+            }
+        },
+        {
+            "score": 4.346800804138184,
+            "document": {
+                "page_content": "The following list of initial conditions are applicable for this specific test case:\nF1 Setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2]\n2.3.1.16.4 \tProcedure\n1.\tPerform the gNB-DU Configuration Update procedure to add cells in gNB-DU.\nAn example of how this procedure can be performed (or triggered) is listed below. The exact method to perform (or trigger) this procedure is out of scope of this specification and is left up to the implementation of the DUT.\na.\tStimulate recovery from cell failure. One of the possible methods can be to make use of O&M command in the gNB-DU in order to make the gNB-DU\u2019s cell recover after the transition to its cell failure status.\n2.\tPerform the gNB-DU Configuration Update procedure to delete cells in gNB-DU.",
+                "metadata": {
+                    "source": "/home/prgajjar/pranshav/docs_oran_new/Newer Releases - March 2025/O-RAN.WG5.TS.IOT.0-R004-v12.00.docx"
+                }
+            }
+        },
+        {
+            "score": 3.9858193397521973,
+            "document": {
+                "page_content": "The following list of initial conditions are applicable for this specific test case:\nF1 Setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2]\n2.3.1.52.4 \tProcedure\n1.\tPerform the System Information Delivery procedure.\nAn example of how this procedure can be performed (or triggered) is listed below. The exact method to perform (or trigger) this procedure is out of scope of this specification and is left up to the implementation of the DUT.\na.\tOne of the possible methods can be to make use of O&M command in the gNB-CU to change any Other SI (SIB2 \u2013 SIB9), eg, SIB Type2: Cell re-selection information common for intra-frequency, inter-frequency and/or inter-RAT cell re-selection. Depending on DUT implementation cell lock/unlock may be required.\n2.3.1.52.5\tExpected Results and Log Observations\n2.3.1.52.5.1\tExpected Results\nThe System Information Delivery procedure is successfully completed.",
+                "metadata": {
+                    "source": "/home/prgajjar/pranshav/docs_oran_new/Newer Releases - March 2025/O-RAN.WG5.IOT.0-R004-v11.00.docx"
+                }
+            }
+        },
+        {
+            "score": 3.9858193397521973,
+            "document": {
+                "page_content": "The following list of initial conditions are applicable for this specific test case:\nF1 Setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2]\n2.3.1.52.4 \tProcedure\n1.\tPerform the System Information Delivery procedure.\nAn example of how this procedure can be performed (or triggered) is listed below. The exact method to perform (or trigger) this procedure is out of scope of this specification and is left up to the implementation of the DUT.\na.\tOne of the possible methods can be to make use of O&M command in the gNB-CU to change any Other SI (SIB2 \u2013 SIB9), eg, SIB Type2: Cell re-selection information common for intra-frequency, inter-frequency and/or inter-RAT cell re-selection. Depending on DUT implementation cell lock/unlock may be required.\n2.3.1.52.5\tExpected Results and Log Observations\n2.3.1.52.5.1\tExpected Results\nThe System Information Delivery procedure is successfully completed.",
+                "metadata": {
+                    "source": "/home/prgajjar/pranshav/docs_oran_new/Newer Releases - March 2025/O-RAN.WG5.TS.IOT.0-R004-v12.00.docx"
+                }
+            }
+        },
+        {
+            "score": 3.9811973571777344,
+            "document": {
+                "page_content": "The following list of initial conditions are applicable for this specific test case:\nF1 Setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2]\n2.3.1.52.4 \tProcedure\n1.\tPerform the System Information Delivery procedure.\nAn example of how this procedure can be performed (or triggered) is listed below. The exact method to perform (or trigger) this procedure is out of scope of this specification and is left up to the implementation of the DUT.\na.\tOne of the possible methods can be to make use of O&M command in the gNB-CU to change any Other SI (SIB2 - SIB9), eg, SIB Type2: Cell re-selection information common for intra-frequency, inter-frequency and/or inter-RAT cell re-selection. Depending on DUT implementation cell lock/unlock may be required.\n2.3.1.52.5\tExpected Results and Log Observations\n2.3.1.52.5.1\tExpected Results\nThe System Information Delivery procedure is successfully completed.",
+                "metadata": {
+                    "source": "docs_oran1/docs/O-RAN.WG5.IOT.0-R003-v09.00.docx"
+                }
+            }
+        },
+        {
+            "score": 3.8694255352020264,
+            "document": {
+                "page_content": "The following list of initial conditions are applicable for this specific test case:\nF1 Setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2] \nMultiple Test UEs or emulated UEs have registered to the network, ie, Registration procedure and Service Request procedure specified in the NR C-Plane profile specification [2] has been successfully completed\nData transfer between the Application Test Server and Test UE or UE emulator is possible\n2.3.1.30.4 \tProcedure\n1.\t Perform the gNB-DU initiated Reset procedure over F1 to indicate the release of all allocated UE contexts.\nAn example of how this procedure can be performed (or triggered) is listed below. The exact method to perform (or trigger) this procedure is out of scope of this specification and is left up to the implementation of the DUT.",
+                "metadata": {
+                    "source": "/home/prgajjar/pranshav/docs_oran_new/Newer Releases - March 2025/O-RAN.WG5.IOT.0-R004-v11.00.docx"
+                }
+            }
+        },
+        {
+            "score": 3.8694255352020264,
+            "document": {
+                "page_content": "The following list of initial conditions are applicable for this specific test case:\nF1 Setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2] \nMultiple Test UEs or emulated UEs have registered to the network, ie, Registration procedure and Service Request procedure specified in the NR C-Plane profile specification [2] has been successfully completed\nData transfer between the Application Test Server and Test UE or UE emulator is possible\n2.3.1.30.4 \tProcedure\n1.\t Perform the gNB-DU initiated Reset procedure over F1 to indicate the release of all allocated UE contexts.\nAn example of how this procedure can be performed (or triggered) is listed below. The exact method to perform (or trigger) this procedure is out of scope of this specification and is left up to the implementation of the DUT.",
+                "metadata": {
+                    "source": "/home/prgajjar/pranshav/docs_oran_new/Newer Releases - March 2025/O-RAN.WG5.TS.IOT.0-R004-v12.00.docx"
+                }
+            }
+        },
+        {
+            "score": 3.8557233810424805,
+            "document": {
+                "page_content": "The following list of initial conditions are applicable for this specific test case:\nF1 Setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2] \nMultiple Test UEs or emulated UEs have registered to the network, ie, Registration procedure and Service Request procedure specified in the NR C-plane profile specification [2] has been successfully completed\nData transfer between the Application Test Server and Test UE or UE emulator is possible\n2.3.1.30.4 \tProcedure\n1.\t Perform the gNB-DU initiated Reset procedure over F1 to indicate the release of all allocated UE contexts.\nAn example of how this procedure can be performed (or triggered) is listed below. The exact method to perform (or trigger) this procedure is out of scope of this specification and is left up to the implementation of the DUT.",
+                "metadata": {
+                    "source": "docs_oran1/docs/O-RAN.WG5.IOT.0-R003-v09.00.docx"
+                }
+            }
+        },
+        {
+            "score": 3.84757137298584,
+            "document": {
+                "page_content": "The following list of initial conditions are applicable for this specific test case:\nF1 Setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2] \nMultiple Test UEs or emulated UEs have registered to the network, ie, Registration procedure and Service Request procedure specified in the NR C-Plane profile specification [2] has been successfully completed\nData transfer between the Application Test Server and Test UE or UE emulator is possible\n2.3.1.29.4 \tProcedure\n1.\t Perform the gNB-CU initiated Reset procedure over F1 to indicate the release of all allocated UE contexts.\nAn example of how this procedure can be performed (or triggered) is listed below. The exact method to perform (or trigger) this procedure is out of scope of this specification and is left up to the implementation of the DUT.",
+                "metadata": {
+                    "source": "/home/prgajjar/pranshav/docs_oran_new/Newer Releases - March 2025/O-RAN.WG5.IOT.0-R004-v11.00.docx"
+                }
+            }
+        },
+        {
+            "score": 3.84757137298584,
+            "document": {
+                "page_content": "The following list of initial conditions are applicable for this specific test case:\nF1 Setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2] \nMultiple Test UEs or emulated UEs have registered to the network, ie, Registration procedure and Service Request procedure specified in the NR C-Plane profile specification [2] has been successfully completed\nData transfer between the Application Test Server and Test UE or UE emulator is possible\n2.3.1.29.4 \tProcedure\n1.\t Perform the gNB-CU initiated Reset procedure over F1 to indicate the release of all allocated UE contexts.\nAn example of how this procedure can be performed (or triggered) is listed below. The exact method to perform (or trigger) this procedure is out of scope of this specification and is left up to the implementation of the DUT.",
+                "metadata": {
+                    "source": "/home/prgajjar/pranshav/docs_oran_new/Newer Releases - March 2025/O-RAN.WG5.TS.IOT.0-R004-v12.00.docx"
+                }
+            }
+        },
+        {
+            "score": 3.835599422454834,
+            "document": {
+                "page_content": "The following list of initial conditions are applicable for this specific test case:\nF1 Setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2] \nMultiple Test UEs or emulated UEs have registered to the network, ie, Registration procedure and Service Request procedure specified in the NR C-plane profile specification [2] has been successfully completed\nData transfer between the Application Test Server and Test UE or UE emulator is possible\n2.3.1.29.4 \tProcedure\n1.\t Perform the gNB-CU initiated Reset procedure over F1 to indicate the release of all allocated UE contexts.\nAn example of how this procedure can be performed (or triggered) is listed below. The exact method to perform (or trigger) this procedure is out of scope of this specification and is left up to the implementation of the DUT.",
+                "metadata": {
+                    "source": "docs_oran1/docs/O-RAN.WG5.IOT.0-R003-v09.00.docx"
+                }
+            }
+        },
+        {
+            "score": 3.7989025115966797,
+            "document": {
+                "page_content": "F1 setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2] for both MgNB and SgNB\nTest UE or UE emulator has registered to the network, ie, Registration procedure and Service Request procedure specified in the NR C-Plane profile specification [2] has been successfully completed\nTest UE or UE emulator is within the coverage area of the MgNB cell and SgNB cell\nS-NG-RAN NODE ADDITION procedure between the MgNB and SgNB has been successfully completed according to NR C-Plane profile specification [2]\nData transmission has not been performed via the MgNB, eg, keeping SN terminated split bearer with NR radio quality low enough",
+                "metadata": {
+                    "source": "/home/prgajjar/pranshav/docs_oran_new/Newer Releases - March 2025/O-RAN.WG5.IOT.0-R004-v11.00.docx"
+                }
+            }
+        },
+        {
+            "score": 3.7989025115966797,
+            "document": {
+                "page_content": "F1 setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2] for both MgNB and SgNB\nTest UE or UE emulator has registered to the network, ie, Registration procedure and Service Request procedure specified in the NR C-Plane profile specification [2] has been successfully completed\nTest UE or UE emulator is within the coverage area of the MgNB cell and SgNB cell\nS-NG-RAN NODE ADDITION procedure between the MgNB and SgNB has been successfully completed according to NR C-Plane profile specification [2]\nData transmission has not been performed via the MgNB, eg, keeping SN terminated split bearer with NR radio quality low enough",
+                "metadata": {
+                    "source": "/home/prgajjar/pranshav/docs_oran_new/Newer Releases - March 2025/O-RAN.WG5.TS.IOT.0-R004-v12.00.docx"
+                }
+            }
+        },
+        {
+            "score": 3.5542469024658203,
+            "document": {
+                "page_content": "The F1 Setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2] for MgNB, SgNB and T-gNB\nTest UE or UE emulator has registered to the network, ie, the registration procedure specified in NR C-Plane profile specification [2] has been successfully completed\nTest UE or UE emulator is within the coverage area of the MgNB cell and SgNB cell\nData transfer between the application test server and Test UE or UE emulator is possible\nS-NG-RAN NODE ADDITION procedure between the MgNB and SgNB has been successfully completed according to NR C-Plane profile specification\n2.3.1.54.4 \tProcedure\n1.\tPerform data transfer in both directions between the Application Test Server and the Test UE or UE emulator.\n2.\tPerform the Master Node to gNB Change Procedure as described in step 2 in Section 2.4.1.12.4.",
+                "metadata": {
+                    "source": "docs_oran1/docs/O-RAN.WG5.IOT.0-R003-v09.00.docx"
+                }
+            }
+        },
+        {
+            "score": 3.5542469024658203,
+            "document": {
+                "page_content": "The F1 Setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2] for MgNB, SgNB and T-gNB\nTest UE or UE emulator has registered to the network, ie, the registration procedure specified in NR C-Plane profile specification [2] has been successfully completed\nTest UE or UE emulator is within the coverage area of the MgNB cell and SgNB cell\nData transfer between the application test server and Test UE or UE emulator is possible\nS-NG-RAN NODE ADDITION procedure between the MgNB and SgNB has been successfully completed according to NR C-Plane profile specification\n2.3.1.54.4 \tProcedure\n1.\tPerform data transfer in both directions between the Application Test Server and the Test UE or UE emulator.\n2.\tPerform the Master Node to gNB Change Procedure as described in step 2 in Section 2.4.1.12.4.",
+                "metadata": {
+                    "source": "/home/prgajjar/pranshav/docs_oran_new/Newer Releases - March 2025/O-RAN.WG5.IOT.0-R004-v11.00.docx"
+                }
+            }
+        },
+        {
+            "score": 3.5542469024658203,
+            "document": {
+                "page_content": "The F1 Setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2] for MgNB, SgNB and T-gNB\nTest UE or UE emulator has registered to the network, ie, the registration procedure specified in NR C-Plane profile specification [2] has been successfully completed\nTest UE or UE emulator is within the coverage area of the MgNB cell and SgNB cell\nData transfer between the application test server and Test UE or UE emulator is possible\nS-NG-RAN NODE ADDITION procedure between the MgNB and SgNB has been successfully completed according to NR C-Plane profile specification\n2.3.1.54.4 \tProcedure\n1.\tPerform data transfer in both directions between the Application Test Server and the Test UE or UE emulator.\n2.\tPerform the Master Node to gNB Change Procedure as described in step 2 in Section 2.4.1.12.4.",
+                "metadata": {
+                    "source": "/home/prgajjar/pranshav/docs_oran_new/Newer Releases - March 2025/O-RAN.WG5.TS.IOT.0-R004-v12.00.docx"
+                }
+            }
+        },
+        {
+            "score": 3.5155584812164307,
+            "document": {
+                "page_content": "The following list of initial conditions are applicable for this specific test case:\nEN-DC X2 setup procedure has been successfully completed between the eNB and en-gNB according to the NR C-Plane profile specification [2]\nF1 setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2]\nTest UE or UE emulator has registered to the network, ie, Attach procedure and Service Request procedure specified in 3GPP TS 23.401 [8] has been completed\nTest UE or UE emulator is within the coverage area of the eNB cell and en-gNB cell\nSecondary Node Addition (Option 3x) procedure between eNB and en-gNB has been successfully completed according to NR C-Plane profile specification [2]\n2.3.2.19.4 \tProcedure\n1.\tSend Downlink User Data PDU(s) from gNB-CU to gNB-DU with Assistance Information Report polling Flag IE whose value is set to \u20181\u2019. This procedure shall be performed before the assistance information to be reported by the gNB-DU becomes available.",
+                "metadata": {
+                    "source": "docs_oran1/docs/O-RAN.WG5.IOT.0-R003-v09.00.docx"
+                }
+            }
+        },
+        {
+            "score": 3.5155584812164307,
+            "document": {
+                "page_content": "The following list of initial conditions are applicable for this specific test case:\nEN-DC X2 setup procedure has been successfully completed between the eNB and en-gNB according to the NR C-Plane profile specification [2]\nF1 setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2]\nTest UE or UE emulator has registered to the network, ie, Attach procedure and Service Request procedure specified in 3GPP TS 23.401 [8] has been completed\nTest UE or UE emulator is within the coverage area of the eNB cell and en-gNB cell\nSecondary Node Addition (Option 3x) procedure between eNB and en-gNB has been successfully completed according to NR C-Plane profile specification [2]\n2.3.2.19.4 \tProcedure\n1.\tSend Downlink User Data PDU(s) from gNB-CU to gNB-DU with Assistance Information Report polling Flag IE whose value is set to \u20181\u2019. This procedure shall be performed before the assistance information to be reported by the gNB-DU becomes available.",
+                "metadata": {
+                    "source": "/home/prgajjar/pranshav/docs_oran_new/Newer Releases - March 2025/O-RAN.WG5.IOT.0-R004-v11.00.docx"
+                }
+            }
+        },
+        {
+            "score": 3.5155584812164307,
+            "document": {
+                "page_content": "The following list of initial conditions are applicable for this specific test case:\nEN-DC X2 setup procedure has been successfully completed between the eNB and en-gNB according to the NR C-Plane profile specification [2]\nF1 setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2]\nTest UE or UE emulator has registered to the network, ie, Attach procedure and Service Request procedure specified in 3GPP TS 23.401 [8] has been completed\nTest UE or UE emulator is within the coverage area of the eNB cell and en-gNB cell\nSecondary Node Addition (Option 3x) procedure between eNB and en-gNB has been successfully completed according to NR C-Plane profile specification [2]\n2.3.2.19.4 \tProcedure\n1.\tSend Downlink User Data PDU(s) from gNB-CU to gNB-DU with Assistance Information Report polling Flag IE whose value is set to \u20181\u2019. This procedure shall be performed before the assistance information to be reported by the gNB-DU becomes available.",
+                "metadata": {
+                    "source": "/home/prgajjar/pranshav/docs_oran_new/Newer Releases - March 2025/O-RAN.WG5.TS.IOT.0-R004-v12.00.docx"
+                }
+            }
+        },
+        {
+            "score": 3.500413179397583,
+            "document": {
+                "page_content": "F1 setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2]\nTest UE or UE emulator has registered to the network, ie, Attach procedure and Service Request procedure specified in 3GPP TS 23.401 [8] has been completed\nTest UE or UE emulator is within the coverage area of the eNB cell and en-gNB cell\nSecondary Node Addition (Option 3x) procedure between eNB and en-gNB has been successfully completed according to NR C-Plane profile specification [2]\n2.3.2.7.4 \tProcedure\n1.\tPerform data transfer in both directions between the Application Test Server and the Test UE or UE emulator until the end of step 5. The Application Test Server generates and transmits downlink data with data size large enough to achieve a sustained data rate over time, to meaningfully verify that the user plane transmission operates correctly.\n2.\tSend Downlink User Data PDU(s) including Report polling IE with \u20181\u2019 from gNB-CU to gNB-DU at least once.",
+                "metadata": {
+                    "source": "docs_oran1/docs/O-RAN.WG5.IOT.0-R003-v09.00.docx"
+                }
+            }
+        },
+        {
+            "score": 3.500413179397583,
+            "document": {
+                "page_content": "F1 setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2]\nTest UE or UE emulator has registered to the network, ie, Attach procedure and Service Request procedure specified in 3GPP TS 23.401 [8] has been completed\nTest UE or UE emulator is within the coverage area of the eNB cell and en-gNB cell\nSecondary Node Addition (Option 3x) procedure between eNB and en-gNB has been successfully completed according to NR C-Plane profile specification [2]\n2.3.2.7.4 \tProcedure\n1.\tPerform data transfer in both directions between the Application Test Server and the Test UE or UE emulator until the end of step 5. The Application Test Server generates and transmits downlink data with data size large enough to achieve a sustained data rate over time, to meaningfully verify that the user plane transmission operates correctly.\n2.\tSend Downlink User Data PDU(s) including Report polling IE with \u20181\u2019 from gNB-CU to gNB-DU at least once.",
+                "metadata": {
+                    "source": "/home/prgajjar/pranshav/docs_oran_new/Newer Releases - March 2025/O-RAN.WG5.IOT.0-R004-v11.00.docx"
+                }
+            }
+        },
+        {
+            "score": 3.500413179397583,
+            "document": {
+                "page_content": "F1 setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2]\nTest UE or UE emulator has registered to the network, ie, Attach procedure and Service Request procedure specified in 3GPP TS 23.401 [8] has been completed\nTest UE or UE emulator is within the coverage area of the eNB cell and en-gNB cell\nSecondary Node Addition (Option 3x) procedure between eNB and en-gNB has been successfully completed according to NR C-Plane profile specification [2]\n2.3.2.7.4 \tProcedure\n1.\tPerform data transfer in both directions between the Application Test Server and the Test UE or UE emulator until the end of step 5. The Application Test Server generates and transmits downlink data with data size large enough to achieve a sustained data rate over time, to meaningfully verify that the user plane transmission operates correctly.\n2.\tSend Downlink User Data PDU(s) including Report polling IE with \u20181\u2019 from gNB-CU to gNB-DU at least once.",
+                "metadata": {
+                    "source": "/home/prgajjar/pranshav/docs_oran_new/Newer Releases - March 2025/O-RAN.WG5.TS.IOT.0-R004-v12.00.docx"
+                }
+            }
+        },
+        {
+            "score": 3.3579463958740234,
+            "document": {
+                "page_content": "The following list of initial conditions are applicable for this specific test case:\nEN-DC X2 setup procedure has been successfully completed between the eNB and en-gNB according to the NR C-Plane profile specification [2]\nX2 setup procedure between the source eNB and target eNB specified in 3GPP TS 36.423 [12] has been successfully completed \nF1 setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2]\nTest UE or UE emulator has registered to the network, ie, Attach procedure and Service Request procedure specified in 3GPP TS 23.401 [8] has been successfully completed\nSecondary Node Addition (Option 3x) procedure between the Source eNB and en-gNB has been successfully completed according to NR C-Plane profile specification [2]\n2.3.1.7.4 \tProcedure\n1.\tPerform data transfer in the both directions as described in step 1 (except for Note) in Section 2.2.1.12.4",
+                "metadata": {
+                    "source": "docs_oran1/docs/O-RAN.WG5.IOT.0-R003-v09.00.docx"
+                }
+            }
+        },
+        {
+            "score": 3.3579463958740234,
+            "document": {
+                "page_content": "The following list of initial conditions are applicable for this specific test case:\nEN-DC X2 setup procedure has been successfully completed between the eNB and en-gNB according to the NR C-Plane profile specification [2]\nX2 setup procedure between the source eNB and target eNB specified in 3GPP TS 36.423 [12] has been successfully completed \nF1 setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2]\nTest UE or UE emulator has registered to the network, ie, Attach procedure and Service Request procedure specified in 3GPP TS 23.401 [8] has been successfully completed\nSecondary Node Addition (Option 3x) procedure between the Source eNB and en-gNB has been successfully completed according to NR C-Plane profile specification [2]\n2.3.1.7.4 \tProcedure\n1.\tPerform data transfer in the both directions as described in step 1 (except for Note) in Section 2.2.1.12.4",
+                "metadata": {
+                    "source": "/home/prgajjar/pranshav/docs_oran_new/Newer Releases - March 2025/O-RAN.WG5.IOT.0-R004-v11.00.docx"
+                }
+            }
+        },
+        {
+            "score": 3.3579463958740234,
+            "document": {
+                "page_content": "The following list of initial conditions are applicable for this specific test case:\nEN-DC X2 setup procedure has been successfully completed between the eNB and en-gNB according to the NR C-Plane profile specification [2]\nX2 setup procedure between the source eNB and target eNB specified in 3GPP TS 36.423 [12] has been successfully completed \nF1 setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2]\nTest UE or UE emulator has registered to the network, ie, Attach procedure and Service Request procedure specified in 3GPP TS 23.401 [8] has been successfully completed\nSecondary Node Addition (Option 3x) procedure between the Source eNB and en-gNB has been successfully completed according to NR C-Plane profile specification [2]\n2.3.1.7.4 \tProcedure\n1.\tPerform data transfer in the both directions as described in step 1 (except for Note) in Section 2.2.1.12.4",
+                "metadata": {
+                    "source": "/home/prgajjar/pranshav/docs_oran_new/Newer Releases - March 2025/O-RAN.WG5.TS.IOT.0-R004-v12.00.docx"
+                }
+            }
+        },
+        {
+            "score": 3.3537607192993164,
+            "document": {
+                "page_content": "The following list of initial conditions are applicable for this specific test case:\nXn Setup procedure has been successfully completed between the MgNB and SgNB according to the NR C-plane profile specification [2]\nF1 setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2]\nTest UE or UE emulator has registered to the network, ie, Registration procedure and Service Request procedure specified in the NR C-plane profile specification [2] has been successfully completed\nTest UE or UE emulator is within the coverage area of the MgNB cell and SgNB cell\nS-NG-RAN NODE ADDITION procedure between the MgNB and SgNB been successfully completed according to NR C-Plane profile specification [2]\n2.3.2.21.4 \tProcedure",
+                "metadata": {
+                    "source": "docs_oran1/docs/O-RAN.WG5.IOT.0-R003-v09.00.docx"
+                }
+            }
+        },
+        {
+            "score": 3.331507682800293,
+            "document": {
+                "page_content": "The following list of initial conditions are applicable for this specific test case:\nXn Setup procedure has been successfully completed between the MgNB and SgNB according to the NR C-Plane profile specification [2]\nF1 setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2]\nTest UE or UE emulator has registered to the network, ie, Registration procedure and Service Request procedure specified in the NR C-Plane profile specification [2] has been successfully completed\nTest UE or UE emulator is within the coverage area of the MgNB cell and SgNB cell\nS-NG-RAN NODE ADDITION procedure between the MgNB and SgNB has been successfully completed according to NR C-Plane profile specification [2]\n2.3.2.21.4 \tProcedure",
+                "metadata": {
+                    "source": "/home/prgajjar/pranshav/docs_oran_new/Newer Releases - March 2025/O-RAN.WG5.IOT.0-R004-v11.00.docx"
+                }
+            }
+        },
+        {
+            "score": 3.331507682800293,
+            "document": {
+                "page_content": "The following list of initial conditions are applicable for this specific test case:\nXn Setup procedure has been successfully completed between the MgNB and SgNB according to the NR C-Plane profile specification [2]\nF1 setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2]\nTest UE or UE emulator has registered to the network, ie, Registration procedure and Service Request procedure specified in the NR C-Plane profile specification [2] has been successfully completed\nTest UE or UE emulator is within the coverage area of the MgNB cell and SgNB cell\nS-NG-RAN NODE ADDITION procedure between the MgNB and SgNB has been successfully completed according to NR C-Plane profile specification [2]\n2.3.2.21.4 \tProcedure",
+                "metadata": {
+                    "source": "/home/prgajjar/pranshav/docs_oran_new/Newer Releases - March 2025/O-RAN.WG5.TS.IOT.0-R004-v12.00.docx"
+                }
+            }
+        },
+        {
+            "score": 3.3214340209960938,
+            "document": {
+                "page_content": "2.3.1.36.3\tInitial Conditions\nRefer to Section 2.3 for the F1 related standard list of initial conditions.\nThe following list of initial conditions are applicable for this specific test case:\nF1 setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2].\nTest UE or UE emulator has registered to the network, ie, Registration procedure and Service Request procedure specified in the NR C-Plane profile specification [2] has been successfully completed.\n2.3.1.36.4\tProcedure\n1.\tPerform data transfer in both directions between the Application Test Server and the Test UE or UE emulator \n2.\tPerform Inter gNB-DU Handover procedure from source gNB-DU to target gNB-DU\nAn example of how this procedure can be performed (or triggered) is listed below. The exact method to perform (or trigger) this procedure is out of scope of this specification and is left up to the implementation of the DUT",
+                "metadata": {
+                    "source": "/home/prgajjar/pranshav/docs_oran_new/Newer Releases - March 2025/O-RAN.WG5.IOT.0-R004-v11.00.docx"
+                }
+            }
+        },
+        {
+            "score": 3.3214340209960938,
+            "document": {
+                "page_content": "2.3.1.36.3\tInitial Conditions\nRefer to Section 2.3 for the F1 related standard list of initial conditions.\nThe following list of initial conditions are applicable for this specific test case:\nF1 setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2].\nTest UE or UE emulator has registered to the network, ie, Registration procedure and Service Request procedure specified in the NR C-Plane profile specification [2] has been successfully completed.\n2.3.1.36.4\tProcedure\n1.\tPerform data transfer in both directions between the Application Test Server and the Test UE or UE emulator \n2.\tPerform Inter gNB-DU Handover procedure from source gNB-DU to target gNB-DU\nAn example of how this procedure can be performed (or triggered) is listed below. The exact method to perform (or trigger) this procedure is out of scope of this specification and is left up to the implementation of the DUT",
+                "metadata": {
+                    "source": "/home/prgajjar/pranshav/docs_oran_new/Newer Releases - March 2025/O-RAN.WG5.TS.IOT.0-R004-v12.00.docx"
+                }
+            }
+        },
+        {
+            "score": 3.3021187782287598,
+            "document": {
+                "page_content": "2.3.1.36.3\tInitial Conditions\nRefer to Section 2.3 for the F1 related standard list of initial conditions.\nThe following list of initial conditions are applicable for this specific test case:\nF1 setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2].\nTest UE or UE emulator has registered to the network, ie, Registration procedure and Service Request procedure specified in the NR C-plane profile specification [2] has been successfully completed.\n2.3.1.36.4\tProcedure\n1.\tPerform data transfer in both directions between the Application Test Server and the Test UE or UE emulator \n2.\tPerform Inter gNB-DU Handover procedure from source gNB-DU to target gNB-DU\nAn example of how this procedure can be performed (or triggered) is listed below. The exact method to perform (or trigger) this procedure is out of scope of this specification and is left up to the implementation of the DUT",
+                "metadata": {
+                    "source": "docs_oran1/docs/O-RAN.WG5.IOT.0-R003-v09.00.docx"
+                }
+            }
+        },
+        {
+            "score": 3.280515670776367,
+            "document": {
+                "page_content": "The following list of initial conditions are applicable for this specific test case:\nF1 setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2]\nTest UE or UE emulator has registered to the network, ie, Registration procedure and Service Request procedure specified in the NR C-Plane profile specification [2] has been successfully completed \n2.3.2.14.4 \tProcedure\n1.\tPerform data transfer in both directions between the Application Test Server and the Test UE or UE emulator. The Application Test Server generates and transmits downlink data with data size large enough to achieve a sustained data rate over time, to meaningfully verify that the user plane transmission operates correctly.\nNote: the intention of this step is to avoid expiring some timers in gNB which monitor the activity of user data transfer (eg, DRX inactivity timer, UE inactive timer, etc). \n2.\tStop data transfer for appropriate time over drx-InactivityTimer.",
+                "metadata": {
+                    "source": "/home/prgajjar/pranshav/docs_oran_new/Newer Releases - March 2025/O-RAN.WG5.IOT.0-R004-v11.00.docx"
+                }
+            }
+        },
+        {
+            "score": 3.280515670776367,
+            "document": {
+                "page_content": "The following list of initial conditions are applicable for this specific test case:\nF1 setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2]\nTest UE or UE emulator has registered to the network, ie, Registration procedure and Service Request procedure specified in the NR C-Plane profile specification [2] has been successfully completed \n2.3.2.14.4 \tProcedure\n1.\tPerform data transfer in both directions between the Application Test Server and the Test UE or UE emulator. The Application Test Server generates and transmits downlink data with data size large enough to achieve a sustained data rate over time, to meaningfully verify that the user plane transmission operates correctly.\nNote: the intention of this step is to avoid expiring some timers in gNB which monitor the activity of user data transfer (eg, DRX inactivity timer, UE inactive timer, etc). \n2.\tStop data transfer for appropriate time over drx-InactivityTimer.",
+                "metadata": {
+                    "source": "/home/prgajjar/pranshav/docs_oran_new/Newer Releases - March 2025/O-RAN.WG5.TS.IOT.0-R004-v12.00.docx"
+                }
+            }
+        },
+        {
+            "score": 3.2783021926879883,
+            "document": {
+                "page_content": "F1 setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2] for both MgNB and SgNB\nTest UE or UE emulator has registered to the network, ie, Registration procedure and Service Request procedure specified in the NR C-Plane profile specification [2] has been successfully completed\nTest UE or UE emulator is within the coverage area of the MgNB cell and SgNB cell\nData transfer between the Application Test Server and Test UE or UE emulator is possible\nS-NG-RAN NODE ADDITION procedure between the MgNB and SgNB has been successfully completed according to NR C-Plane profile specification [2]\n2.3.1.53.2.4 \tProcedure\n1.\tPerform data transfer in both downlinks directions as described in step 1 in Section 2.4.1.5.4.4 \n2.\tPerform S-NG-RAN node initiated SN modification with MN involvement (PSCell change, Intra gNB-DU) as described in step 2 in Section 2.4.1.5.4.4\n3.\tStop data transfer as described in step 3 in Section 2.4.1.5.4.4",
+                "metadata": {
+                    "source": "/home/prgajjar/pranshav/docs_oran_new/Newer Releases - March 2025/O-RAN.WG5.IOT.0-R004-v11.00.docx"
+                }
+            }
+        },
+        {
+            "score": 3.2783021926879883,
+            "document": {
+                "page_content": "F1 setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2] for both MgNB and SgNB\nTest UE or UE emulator has registered to the network, ie, Registration procedure and Service Request procedure specified in the NR C-Plane profile specification [2] has been successfully completed\nTest UE or UE emulator is within the coverage area of the MgNB cell and SgNB cell\nData transfer between the Application Test Server and Test UE or UE emulator is possible\nS-NG-RAN NODE ADDITION procedure between the MgNB and SgNB has been successfully completed according to NR C-Plane profile specification [2]\n2.3.1.53.2.4 \tProcedure\n1.\tPerform data transfer in both downlinks directions as described in step 1 in Section 2.4.1.5.4.4 \n2.\tPerform S-NG-RAN node initiated SN modification with MN involvement (PSCell change, Intra gNB-DU) as described in step 2 in Section 2.4.1.5.4.4\n3.\tStop data transfer as described in step 3 in Section 2.4.1.5.4.4",
+                "metadata": {
+                    "source": "/home/prgajjar/pranshav/docs_oran_new/Newer Releases - March 2025/O-RAN.WG5.TS.IOT.0-R004-v12.00.docx"
+                }
+            }
+        },
+        {
+            "score": 3.2146639823913574,
+            "document": {
+                "page_content": "The following list of initial conditions are applicable for this specific test case:\nF1 Setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2]\nTest UE or UE emulator has registered to the network, ie, Registration procedure specified in NR C-Plane profile specification [2] section 6.1.2 has been successfully completed\n2.3.1.18.4 \tProcedure\n1.\tInitiate Paging procedure from Core or Core emulator (5GC capabilities) to page a UE in RRC-IDLE state.\nAn example of how this procedure can be performed (or triggered) is listed below. The exact method to perform (or trigger) this procedure is out of scope of this specification and is left up to the implementation of the DUT.\na.\tInitiate data transfer from Core or Core emulator (5GC capabilities) to UE in CM-IDLE state.\n2.\tObserve the Protocol Analyzer F1 link logs.\n2.3.1.18.5 \tExpected Results and Log Observation\n2.3.1.18.5.1 \tExpected Results\nThe Paging procedure is successfully completed.",
+                "metadata": {
+                    "source": "docs_oran1/docs/O-RAN.WG5.IOT.0-R003-v09.00.docx"
+                }
+            }
+        },
+        {
+            "score": 3.2141222953796387,
+            "document": {
+                "page_content": "2.3.1.35.3\tInitial Conditions\nRefer to Section 2.3 for the F1 related standard list of initial conditions.\nThe following list of initial conditions are applicable for this specific test case:\nF1 setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2].\nTest UE or UE emulator has registered to the network, ie, Registration procedure and Service Request procedure specified in the NR C-Plane profile specification [2] has been successfully completed.\n2.3.1.35.4\tProcedure\n1.\tPerform data transfer in both directions between the Application Test Server and the Test UE or UE emulator\n2.\tPerform Intra gNB-DU, Inter Cell Handover procedure from source gNB cell to target gNB cell\nAn example of how this procedure can be performed (or triggered) is listed below. The exact method to perform (or trigger) this procedure is out of scope of this specification and is left up to the implementation of the DUT",
+                "metadata": {
+                    "source": "/home/prgajjar/pranshav/docs_oran_new/Newer Releases - March 2025/O-RAN.WG5.IOT.0-R004-v11.00.docx"
+                }
+            }
+        },
+        {
+            "score": 3.2141222953796387,
+            "document": {
+                "page_content": "2.3.1.35.3\tInitial Conditions\nRefer to Section 2.3 for the F1 related standard list of initial conditions.\nThe following list of initial conditions are applicable for this specific test case:\nF1 setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2].\nTest UE or UE emulator has registered to the network, ie, Registration procedure and Service Request procedure specified in the NR C-Plane profile specification [2] has been successfully completed.\n2.3.1.35.4\tProcedure\n1.\tPerform data transfer in both directions between the Application Test Server and the Test UE or UE emulator\n2.\tPerform Intra gNB-DU, Inter Cell Handover procedure from source gNB cell to target gNB cell\nAn example of how this procedure can be performed (or triggered) is listed below. The exact method to perform (or trigger) this procedure is out of scope of this specification and is left up to the implementation of the DUT",
+                "metadata": {
+                    "source": "/home/prgajjar/pranshav/docs_oran_new/Newer Releases - March 2025/O-RAN.WG5.TS.IOT.0-R004-v12.00.docx"
+                }
+            }
+        },
+        {
+            "score": 3.184925079345703,
+            "document": {
+                "page_content": "2.3.1.35.3\tInitial Conditions\nRefer to Section 2.3 for the F1 related standard list of initial conditions.\nThe following list of initial conditions are applicable for this specific test case:\nF1 setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2].\nTest UE or UE emulator has registered to the network, ie, Registration procedure and Service Request procedure specified in the NR C-plane profile specification [2] has been successfully completed.\n2.3.1.35.4\tProcedure\n1.\tPerform data transfer in both directions between the Application Test Server and the Test UE or UE emulator\n2.\tPerform Intra gNB-DU, Inter Cell Handover procedure from source gNB cell to target gNB cell\nAn example of how this procedure can be performed (or triggered) is listed below. The exact method to perform (or trigger) this procedure is out of scope of this specification and is left up to the implementation of the DUT",
+                "metadata": {
+                    "source": "docs_oran1/docs/O-RAN.WG5.IOT.0-R003-v09.00.docx"
+                }
+            }
+        },
+        {
+            "score": 3.1251797676086426,
+            "document": {
+                "page_content": "The following list of initial conditions are applicable for this specific test case:\nF1 Setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2]\nTest UE or UE emulator has registered to the network, ie, Registration procedure specified in NR C-Plane profile specification [2] Section 6.1.2 has been successfully completed\n2.3.1.18.4 \tProcedure\n1.\tInitiate Paging procedure from Core or Core emulator (5GC capabilities) to page a UE in RRC-IDLE state.\nAn example of how this procedure can be performed (or triggered) is listed below. The exact method to perform (or trigger) this procedure is out of scope of this specification and is left up to the implementation of the DUT.\na.\tInitiate data transfer from Core or Core emulator (5GC capabilities) to UE in CM-IDLE state.\n2.\tObserve the Protocol Analyzer F1 link logs.\n2.3.1.18.5 \tExpected Results and Log Observation\n2.3.1.18.5.1 \tExpected Results\nThe Paging procedure is successfully completed.",
+                "metadata": {
+                    "source": "/home/prgajjar/pranshav/docs_oran_new/Newer Releases - March 2025/O-RAN.WG5.IOT.0-R004-v11.00.docx"
+                }
+            }
+        },
+        {
+            "score": 3.1251797676086426,
+            "document": {
+                "page_content": "The following list of initial conditions are applicable for this specific test case:\nF1 Setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2]\nTest UE or UE emulator has registered to the network, ie, Registration procedure specified in NR C-Plane profile specification [2] Section 6.1.2 has been successfully completed\n2.3.1.18.4 \tProcedure\n1.\tInitiate Paging procedure from Core or Core emulator (5GC capabilities) to page a UE in RRC-IDLE state.\nAn example of how this procedure can be performed (or triggered) is listed below. The exact method to perform (or trigger) this procedure is out of scope of this specification and is left up to the implementation of the DUT.\na.\tInitiate data transfer from Core or Core emulator (5GC capabilities) to UE in CM-IDLE state.\n2.\tObserve the Protocol Analyzer F1 link logs.\n2.3.1.18.5 \tExpected Results and Log Observation\n2.3.1.18.5.1 \tExpected Results\nThe Paging procedure is successfully completed.",
+                "metadata": {
+                    "source": "/home/prgajjar/pranshav/docs_oran_new/Newer Releases - March 2025/O-RAN.WG5.TS.IOT.0-R004-v12.00.docx"
+                }
+            }
+        },
+        {
+            "score": 3.073334217071533,
+            "document": {
+                "page_content": "F1 setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2] for both MgNB and SgNB\nTest UE or UE emulator has registered to the network, ie, Registration procedure and Service Request procedure specified in the NR C-Plane profile specification [2] has been successfully completed\nTest UE or UE emulator is within the coverage area of the MgNB cell and SgNB cell\nData transfer between the application test server and Test UE or UE emulator is possible\nS-NG-RAN NODE ADDITION procedure has between the MgNB and SgNB has been successfully completed according to NR C-Plane profile specification [2]\n2.3.1.49.7.4 \tProcedure\n1.\tPerform data transfer in both directions as described in step 1 in Section 2.4.1.4.7.4.\n2.\tPerform M-NG-RAN node initiated SN modification (PCell Change (Intra-MN)) procedure as described in step 2 in Section 2.4.1.4.7.4.\n3.\tStop data transfer as described in step 3 in Section 2.4.1.4.7.4.",
+                "metadata": {
+                    "source": "/home/prgajjar/pranshav/docs_oran_new/Newer Releases - March 2025/O-RAN.WG5.IOT.0-R004-v11.00.docx"
+                }
+            }
+        },
+        {
+            "score": 3.073334217071533,
+            "document": {
+                "page_content": "F1 setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2] for both MgNB and SgNB\nTest UE or UE emulator has registered to the network, ie, Registration procedure and Service Request procedure specified in the NR C-Plane profile specification [2] has been successfully completed\nTest UE or UE emulator is within the coverage area of the MgNB cell and SgNB cell\nData transfer between the application test server and Test UE or UE emulator is possible\nS-NG-RAN NODE ADDITION procedure has between the MgNB and SgNB has been successfully completed according to NR C-Plane profile specification [2]\n2.3.1.49.7.4 \tProcedure\n1.\tPerform data transfer in both directions as described in step 1 in Section 2.4.1.4.7.4.\n2.\tPerform M-NG-RAN node initiated SN modification (PCell Change (Intra-MN)) procedure as described in step 2 in Section 2.4.1.4.7.4.\n3.\tStop data transfer as described in step 3 in Section 2.4.1.4.7.4.",
+                "metadata": {
+                    "source": "/home/prgajjar/pranshav/docs_oran_new/Newer Releases - March 2025/O-RAN.WG5.TS.IOT.0-R004-v12.00.docx"
+                }
+            }
+        },
+        {
+            "score": 3.0455942153930664,
+            "document": {
+                "page_content": "2.3.1.15.4 \tProcedure\n1.\tInitiate the F1 Setup procedure in gNB-DU.\nAn example of how this procedure can be performed (or triggered) is listed below. The exact method to perform (or trigger) this procedure is out of scope of this specification and is left up to the implementation of the DUT.\na.\tO&M command in gNB-DU to enable F1 interface\n2.\tThis step is executed optionally. The gNB-DU initiates gNB-DU Configuration Update procedure for cell activation if gNB-CU requests gNB-DU to activate cells via F1 SETUP RESPONSE message in order to test OPT1 procedure specified in NR C-Plane profile specification [2] Section 4.2.3.1.1. In this step, all cells or a part of cells requested are activated. If a part of cells requested are activated in this step, the rest cells may be activated by OPT 2 procedure specified in NR C-Plane profile specification [2] Section 4.2.3.1.1.",
+                "metadata": {
+                    "source": "docs_oran1/docs/O-RAN.WG5.IOT.0-R003-v09.00.docx"
+                }
+            }
+        },
+        {
+            "score": 3.0455942153930664,
+            "document": {
+                "page_content": "2.3.1.15.4 \tProcedure\n1.\tInitiate the F1 Setup procedure in gNB-DU.\nAn example of how this procedure can be performed (or triggered) is listed below. The exact method to perform (or trigger) this procedure is out of scope of this specification and is left up to the implementation of the DUT.\na.\tO&M command in gNB-DU to enable F1 interface\n2.\tThis step is executed optionally. The gNB-DU initiates gNB-DU Configuration Update procedure for cell activation if gNB-CU requests gNB-DU to activate cells via F1 SETUP RESPONSE message in order to test OPT1 procedure specified in NR C-Plane profile specification [2] Section 4.2.3.1.1. In this step, all cells or a part of cells requested are activated. If a part of cells requested are activated in this step, the rest cells may be activated by OPT 2 procedure specified in NR C-Plane profile specification [2] Section 4.2.3.1.1.",
+                "metadata": {
+                    "source": "/home/prgajjar/pranshav/docs_oran_new/Newer Releases - March 2025/O-RAN.WG5.IOT.0-R004-v11.00.docx"
+                }
+            }
+        },
+        {
+            "score": 3.0455942153930664,
+            "document": {
+                "page_content": "2.3.1.15.4 \tProcedure\n1.\tInitiate the F1 Setup procedure in gNB-DU.\nAn example of how this procedure can be performed (or triggered) is listed below. The exact method to perform (or trigger) this procedure is out of scope of this specification and is left up to the implementation of the DUT.\na.\tO&M command in gNB-DU to enable F1 interface\n2.\tThis step is executed optionally. The gNB-DU initiates gNB-DU Configuration Update procedure for cell activation if gNB-CU requests gNB-DU to activate cells via F1 SETUP RESPONSE message in order to test OPT1 procedure specified in NR C-Plane profile specification [2] Section 4.2.3.1.1. In this step, all cells or a part of cells requested are activated. If a part of cells requested are activated in this step, the rest cells may be activated by OPT 2 procedure specified in NR C-Plane profile specification [2] Section 4.2.3.1.1.",
+                "metadata": {
+                    "source": "/home/prgajjar/pranshav/docs_oran_new/Newer Releases - March 2025/O-RAN.WG5.TS.IOT.0-R004-v12.00.docx"
+                }
+            }
+        },
+        {
+            "score": 2.992016315460205,
+            "document": {
+                "page_content": "F1 setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2] for both MgNB and SgNB\nTest UE or UE emulator has registered to the network, ie, Registration procedure and Service Request procedure specified in the NR C-Plane profile specification [2] has been successfully completed\nTest UE or UE emulator is within the coverage area of the MgNB cell and SgNB cell\nData transfer between the application test server and Test UE or UE emulator is possible\nS-NG-RAN NODE ADDITION procedure between the MgNB and SgNB has been successfully completed according to NR C-Plane profile specification\n2.3.1.53.1.4 \tProcedure\n1.\tPerform data transfer in both directions as described in step 1 in Section 2.4.1.5.3.4.\n2.\tPerform UL Configuration Update procedure (SN initiated) as described in step 2 in Section 2.4.1.5.3.4.\n3.\tStop data transfer as described in step 3 in Section 2.4.1.5.3.4.",
+                "metadata": {
+                    "source": "/home/prgajjar/pranshav/docs_oran_new/Newer Releases - March 2025/O-RAN.WG5.IOT.0-R004-v11.00.docx"
+                }
+            }
+        },
+        {
+            "score": 2.992016315460205,
+            "document": {
+                "page_content": "F1 setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2] for both MgNB and SgNB\nTest UE or UE emulator has registered to the network, ie, Registration procedure and Service Request procedure specified in the NR C-Plane profile specification [2] has been successfully completed\nTest UE or UE emulator is within the coverage area of the MgNB cell and SgNB cell\nData transfer between the application test server and Test UE or UE emulator is possible\nS-NG-RAN NODE ADDITION procedure between the MgNB and SgNB has been successfully completed according to NR C-Plane profile specification\n2.3.1.53.1.4 \tProcedure\n1.\tPerform data transfer in both directions as described in step 1 in Section 2.4.1.5.3.4.\n2.\tPerform UL Configuration Update procedure (SN initiated) as described in step 2 in Section 2.4.1.5.3.4.\n3.\tStop data transfer as described in step 3 in Section 2.4.1.5.3.4.",
+                "metadata": {
+                    "source": "/home/prgajjar/pranshav/docs_oran_new/Newer Releases - March 2025/O-RAN.WG5.TS.IOT.0-R004-v12.00.docx"
+                }
+            }
+        },
+        {
+            "score": 2.9832119941711426,
+            "document": {
+                "page_content": "F1 setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2] for both MgNB and SgNB\nTest UE or UE emulator has registered to the network, ie, Registration procedure and Service Request procedure specified in the NR C-plane profile specification [2] has been successfully completed\nTest UE or UE emulator is within the coverage area of the MgNB cell and SgNB cell\nData transfer between the application test server and Test UE or UE emulator is possible\nS-NG-RAN NODE ADDITION procedure between the MgNB and SgNB has been successfully completed according to NR C-Plane profile specification\n2.3.1.53.1.4 \tProcedure\n1.\tPerform data transfer in both directions as described in step 1 in Section 2.4.1.5.3.4.\n2.\tPerform UL Configuration Update procedure (SN initiated) as described in step 2 in Section 2.4.1.5.3.4.\n3.\tStop data transfer as described in step 3 in Section 2.4.1.5.3.4.",
+                "metadata": {
+                    "source": "docs_oran1/docs/O-RAN.WG5.IOT.0-R003-v09.00.docx"
+                }
+            }
+        },
+        {
+            "score": 2.9746694564819336,
+            "document": {
+                "page_content": "2.3.1.12.4 \tProcedure\n1.\tInitiate the F1 Setup procedure in gNB-DU.\nAn example of how this procedure can be performed (or triggered) is listed below. The exact method to perform (or trigger) this procedure is out of scope of this specification and is left up to the implementation of the DUT.\na.\tO&M command in gNB-DU to enable F1 interface\n2.\tThis step is executed optionally. The gNB-DU initiates gNB-DU Configuration Update procedure for cell activation if gNB-CU requests gNB-DU to activate cells via F1 SETUP RESPONSE message in order to test OPT1 procedure specified in NR C-Plane profile specification [2] Section 4.1.5.1.1. In this step, all cells or a part of cells requested are activated. If a part of cells requested are activated in this step, the rest cells may be activated by OPT 2 procedure specified in NR C-Plane profile specification [2] Section 4.1.5.1.1",
+                "metadata": {
+                    "source": "docs_oran1/docs/O-RAN.WG5.IOT.0-R003-v09.00.docx"
+                }
+            }
+        },
+        {
+            "score": 2.9746694564819336,
+            "document": {
+                "page_content": "2.3.1.12.4 \tProcedure\n1.\tInitiate the F1 Setup procedure in gNB-DU.\nAn example of how this procedure can be performed (or triggered) is listed below. The exact method to perform (or trigger) this procedure is out of scope of this specification and is left up to the implementation of the DUT.\na.\tO&M command in gNB-DU to enable F1 interface\n2.\tThis step is executed optionally. The gNB-DU initiates gNB-DU Configuration Update procedure for cell activation if gNB-CU requests gNB-DU to activate cells via F1 SETUP RESPONSE message in order to test OPT1 procedure specified in NR C-Plane profile specification [2] Section 4.1.5.1.1. In this step, all cells or a part of cells requested are activated. If a part of cells requested are activated in this step, the rest cells may be activated by OPT 2 procedure specified in NR C-Plane profile specification [2] Section 4.1.5.1.1",
+                "metadata": {
+                    "source": "/home/prgajjar/pranshav/docs_oran_new/Newer Releases - March 2025/O-RAN.WG5.IOT.0-R004-v11.00.docx"
+                }
+            }
+        },
+        {
+            "score": 2.9746694564819336,
+            "document": {
+                "page_content": "2.3.1.12.4 \tProcedure\n1.\tInitiate the F1 Setup procedure in gNB-DU.\nAn example of how this procedure can be performed (or triggered) is listed below. The exact method to perform (or trigger) this procedure is out of scope of this specification and is left up to the implementation of the DUT.\na.\tO&M command in gNB-DU to enable F1 interface\n2.\tThis step is executed optionally. The gNB-DU initiates gNB-DU Configuration Update procedure for cell activation if gNB-CU requests gNB-DU to activate cells via F1 SETUP RESPONSE message in order to test OPT1 procedure specified in NR C-Plane profile specification [2] Section 4.1.5.1.1. In this step, all cells or a part of cells requested are activated. If a part of cells requested are activated in this step, the rest cells may be activated by OPT 2 procedure specified in NR C-Plane profile specification [2] Section 4.1.5.1.1",
+                "metadata": {
+                    "source": "/home/prgajjar/pranshav/docs_oran_new/Newer Releases - March 2025/O-RAN.WG5.TS.IOT.0-R004-v12.00.docx"
+                }
+            }
+        },
+        {
+            "score": 2.9541561603546143,
+            "document": {
+                "page_content": "NOTE: If F1-C signalling transport is shared among multiple F1-C\ninterface instances, one F1 Setup procedure is issued per F1-C interface\ninstance to be setup, i.e. several F1 Setup procedures may be issued via\nthe same TNL association after that TNL association has become\noperational.\n\nNOTE: Exchange of application level configuration data also applies\nbetween the gNB-DU and the gNB-CU in case the DU does not broadcast\nsystem information other than for radio frame timing and SFN, as\nspecified in the TS 37.340 \\[7\\]. How to use this information when this\noption is used is not explicitly specified.\n\nThe procedure uses non-UE associated signalling.\n\nThis procedure erases any existing application level configuration data\nin the two nodes and replaces it by the one received. This procedure\nalso re-initialises the F1AP UE-related contexts (if any) and erases all\nrelated signalling connections in the two nodes like a Reset procedure\nwould do.\n\n#### 8.2.3.2 Successful Operation",
+                "metadata": {
+                    "source": "docs2/mds/38473-h60.md"
+                }
+            }
+        },
+        {
+            "score": 2.9451427459716797,
+            "document": {
+                "page_content": "7\\~10: refer to TS 37.340 \\[12\\].\n\n8.5 F1 Startup and cells activation\n-----------------------------------\n\nThis function allows to setup the F1 interface between a gNB-DU and a\ngNB-CU and it allows to activate the gNB-DU cells.\n\nFigure 8.5-1: F1 startup and cell activation\n\n0\\. The gNB-DU and its cells are configured by OAM in the F1\npre-operational state. The gNB-DU has TNL connectivity toward the\ngNB-CU.\n\n1\\. The gNB-DU sends an F1 SETUP REQUEST message to the gNB-CU including\na list of cells that are configured and ready to be activated. For each\ncell supporting NPN the gNB-DU includes NPN specific information.\n\n2\\. In NG-RAN, the gNB-CU ensures the connectivity toward the core\nnetwork. For this reason, the gNB-CU may initiate either the NG Setup or\nthe gNB Configuration Update procedure towards 5GC.",
+                "metadata": {
+                    "source": "docs2/mds/38401-gb0.md"
+                }
+            }
+        },
+        {
+            "score": 2.942861557006836,
+            "document": {
+                "page_content": "NOTE: If F1-C signalling transport is shared among multiple F1-C\ninterface instances, one F1 Setup procedure is issued per F1-C interface\ninstance to be setup, i.e. several F1 Setup procedures may be issued via\nthe same TNL association after that TNL association has become\noperational.\n\nNOTE: Exchange of application level configuration data also applies\nbetween the gNB-DU and the gNB-CU in case the DU does not broadcast\nsystem information other than for radio frame timing and SFN, as\nspecified in the TS 37.340 \\[8\\]. How to use this information when this\noption is used is not explicitly specified.\n\nThe procedure uses non-UE associated signalling.\n\nThis procedure erases any existing application level configuration data\nin the two nodes and replaces it by the one received. This procedure\nalso re-initialises the F1AP UE-related contexts (if any) and erases all\nrelated signalling connections in the two nodes like a Reset procedure\nwould do.\n\n#### 8.2.3.2 Successful Operation",
+                "metadata": {
+                    "source": "docs2/mds/38473-fh0.md"
+                }
+            }
+        },
+        {
+            "score": 2.942861557006836,
+            "document": {
+                "page_content": "NOTE: If F1-C signalling transport is shared among multiple F1-C\ninterface instances, one F1 Setup procedure is issued per F1-C interface\ninstance to be setup, i.e. several F1 Setup procedures may be issued via\nthe same TNL association after that TNL association has become\noperational.\n\nNOTE: Exchange of application level configuration data also applies\nbetween the gNB-DU and the gNB-CU in case the DU does not broadcast\nsystem information other than for radio frame timing and SFN, as\nspecified in the TS 37.340 \\[8\\]. How to use this information when this\noption is used is not explicitly specified.\n\nThe procedure uses non-UE associated signalling.\n\nThis procedure erases any existing application level configuration data\nin the two nodes and replaces it by the one received. This procedure\nalso re-initialises the F1AP UE-related contexts (if any) and erases all\nrelated signalling connections in the two nodes like a Reset procedure\nwould do.\n\n#### 8.2.3.2 Successful Operation",
+                "metadata": {
+                    "source": "docs2/mds/38473-gf0.md"
+                }
+            }
+        },
+        {
+            "score": 2.48040771484375,
+            "document": {
+                "page_content": "The following list of initial conditions is applicable for this specific test case:\nEN-DC X2 setup procedure has been successfully completed between the eNB and en-gNB according to the NR C-Plane profile specification [2]\nF1 setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2]\nTest UE or UE emulator has registered to the network, ie, Attach procedure and Service Request procedure specified in 3GPP TS 23.401 [8] has been successfully completed\nSecondary Node Addition (Option 3x) procedure between the eNB and en-gNB has been successfully completed according to NR C-Plane profile specification [2] \nTest UE or UE emulator is within the coverage area of the eNB cell and the en-gNB cells\n2.3.1.10.4 \tProcedure\n1.\tPerform data transfer in both directions as described in step 1 (except for Note) in Section 2.2.1.16.4",
+                "metadata": {
+                    "source": "/home/prgajjar/pranshav/docs_oran_new/Newer Releases - March 2025/O-RAN.WG5.IOT.0-R004-v11.00.docx"
+                }
+            }
+        },
+        {
+            "score": 2.48040771484375,
+            "document": {
+                "page_content": "The following list of initial conditions is applicable for this specific test case:\nEN-DC X2 setup procedure has been successfully completed between the eNB and en-gNB according to the NR C-Plane profile specification [2]\nF1 setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2]\nTest UE or UE emulator has registered to the network, ie, Attach procedure and Service Request procedure specified in 3GPP TS 23.401 [8] has been successfully completed\nSecondary Node Addition (Option 3x) procedure between the eNB and en-gNB has been successfully completed according to NR C-Plane profile specification [2] \nTest UE or UE emulator is within the coverage area of the eNB cell and the en-gNB cells\n2.3.1.10.4 \tProcedure\n1.\tPerform data transfer in both directions as described in step 1 (except for Note) in Section 2.2.1.16.4",
+                "metadata": {
+                    "source": "/home/prgajjar/pranshav/docs_oran_new/Newer Releases - March 2025/O-RAN.WG5.TS.IOT.0-R004-v12.00.docx"
+                }
+            }
+        },
+        {
+            "score": 2.4670660495758057,
+            "document": {
+                "page_content": "The following list of initial conditions is applicable for this specific test case:\nEN-DC X2 setup procedure has been successfully completed between the eNB and en-gNB according to the NR C-plane profile specification [2]\nF1 setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-plane profile specification [2]\nTest UE or UE emulator has registered to the network, ie, Attach procedure and Service Request procedure specified in 3GPP TS 23.401 [8] has been successfully completed\nSecondary Node Addition (Option 3x) procedure between the eNB and en-gNB has been successfully completed according to NR C-plane profile specification [2] \nTest UE or UE emulator is within the coverage area of the eNB cell and the en-gNB cells\n2.3.1.10.4 \tProcedure\n1.\tPerform data transfer in both directions as described in step 1 (except for Note) in Section 2.2.1.16.4",
+                "metadata": {
+                    "source": "docs_oran1/docs/O-RAN.WG5.IOT.0-R003-v09.00.docx"
+                }
+            }
+        },
+        {
+            "score": 2.4555397033691406,
+            "document": {
+                "page_content": "a4. The gNB-DU responds to the gNB-CU with the UE CONTEXT RELEASE\nCOMPLETE message.\n\n8.5 F1 Startup and cells activation\n-----------------------------------\n\nThis function allows to setup the F1 interface between a gNB-DU and a\ngNB-CU and it allows to activate the gNB-DU cells.\n\nFigure 8.5-1: F1 startup and cell activation\n\n0\\. The gNB-DU and its cells are configured by OAM in the F1\npre-operational state. The gNB-DU has TNL connectivity toward the\ngNB-CU.\n\n1\\. The gNB-DU sends an F1 SETUP REQUEST message to the gNB-CU including\na list of cells that are configured and ready to be activated.\n\n2\\. In NG-RAN, the gNB-CU ensures the connectivity toward the core\nnetwork. For this reason, the gNB-CU may initiate either the NG Setup or\nthe gNB Configuration Update procedure towards 5GC.",
+                "metadata": {
+                    "source": "docs2/mds/38401-fa0.md"
+                }
+            }
+        },
+        {
+            "score": 2.412179708480835,
+            "document": {
+                "page_content": "F1 setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2] for both MgNB and SgNB\nTest UE or UE emulator has registered to the network, ie, Registration procedure and Service Request procedure specified in the NR C-Plane profile specification [2] has been successfully completed\nTest UE or UE emulator is within the coverage area of the MgNB cell and SgNB cell\nData transmission has not been performed via the MgNB\nNote: the intention of this is to make a condition where any of the optional fields in DDDS has no available value. \n2.3.2.6.4 \tProcedure\n1.\tTrigger S-NG-RAN Node Addition procedure\nNote: the intention of this step is to have the SgNB-DU send DDDS which does not include any of the optional fields as the corresponding value is not yet available.",
+                "metadata": {
+                    "source": "/home/prgajjar/pranshav/docs_oran_new/Newer Releases - March 2025/O-RAN.WG5.IOT.0-R004-v11.00.docx"
+                }
+            }
+        },
+        {
+            "score": 2.412179708480835,
+            "document": {
+                "page_content": "F1 setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2] for both MgNB and SgNB\nTest UE or UE emulator has registered to the network, ie, Registration procedure and Service Request procedure specified in the NR C-Plane profile specification [2] has been successfully completed\nTest UE or UE emulator is within the coverage area of the MgNB cell and SgNB cell\nData transmission has not been performed via the MgNB\nNote: the intention of this is to make a condition where any of the optional fields in DDDS has no available value. \n2.3.2.6.4 \tProcedure\n1.\tTrigger S-NG-RAN Node Addition procedure\nNote: the intention of this step is to have the SgNB-DU send DDDS which does not include any of the optional fields as the corresponding value is not yet available.",
+                "metadata": {
+                    "source": "/home/prgajjar/pranshav/docs_oran_new/Newer Releases - March 2025/O-RAN.WG5.TS.IOT.0-R004-v12.00.docx"
+                }
+            }
+        },
+        {
+            "score": 2.343316078186035,
+            "document": {
+                "page_content": "In the NR WI, a split of the gNB into a gNB-CU and a gNB-DU is defined.\nThe gNB-CU hosts the RRC, SDAP and PDCP radio protocols, while the\ngNB-DU hosts the PHY, MAC and RLC radio protocols. The gNB-CU and the\ngNB-DU are connected via the F1 interface. This WI complements the split\ndefined in the NR WI by enabling to split the gNB-CU into a gNB-CU-CP\nand a gNB-CU-UP. The gNB-CU-CP hosts the RRC and the instance of the\nPDCP protocol serving the control plane, while the gNB-CU-UP hosts the\nSDAP and the instance of the PDCP protocol serving the user plane. The\ngNB-CU-CP and the gNB-CU-UP are connected via the E1 interface. The\ngNB-CU-CP is connected to the gNB-DU via the control plane part of the\nF1 interface (F1-C), while the gNB-CU-UP is connected to the gNB-DU via\nthe user plane part of the F1 interface (F1-U). The resulting gNB\narchitecture inclusive of both the CU-DU split and the CP-UP split, is\nillustrated in Figure 12.1-1.",
+                "metadata": {
+                    "source": "docs2/mds/21915-f00.md"
+                }
+            }
+        },
+        {
+            "score": 2.2576732635498047,
+            "document": {
+                "page_content": "The following list of initial conditions are applicable for this specific test case:\nF1 Setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2] \nTest UE or UE emulator has registered to the network, ie, Registration procedure specified in NR C-Plane profile specification [2] section 6.1.2 has been successfully completed\n2.3.1.19.4 \tProcedure\n1.\tInitiate Service Request procedure from UE or UE emulator\nAn example of how this procedure can be performed (or triggered) is listed below. The exact method to perform (or trigger) this procedure is out of scope of this specification.\na.\tInitiate data transfer from a UE in CM-IDLE state Perform data transfer in both directions between the Application Test Server and the Test UE or UE emulator\n2.\tStop data transfer between the Application Test Server and the Test UE or UE emulator",
+                "metadata": {
+                    "source": "docs_oran1/docs/O-RAN.WG5.IOT.0-R003-v09.00.docx"
+                }
+            }
+        },
+        {
+            "score": 2.1960887908935547,
+            "document": {
+                "page_content": "The following list of initial conditions are applicable for this specific test case:\nEN-DC X2 setup procedure has been successfully completed between the eNB and en-gNB according to the NR C-Plane profile specification [2]\nF1 setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2]\nTest UE or UE emulator has registered to the network, ie, Attach procedure and Service Request procedure specified in 3GPP TS 23.401 [8] has been successfully completed\nSecondary Node Addition (Option 3x) procedure between the eNB and en-gNB has been successfully completed according to NR C-Plane profile specification [2] \nTest UE or UE emulator is within the coverage area of the eNB cell and the en-gNB cells \n2.3.1.9.4 \tProcedure\n1.\tPerform data transfer in both downlinks directions as described in step 1 (except for Note) in Section 2.2.1.15.4",
+                "metadata": {
+                    "source": "docs_oran1/docs/O-RAN.WG5.IOT.0-R003-v09.00.docx"
+                }
+            }
+        },
+        {
+            "score": 2.1960887908935547,
+            "document": {
+                "page_content": "The following list of initial conditions are applicable for this specific test case:\nEN-DC X2 setup procedure has been successfully completed between the eNB and en-gNB according to the NR C-Plane profile specification [2]\nF1 setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2]\nTest UE or UE emulator has registered to the network, ie, Attach procedure and Service Request procedure specified in 3GPP TS 23.401 [8] has been successfully completed\nSecondary Node Addition (Option 3x) procedure between the eNB and en-gNB has been successfully completed according to NR C-Plane profile specification [2] \nTest UE or UE emulator is within the coverage area of the eNB cell and the en-gNB cells \n2.3.1.9.4 \tProcedure\n1.\tPerform data transfer in both downlinks directions as described in step 1 (except for Note) in Section 2.2.1.15.4",
+                "metadata": {
+                    "source": "/home/prgajjar/pranshav/docs_oran_new/Newer Releases - March 2025/O-RAN.WG5.IOT.0-R004-v11.00.docx"
+                }
+            }
+        },
+        {
+            "score": 2.1960887908935547,
+            "document": {
+                "page_content": "The following list of initial conditions are applicable for this specific test case:\nEN-DC X2 setup procedure has been successfully completed between the eNB and en-gNB according to the NR C-Plane profile specification [2]\nF1 setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2]\nTest UE or UE emulator has registered to the network, ie, Attach procedure and Service Request procedure specified in 3GPP TS 23.401 [8] has been successfully completed\nSecondary Node Addition (Option 3x) procedure between the eNB and en-gNB has been successfully completed according to NR C-Plane profile specification [2] \nTest UE or UE emulator is within the coverage area of the eNB cell and the en-gNB cells \n2.3.1.9.4 \tProcedure\n1.\tPerform data transfer in both downlinks directions as described in step 1 (except for Note) in Section 2.2.1.15.4",
+                "metadata": {
+                    "source": "/home/prgajjar/pranshav/docs_oran_new/Newer Releases - March 2025/O-RAN.WG5.TS.IOT.0-R004-v12.00.docx"
+                }
+            }
+        },
+        {
+            "score": 2.17891263961792,
+            "document": {
+                "page_content": "The following list of initial conditions are applicable for this specific test case:\nF1 Setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2] \nTest UE or UE emulator has registered to the network, ie, Registration procedure specified in NR C-Plane profile specification [2] Section 6.1.2 has been successfully completed\n2.3.1.19.4 \tProcedure\n1.\tInitiate Service Request procedure from UE or UE emulator\nAn example of how this procedure can be performed (or triggered) is listed below. The exact method to perform (or trigger) this procedure is out of scope of this specification.\na.\tInitiate data transfer from a UE in CM-IDLE state Perform data transfer in both directions between the Application Test Server and the Test UE or UE emulator\n2.\tStop data transfer between the Application Test Server and the Test UE or UE emulator",
+                "metadata": {
+                    "source": "/home/prgajjar/pranshav/docs_oran_new/Newer Releases - March 2025/O-RAN.WG5.IOT.0-R004-v11.00.docx"
+                }
+            }
+        },
+        {
+            "score": 2.17891263961792,
+            "document": {
+                "page_content": "The following list of initial conditions are applicable for this specific test case:\nF1 Setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2] \nTest UE or UE emulator has registered to the network, ie, Registration procedure specified in NR C-Plane profile specification [2] Section 6.1.2 has been successfully completed\n2.3.1.19.4 \tProcedure\n1.\tInitiate Service Request procedure from UE or UE emulator\nAn example of how this procedure can be performed (or triggered) is listed below. The exact method to perform (or trigger) this procedure is out of scope of this specification.\na.\tInitiate data transfer from a UE in CM-IDLE state Perform data transfer in both directions between the Application Test Server and the Test UE or UE emulator\n2.\tStop data transfer between the Application Test Server and the Test UE or UE emulator",
+                "metadata": {
+                    "source": "/home/prgajjar/pranshav/docs_oran_new/Newer Releases - March 2025/O-RAN.WG5.TS.IOT.0-R004-v12.00.docx"
+                }
+            }
+        },
+        {
+            "score": 2.1119203567504883,
+            "document": {
+                "page_content": "The error indication function is used by the gNB-DU or gNB-CU to\nindicate to the gNB-CU or gNB-DU that an error has occurred.\n\nThe reset function is used to initialize the peer entity after node\nsetup and after a failure event occurred. This procedure can be used by\nboth the gNB-DU and the gNB-CU.\n\nThe F1 setup function allows to exchange application level data needed\nfor the gNB-DU and gNB-CU to interoperate correctly on the F1 interface.\nThe F1 setup is initiated by the gNB-DU.\n\nThe gNB-CU Configuration Update and gNB-DU Configuration Update\nfunctions allow to update application level configuration data needed\nbetween gNB-CU and gNB-DU to interoperate correctly over the F1\ninterface, and may activate or deactivate cells. With the gNB-CU\nConfiguration Update function, energy saving with cell\nactivation/deactivation can be supported as defined in TS 38.300 \\[8\\].\n\nThe F1 setup and gNB-DU Configuration Update functions allow to inform\nthe S-NSSAI(s) supported by the gNB-DU.",
+                "metadata": {
+                    "source": "docs2/mds/38470-f80.md"
+                }
+            }
+        },
+        {
+            "score": 2.084503173828125,
+            "document": {
+                "page_content": "For NG-RAN, the gNB-CU may include *Available PLMN List* IE, and\noptionally also *Extended Available PLMN List* IE, if the available\nPLMN(s) are different from what gNB-DU has provided in F1 SETUP REQUEST\nmessage, gNB-DU shall take this into account and only broadcast the\nPLMN(s) included in the received Available PLMN list(s).\n\nThe *Latest* *RRC Version Enhanced* IE shall be included in the F1 SETUP\nREQUEST message and in the F1 SETUP RESPONSE message.\n\nIf in F1 SETUP REQUEST message, the *Cell Direction* IE is present, the\ngNB-CU should use it to understand whether the cell is for UL or DL\nonly. If in F1 SETUP REQUEST message, the *Cell Direction* IE is omitted\nin the *Served Cell Information* IE it shall be interpreted as that the\nCell Direction is Bi-directional.\n\n#### 8.2.3.3 Unsuccessful Operation\n\nFigure 8.2.3.3-1: F1 Setup procedure: Unsuccessful Operation\n\nIf the gNB-CU cannot accept the setup, it should respond with a F1 SETUP\nFAILURE and appropriate cause value.",
+                "metadata": {
+                    "source": "docs2/mds/38473-fh0.md"
+                }
+            }
+        },
+        {
+            "score": 1.9306414127349854,
+            "document": {
+                "page_content": "4\\. The gNB-CU may send a GNB CU CONFIGURATION UPDATE message to the\ngNB-DU that optionally includes a list of cells to be activated, e.g.,\nin case that these cells were not activated using the F1 SETUP RESPONSE\nmessage.\n\n5\\. The gNB-DU replies with a GNB CU CONFIGURATION UPDATE ACKNOWLEDGE\nmessage that optionally includes a list of cells that failed to be\nactivated. The gNB-CU regards all Active cells as *Out-Of-Service* until\nthe gNB-DU indicates that they are *In-Service*.\n\n6\\. The gNB-CU may initiate either the Xn Setup towards a neighbour\nNG-RAN node or the EN-DC X2 Setup procedure towards a neighbour eNB.\n\nNOTE 1: For NG-RAN in case that the F1 SETUP RESPONSE message is not\nused to activate any cell, step 2 may be performed after step 3.\n\nOver the F1 interface between a gNB-CU and a gNB-DU pair, the following\ntwo Cell States are possible:\n\n*- Inactive*: the cell is known by both the gNB-DU and the gNB-CU. The\ncell shall not serve UEs;",
+                "metadata": {
+                    "source": "docs2/mds/38401-h60.md"
+                }
+            }
+        },
+        {
+            "score": 1.828752875328064,
+            "document": {
+                "page_content": "Issue 2: how to setup the F1 connection with the new gNB-CU?\n\n> According to current F1AP, one DU can only connect to one CU. It is\n> not possible for the DU to setup the F1 with the new CU, while still\n> keep the F1 with the old CU. One possibility is to have 2 DUs on the\n> satellite. While the 1^st^ DU connects to the old gNB-CU, the 2^nd^ DU\n> setup the connection with the new gNB-CU.\n>\n> =\\> No impact to F1 procedure is expected\n\n8.8 Operations & Maintenance (O&M)\n----------------------------------\n\nThe Non-Terrestrial Networks architecture shall fulfil the O&M\nrequirements on transport of O&M information between the Management\nSystem on the ground and Non-Terrestrial Node(s) on the satellite.\n\nIf possible, the software (or upgrade) should be ensured.\n\nReferring to the architecture scenarios clause 8.3.1:\n\nTable 8.8-1: O&M support for the various architectures",
+                "metadata": {
+                    "source": "docs2/mds/38821-g20.md"
+                }
+            }
+        },
+        {
+            "score": 1.74568772315979,
+            "document": {
+                "page_content": "2\\. In NG-RAN, the gNB-CU ensures the connectivity toward the core\nnetwork. For this reason, the gNB-CU may initiate either the NG Setup or\nthe gNB Configuration Update procedure towards 5GC.\n\n3\\. The gNB-CU sends an F1 SETUP RESPONSE message to the gNB-DU that\noptionally includes a list of cells to be activated. The cells in the\nlist of cells to be activated in F1 SETUP RESPONSE message become\nactive, while the cells not in the list are inactive. The cells that are\nactive are *Out-of-Service* until the gNB-DU indicates that they are\n*In-Service* . The gNB-DU will initiate the gNB-DU Configuration Update\nprocedure towards the gNB-CU and includes the cell(s) that are\n*In-Service* and/or the cell(s) that are *Out-Of-Service*. The gNB-DU\nmay also indicate cell(s) to be deleted, in which case the gNB-CU\nremoves the corresponding cell(s) information.",
+                "metadata": {
+                    "source": "docs2/mds/38401-h60.md"
+                }
+            }
+        },
+        {
+            "score": 1.7050466537475586,
+            "document": {
+                "page_content": "The gNB-CU Configuration Update and gNB-DU Configuration Update\nfunctions allow to update application level configuration data needed\nbetween gNB-CU and gNB-DU to interoperate correctly over the F1\ninterface, and may activate or deactivate cells. For cross-link\ninterference mitigation, the gNB-CU may coordinate the exchange of\nintended TDD DL-UL configuration by merging, forwarding and selective\nforwarding of intended TDD DL-UL configuration(s) between its gNB-DUs,\nor between its gNB-DUs and other gNBs, gNB-CUs. With the gNB-CU\nConfiguration Update function, energy saving with cell\nactivation/deactivation can be supported as defined in TS 38.300 \\[8\\].\n\nThe F1 setup and gNB-DU Configuration Update functions allow to inform\nthe S-NSSAI(s), CAG ID(s) and NID(s) supported by the gNB-DU.\n\nThe F1 setup and gNB-CU Configuration Update functions allow to inform\nthe NID(s) available at the gNB-CU.",
+                "metadata": {
+                    "source": "docs2/mds/38470-gb0.md"
+                }
+            }
+        },
+        {
+            "score": 1.6066114902496338,
+            "document": {
+                "page_content": "The gNB-CU Configuration Update and gNB-DU Configuration Update\nfunctions allow to update application level configuration data needed\nbetween gNB-CU and gNB-DU to interoperate correctly over the F1\ninterface, and may activate or deactivate cells. For cross-link\ninterference mitigation, the gNB-CU may coordinate the exchange of\nintended TDD DL-UL configuration by merging, forwarding and selective\nforwarding of intended TDD DL-UL configuration(s) between its gNB-DUs,\nor between its gNB-DUs and other gNBs, gNB-CUs. With the gNB-CU\nConfiguration Update function, energy saving with cell\nactivation/deactivation can be supported as defined in TS 38.300 \\[8\\].\n\nThe F1 setup and gNB-DU Configuration Update functions allow to inform\nthe S-NSSAI(s), NSAG(s), CAG ID(s) and NID(s) supported by the gNB-DU.\n\nThe F1 setup and gNB-DU Configuration Update functions allow to provide\ninformation on RedCap access configuration at the gNB-DU.",
+                "metadata": {
+                    "source": "docs2/mds/38470-h60.md"
+                }
+            }
+        },
+        {
+            "score": 1.070565938949585,
+            "document": {
+                "page_content": "NOTE: For resiliency, a gNB-DU may be connected to multiple gNB-CUs by\nappropriate implementation.\n\nNG, Xn and F1 are logical interfaces.\n\nFor NG-RAN, the NG and Xn-C interfaces for a gNB consisting of a gNB-CU\nand gNB-DUs, terminate in the gNB-CU. For EN-DC, the S1-U and X2-C\ninterfaces for a gNB consisting of a gNB-CU and gNB-DUs, terminate in\nthe gNB-CU. The gNB-CU and connected gNB-DUs are only visible to other\ngNBs and the 5GC as a gNB. A possible deployment scenario is described\nin Annex A.\n\nThe node hosting user plane part of NR PDCP (e.g. gNB-CU, gNB-CU-UP, and\nfor EN-DC, MeNB or SgNB depending on the bearer split) shall perform\nuser inactivity monitoring and further informs its inactivity or\n(re)activation to the node having C-plane connection towards the core\nnetwork (e.g. over E1, X2). The node hosting NR RLC (e.g. gNB-DU) may\nperform user inactivity monitoring and further inform its inactivity or\n(re)activation to the node hosting control plane, e.g. gNB-CU or\ngNB-CU-CP.",
+                "metadata": {
+                    "source": "docs2/mds/38401-h60.md"
+                }
+            }
+        },
+        {
+            "score": 0.8028477430343628,
+            "document": {
+                "page_content": "The following list of initial conditions are applicable for this specific test case:\nXn Setup procedure has been successfully completed between the gNB1 and gNB2 according to the NR C-Plane profile specification [2]\n2.4.1.16.4 \tProcedure\n1.\tInitiate NG-RAN Node Configuration Update procedure to add cell(s) in gNB1\nAn example of how this procedure can be performed (or triggered) is listed below. The exact method to perform (or trigger) this procedure is out of scope of this specification and is left up to the implementation of the DUT.\na.\tStimulate cell activation. One of the possible methods can be to make use of O&M command in the gNB1 in order to activate cells. \n2.\tInitiate NG-RAN Node Configuration Update procedure to modify cell(s) in gNB1\nAn example of how this procedure can be performed (or triggered) is listed below. The exact method to perform (or trigger) this procedure is out of scope of this specification and is left up to the implementation of the DUT.",
+                "metadata": {
+                    "source": "docs_oran1/docs/O-RAN.WG5.IOT.0-R003-v09.00.docx"
+                }
+            }
+        },
+        {
+            "score": 0.8028477430343628,
+            "document": {
+                "page_content": "The following list of initial conditions are applicable for this specific test case:\nXn Setup procedure has been successfully completed between the gNB1 and gNB2 according to the NR C-Plane profile specification [2]\n2.4.1.16.4 \tProcedure\n1.\tInitiate NG-RAN Node Configuration Update procedure to add cell(s) in gNB1\nAn example of how this procedure can be performed (or triggered) is listed below. The exact method to perform (or trigger) this procedure is out of scope of this specification and is left up to the implementation of the DUT.\na.\tStimulate cell activation. One of the possible methods can be to make use of O&M command in the gNB1 in order to activate cells. \n2.\tInitiate NG-RAN Node Configuration Update procedure to modify cell(s) in gNB1\nAn example of how this procedure can be performed (or triggered) is listed below. The exact method to perform (or trigger) this procedure is out of scope of this specification and is left up to the implementation of the DUT.",
+                "metadata": {
+                    "source": "/home/prgajjar/pranshav/docs_oran_new/Newer Releases - March 2025/O-RAN.WG5.IOT.0-R004-v11.00.docx"
+                }
+            }
+        },
+        {
+            "score": 0.8028477430343628,
+            "document": {
+                "page_content": "The following list of initial conditions are applicable for this specific test case:\nXn Setup procedure has been successfully completed between the gNB1 and gNB2 according to the NR C-Plane profile specification [2]\n2.4.1.16.4 \tProcedure\n1.\tInitiate NG-RAN Node Configuration Update procedure to add cell(s) in gNB1\nAn example of how this procedure can be performed (or triggered) is listed below. The exact method to perform (or trigger) this procedure is out of scope of this specification and is left up to the implementation of the DUT.\na.\tStimulate cell activation. One of the possible methods can be to make use of O&M command in the gNB1 in order to activate cells. \n2.\tInitiate NG-RAN Node Configuration Update procedure to modify cell(s) in gNB1\nAn example of how this procedure can be performed (or triggered) is listed below. The exact method to perform (or trigger) this procedure is out of scope of this specification and is left up to the implementation of the DUT.",
+                "metadata": {
+                    "source": "/home/prgajjar/pranshav/docs_oran_new/Newer Releases - March 2025/O-RAN.WG5.TS.IOT.0-R004-v12.00.docx"
+                }
+            }
+        },
+        {
+            "score": 0.7764661312103271,
+            "document": {
+                "page_content": "________________________________________________________________________________________________  \n\u00a9 2024 by the O-RAN ALLIANCE e.V. Your use is subject to the copyright statement on the cover page of this specification. \n12 \n5 \nWhite Box Hardware Architecture \n1 \nBased on the gNB physical implementation architectures discussed earlier, this chapter provides the architecture, major \n2 \nbuilding blocks and all external/internal interfaces for each whitebox.    \n3 \n5.1 \nO-CU Hardware Architecture \n4 \nIn 3GPP system architecture, the gNB Central Unit (CU) communicates with the Distributed Unit (DU) via an F1 interface \n5 \n[8].  This interface has been adopted by O-RAN Alliance for O-CU and O-DU connection.  F1 is an IP-based protocol \n6 \ninterface. F1 interface is split into F1-C and F1-U interfaces.  \n7 \nF1-C interface is used for the management of interface setup/configuration, system information, UE context, RRC \n8",
+                "metadata": {
+                    "source": "/home/prgajjar/pranshav/docs_oran_new/Newer Releases - March 2025/O-RAN.WG7.OMAC-HAR.0-v05.00.pdf"
+                }
+            }
+        },
+        {
+            "score": 0.25416725873947144,
+            "document": {
+                "page_content": "Case 2: the satellite moves into a coverage of a new gNB-CU.\n\n> The satellite/gNB-DU need to setup the new F1 with the new gNB-CU.\n> There are some issues that need to be further studied:\n\nIssue 1: How to handle the F1 connection with the old gNB-CU?",
+                "metadata": {
+                    "source": "docs2/mds/38821-g20.md"
+                }
+            }
+        },
+        {
+            "score": 0.051478564739227295,
+            "document": {
+                "page_content": "NG, Xn and F1 are logical interfaces.\n\nFor NG-RAN, the NG and Xn-C interfaces for a gNB consisting of a gNB-CU\nand gNB-DUs, terminate in the gNB-CU. For EN-DC, the S1-U and X2-C\ninterfaces for a gNB consisting of a gNB-CU and gNB-DUs, terminate in\nthe gNB-CU. The gNB-CU and connected gNB-DUs are only visible to other\ngNBs and the 5GC as a gNB. A possible deployment scenario is described\nin Annex A.\n\nThe node hosting user plane part of NR PDCP (e.g. gNB-CU, gNB-CU-UP, and\nfor EN-DC, MeNB or SgNB depending on the bearer split) shall perform\nuser inactivity monitoring and further informs its inactivity or\n(re)activation to the node having C-plane connection towards the core\nnetwork (e.g. over E1, X2). The node hosting NR RLC (e.g. gNB-DU) may\nperform user inactivity monitoring and further inform its inactivity or\n(re)activation to the node hosting control plane, e.g. gNB-CU or\ngNB-CU-CP.",
+                "metadata": {
+                    "source": "docs2/mds/38401-fa0.md"
+                }
+            }
+        },
+        {
+            "score": -1.6874110698699951,
+            "document": {
+                "page_content": "________________________________________________________________________________________________ \n\u00a9 2024 by the O-RAN ALLIANCE e.V. Your use is subject to the copyright statement on the cover page of this specification.\n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n360 \n                                              O-RAN.WG4.TS.CONF.0-R004-v12.00\nb. Procedure \na. \nBuild an appropriate IQ signal describing the NR-FR1-TM1.1 signal described above in the O-DU \nemulator, with the data symbols for user 1 and user 2 fully overlapping in time and frequency, but with user \ndata initialized using different seeds for the PN23 sequence.   \nb. Use the O-DU emulator control interface to build the appropriate C-Plane messages that describe the signal \nand the scenario under test. Every symbol should be described by either one or two  sections (DL-SCH and \nDCI) using Section Type 5 and 6 messages. No Section Type zero messages will be used for this test. \nc.",
+                "metadata": {
+                    "source": "/home/prgajjar/pranshav/docs_oran_new/Newer Releases - March 2025/O-RAN.WG4.TS.CONF.0-R004-v12.00.pdf"
+                }
+            }
+        },
+        {
+            "score": -2.3096773624420166,
+            "document": {
+                "page_content": "21 \n4.8 \nIntegrated gNB-DU Requirements .................................................................................................................. 33 \n22 \nAnnex ZZZ: O-RAN Adopter License Agreement .......................................................................................... 34 \n23 \n \n24 \nTables \n25 \nTable 4-1 :O-CU Performance Requirements ....................................................................................................... 22 \n26 \nTable 4-2: O-CU Interface Requirements ............................................................................................................. 23 \n27 \nTable 4-3: O-CU EMC Requirements ................................................................................................................... 23 \n28 \nTable 4-4: O-CU Mechanical Requirements ......................................................................................................... 24 \n29",
+                "metadata": {
+                    "source": "docs_oran1/docs/O-RAN.WG7.OMC-HAR.0-v01.00.pdf"
+                }
+            }
+        },
+        {
+            "score": -3.4386658668518066,
+            "document": {
+                "page_content": "a. Initial Conditions \nConfigure the O-RU which includes collecting O-RU capabilities, configuring the O-RU for operation \nusing M-Plane commands, and synchronizing the O-RU using G.8275.1.  Connect the signal analyzer to the \nO-RU antenna port and configure the analyzer with any set-up information needed to allow it to synch and \ndemodulate the transmitted signal.   \nb. Procedure \nBuild an appropriate IQ signal describing the signal described above in clause 3.2.1.1.3 for FR1 or 3.2.1.1.4  \nfor FR2 in the CUSM emulator. In this case use a PN23 sequence for the downlink shared channel.  Build \nthe appropriate test frame (uplink slots) for the signal source. Use the CUSM emulator control interface to \nbuild the appropriate C-Plane messages that describe the uplink and downlink signals. Every symbol used \nin the test should be described by a single section (DL-SCH that are used for the test, DMRS and DCI)",
+                "metadata": {
+                    "source": "/home/prgajjar/pranshav/docs_oran_new/Newer Releases - March 2025/O-RAN.WG4.TS.CONF.0-R004-v12.00.pdf"
+                }
+            }
+        },
+        {
+            "score": -3.4852638244628906,
+            "document": {
+                "page_content": "a. Initial Conditions \nConfigure the O-RU which includes collecting O-RU capabilities, configuring the O-RU for operation \nusing M-Plane commands, and synchronizing the O-RU using G.8275.1.  Connect the signal analyzer to the \nO-RU antenna port and configure the analyzer with any set-up information needed to allow it to synch and \ndemodulate the transmitted signal.  Connect the signal source to the O-RU antenna port and configure it as \ndescribed below. \nb. Procedure \nBuild an appropriate IQ signal describing the signal described above in clause 3.2.1.1.3 for FR1 or 3.2.1.1.4  \nfor FR2 in the CUSM emulator. In this case use a PN23 sequence for the downlink shared channel.  Build \nthe appropriate test frame (uplink slots) for the signal source. Use the CUSM emulator control interface to \nbuild the appropriate C-Plane messages that describe the uplink and downlink signals. Every symbol used \nin the test should be described by a single section (DL-SCH that are used for the test, DMRS and DCI)",
+                "metadata": {
+                    "source": "/home/prgajjar/pranshav/docs_oran_new/Newer Releases - March 2025/O-RAN.WG4.TS.CONF.0-R004-v12.00.pdf"
+                }
+            }
+        }
+    ]
+}

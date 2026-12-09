@@ -1,0 +1,1007 @@
+{
+    "title": "Initial UE Access",
+    "prompt": "Give the UE Initial Access procedure between gNB-DU, gNB-CU, and AMF",
+    "final_prompt": "\nYou are an O-RAN assistant for question-answering tasks. Use the following pieces of retrieved context to answer the question in as much detail as possible. These are the relevant documents from the official O-RAN Specifications:\n\nFigure 8.1-1: UE Initial Access procedure\n\n1\\. The UE sends an *RRCSetupRequest* message to the gNB-DU.\n\n2\\. The gNB-DU includes the RRC message and, if the UE is admitted, the\ncorresponding low layer configuration for the UE in the INITIAL UL RRC\nMESSAGE TRANSFER message and transfers to the gNB-CU. The INITIAL UL RRC\nMESSAGE TRANSFER message includes the C-RNTI allocated by the gNB-DU.\n\n3\\. The gNB-CU allocates a gNB-CU UE F1AP ID for the UE and generates a\n*RRCSetup* message towards UE. The RRC message is encapsulated in -the\nDL RRC MESSAGE TRANSFER message.\n\n4\\. The gNB-DU sends the *RRCSetup* message to the UE.\n\n5\\. The UE sends the RRC CONNECTION SETUP COMPLETE message to the\ngNB-DU.\n\n6\\. The gNB-DU encapsulates the RRC message in the UL RRC MESSAGE\nTRANSFER message and sends it to the gNB-CU.\n\n7\\. The gNB-CU sends the INITIAL UE MESSAGE message to the AMF.\n\n8\\. The AMF sends the INITIAL CONTEXT SETUP REQUEST message to the\ngNB-CU.\n\nDocument: \n\n8\\. The AMF sends the INITIAL CONTEXT SETUP REQUEST message to the\ngNB-CU.\n\n9\\. The gNB-CU sends the UE CONTEXT SETUP REQUEST message to establish\nthe UE context in the gNB-DU. In this message, it may also encapsulate\nthe *SecurityModeCommand* message.\n\n10\\. The gNB-DU sends the *SecurityModeCommand* message to the UE.\n\n11\\. The gNB-DU sends the UE CONTEXT SETUP RESPONSE message to the\ngNB-CU.\n\n12\\. The UE responds with the *SecurityModeComplete* message\n\n13\\. The gNB-DU encapsulates the RRC message in the UL RRC MESSAGE\nTRANSFER message and sends it to the gNB-CU.\n\n14\\. The gNB-CU generates the *RRCReconfiguration* message and\nencapsulates it in the DL RRC MESSAGE TRANSFER message\n\n15\\. The gNB-DU sends *RRCReconfiguration* message to the UE.\n\n16\\. The UE sends *RRCReconfigurationComplete* message to the gNB-DU.\n\n17\\. The gNB-DU encapsulates the RRC message in the UL RRC MESSAGE\nTRANSFER message and send it to the gNB-CU.\n\n18\\. The gNB-CU sends the INITIAL CONTEXT SETUP RESPONSE message to the\nAMF.\n\nDocument: \n\nThe following list of initial conditions are applicable for this specific test case:\nF1 Setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2]\nTest UE or UE emulator has registered to the network, ie, Registration procedure specified in NR C-Plane profile specification [2] Section 6.1.2 has been successfully completed\n2.3.1.51.4 \tProcedure\n1.\tInitiate Write-Replace Warning procedure from Core or Core emulator (5GC capabilities).\nAn example of how this procedure can be performed (or triggered) is listed below. The exact method to perform (or trigger) this procedure is out of scope of this specification and is left up to the implementation of the DUT.\na.\tPerform Write-Replace Warning by AMF by setting \u201cWarning Area List\u201d IE to broadcast in part of cells of gNB-DU to at least one cell in NGAP: WRITE-REPLACE WARNING REQUEST on Core emulator.\n\nDocument: \n\nThe following list of initial conditions are applicable for this specific test case:\nF1 Setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2]\nTest UE or UE emulator has registered to the network, ie, Registration procedure specified in NR C-Plane profile specification [2] section 6.1.2 has been successfully completed\n2.3.1.51.4 \tProcedure\n1.\tInitiate Write-Replace Warning procedure from Core or Core emulator (5GC capabilities).\nAn example of how this procedure can be performed (or triggered) is listed below. The exact method to perform (or trigger) this procedure is out of scope of this specification and is left up to the implementation of the DUT.\na.\tPerform Write-Replace Warning by AMF by setting \"Warning Area List\" IE to broadcast in part of cells of gNB-DU to at least one cell in NGAP: WRITE-REPLACE WARNING REQUEST on Core emulator.\n\nDocument: \n\n8.1 UE Initial Access\n---------------------\n\nThe signalling flow for UE Initial access is shown in Figure 8.1-1.\n\nFigure 8.1-1: UE Initial Access procedure\n\n1\\. The UE sends an *RRCSetupRequest* message to the gNB-DU.\n\n2\\. The gNB-DU includes the RRC message and, if the UE is admitted, the\ncorresponding low layer configuration for the UE in the INITIAL UL RRC\nMESSAGE TRANSFER message and transfers to the gNB-CU. The INITIAL UL RRC\nMESSAGE TRANSFER message includes the C-RNTI allocated by the gNB-DU. If\nthe gNB-DU identifies the UE as a Reduced Capability UE during the\nrandom access procedure, a NR RedCap UE Indication is provided in the\nINITIAL UL RRC MESSAGE TRANSFER message.\n\n3\\. The gNB-CU allocates a gNB-CU UE F1AP ID for the UE and generates a\n*RRCSetup* message towards UE. The RRC message is encapsulated in -the\nDL RRC MESSAGE TRANSFER message.\n\n4\\. The gNB-DU sends the *RRCSetup* message to the UE.\n\n5\\. The UE sends the RRC CONNECTION SETUP COMPLETE message to the\ngNB-DU.\n\nDocument: \n\nThe following list of initial conditions are applicable for this specific test case:\nF1 Setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2] \nMultiple Test UEs or emulated UEs have registered to the network, ie, Registration procedure and Service Request procedure specified in the NR C-plane profile specification [2] has been successfully completed\nData transfer between the Application Test Server and Test UE or UE emulator is possible\n2.3.1.29.4 \tProcedure\n1.\t Perform the gNB-CU initiated Reset procedure over F1 to indicate the release of all allocated UE contexts.\nAn example of how this procedure can be performed (or triggered) is listed below. The exact method to perform (or trigger) this procedure is out of scope of this specification and is left up to the implementation of the DUT.\n\nDocument: \n\nThe following list of initial conditions are applicable for this specific test case:\nF1 Setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2] \nMultiple Test UEs or emulated UEs have registered to the network, ie, Registration procedure and Service Request procedure specified in the NR C-Plane profile specification [2] has been successfully completed\nData transfer between the Application Test Server and Test UE or UE emulator is possible\n2.3.1.29.4 \tProcedure\n1.\t Perform the gNB-CU initiated Reset procedure over F1 to indicate the release of all allocated UE contexts.\nAn example of how this procedure can be performed (or triggered) is listed below. The exact method to perform (or trigger) this procedure is out of scope of this specification and is left up to the implementation of the DUT.\n\nDocument: \n\nThe following list of initial conditions are applicable for this specific test case:\nF1 Setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2] \nMultiple Test UEs or emulated UEs have registered to the network, ie, Registration procedure and Service Request procedure specified in the NR C-plane profile specification [2] has been successfully completed\nData transfer between the Application Test Server and Test UE or UE emulator is possible\n2.3.1.30.4 \tProcedure\n1.\t Perform the gNB-DU initiated Reset procedure over F1 to indicate the release of all allocated UE contexts.\nAn example of how this procedure can be performed (or triggered) is listed below. The exact method to perform (or trigger) this procedure is out of scope of this specification and is left up to the implementation of the DUT.\n\nDocument: \n\n#### 8.4.1.2 Successful operation\n\n![](media/image29.emf)\n\nFigure 8.4.1.2-1: Initial UL RRC Message Transfer procedure.\n\nThe establishment of the UE-associated logical F1-connection shall be\ninitiated as part of the procedure.\n\nIf the ***DU to CU RRC Container*** IE is not included in the INITIAL UL\nRRC MESSAGE TRANSFER, the gNB-CU should reject the UE under the\nassumption that the gNB-DU is not able to serve such UE. If the gNB-DU\nis able to serve the UE, the gNB-DU shall include the ***DU to CU RRC\nContainer*** IE and the gNB-CU shall configure the UE as specified in TS\n38.331 \\[8\\]. The gNB-DU shall not include the *ReconfigurationWithSync*\nfield in the *CellGroupConfig* IE as defined in TS 38.331 \\[8\\] of the\n***DU to CU RRC Container*** IE.\n\nIf the *SUL Access Indication* IE is included in the INITIAL UL RRC\nMESSAGE TRANSFER, the gNB-CU shall consider that the UE has performed\naccess on SUL carrier.\n\nDocument: \n\nThe following list of initial conditions are applicable for this specific test case:\nF1 Setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2] \nMultiple Test UEs or emulated UEs have registered to the network, ie, Registration procedure and Service Request procedure specified in the NR C-Plane profile specification [2] has been successfully completed\nData transfer between the Application Test Server and Test UE or UE emulator is possible\n2.3.1.30.4 \tProcedure\n1.\t Perform the gNB-DU initiated Reset procedure over F1 to indicate the release of all allocated UE contexts.\nAn example of how this procedure can be performed (or triggered) is listed below. The exact method to perform (or trigger) this procedure is out of scope of this specification and is left up to the implementation of the DUT.\n\nDocument: \n\nThe following list of initial conditions are applicable for this specific test case:\nThe F1 Setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2] \nTest UE or UE emulator has registered to the network and a PDU session has been established, ie, Registration procedure specified in NR C-Plane profile specification [2] section 6.1.2 has been successfully completed\n2.3.1.21.1.4 \tProcedure\n1.\tPerform data transfer in both directions between the Application Test Server and the Test UE or UE emulator. \nIt should be noted that this test case does not specify the test data pattern generated by the Application Test Server, but it is recommended that the test data pattern should include some level of randomness (ie, avoiding all zeros)\n2.\tInitiate gNB-DU initiated UE Context Release procedure from UE or UE emulator.\n\nDocument: \n\nThe following list of initial conditions are applicable for this specific test case:\nThe F1 Setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2] \nTest UE or UE emulator has registered to the network and a PDU session has been established, ie, Registration procedure specified in NR C-Plane profile specification [2] Section 6.1.2 has been successfully completed\n2.3.1.21.1.4 \tProcedure\n1.\tPerform data transfer in both directions between the Application Test Server and the Test UE or UE emulator. \nIt should be noted that this test case does not specify the test data pattern generated by the Application Test Server, but it is recommended that the test data pattern should include some level of randomness (ie, avoiding all zeros)\n2.\tInitiate gNB-DU initiated UE Context Release procedure from UE or UE emulator.\n\nDocument: \n\nNOTE steps 8 and 9 can be performed in parallel.\n\n### 8.9.7 Trace activation/deactivation over F1 and E1\n\nFigure 8.9.6-1 shows the procedure used for the activation and the\ndeactivation of UE traces in the gNB-DU, the gNB-CU-UP or both.\n\nFigure 8.9.6-1: Trace activation/deactivation over F1 and E1\n\n1\\. The gNB-CU-CP receives a TRACE START message from the AMF or the\nMeNB (in case of EN-DC).\n\n2\\. The gNB-CU-CP initiates the Trace Start procedure by sending a TRACE\nSTART message to the gNB-DU, the gNB-CU-UP or both.\n\n3\\. Upon reception of the TRACE START message, the gNB-DU, the gNB-CU-UP\nor both initiate the requested trace session and report it as described\nin TS 32.422 \\[20\\].\n\n4\\. The gNB-CU-CP receives a DEACTIVATE TRACE message from the AMF or\nthe MeNB (in case of EN-DC).\n\n5\\. The gNB-CU-CP initiates the Deactivate Trace procedure by sending a\nDEACTIVATE TRACE message to the gNB-DU, the gNB-CU-UP or both.\n\nDocument: \n\n### 8.9.1 UE Initial Access\n\nThe signalling flow for UE Initial access involving E1 and F1 is shown\nin Figure 8.9.1-1.\n\nFigure 8.9.1-1: UE Initial Access procedure involving E1 and F1\n\nSteps 1-8 are defined in clause 8.1.\n\n9\\. The gNB-CU-CP sends the BEARER CONTEXT SETUP REQUEST message to\nestablish the bearer\u3000context in the gNB-CU-UP.\n\n10 The gNB-CU-UP sends the BEARER CONTEXT SETUP RESPONSE message to the\ngNB-CU-CP, including F1-U UL TEID and transport layer address allocated\nby the gNB-CU-UP.\n\nSteps 11-13 are defined in clause 8.1.\n\n14\\. The gNB-CU-CP sends the BEARER CONTEXT MODIFICATION REQUEST message\nto the gNB-CU-UP, including F1-U DL TEID and transport layer address\nallocated by the gNB-DU.\n\n15\\. The gNB-CU-UP sends the BEARER CONTEXT MODIFICATION RESPONSE\nmessage to the gNB-CU-CP.\n\nSteps 16-22 are defined in clause 8.1.\n\nNOTE: Steps 14-15 and steps 16-17 can happen in parallel, but both are\nbefore step 18.\n\n### 8.9.2 Bearer context setup over F1-U\n\nDocument: \n\n2.3.1.36.3\tInitial Conditions\nRefer to Section 2.3 for the F1 related standard list of initial conditions.\nThe following list of initial conditions are applicable for this specific test case:\nF1 setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2].\nTest UE or UE emulator has registered to the network, ie, Registration procedure and Service Request procedure specified in the NR C-Plane profile specification [2] has been successfully completed.\n2.3.1.36.4\tProcedure\n1.\tPerform data transfer in both directions between the Application Test Server and the Test UE or UE emulator \n2.\tPerform Inter gNB-DU Handover procedure from source gNB-DU to target gNB-DU\nAn example of how this procedure can be performed (or triggered) is listed below. The exact method to perform (or trigger) this procedure is out of scope of this specification and is left up to the implementation of the DUT\n\n\nThe current input from the user is mentioned below:\nGive the UE Initial Access procedure between gNB-DU, gNB-CU, and AMF\n\nIt can happen that some documents in the provided context have incomplete information and other documets complete that.\nIf you see some overlap in some steps combine that to obtain the final response.\nTry to generate a detailed response and clearly mention the response in a step by step manner.\nOnly mention the steps and no other information.\nThe steps should be numbered.\n",
+    "context": "Figure 8.1-1: UE Initial Access procedure\n\n1\\. The UE sends an *RRCSetupRequest* message to the gNB-DU.\n\n2\\. The gNB-DU includes the RRC message and, if the UE is admitted, the\ncorresponding low layer configuration for the UE in the INITIAL UL RRC\nMESSAGE TRANSFER message and transfers to the gNB-CU. The INITIAL UL RRC\nMESSAGE TRANSFER message includes the C-RNTI allocated by the gNB-DU.\n\n3\\. The gNB-CU allocates a gNB-CU UE F1AP ID for the UE and generates a\n*RRCSetup* message towards UE. The RRC message is encapsulated in -the\nDL RRC MESSAGE TRANSFER message.\n\n4\\. The gNB-DU sends the *RRCSetup* message to the UE.\n\n5\\. The UE sends the RRC CONNECTION SETUP COMPLETE message to the\ngNB-DU.\n\n6\\. The gNB-DU encapsulates the RRC message in the UL RRC MESSAGE\nTRANSFER message and sends it to the gNB-CU.\n\n7\\. The gNB-CU sends the INITIAL UE MESSAGE message to the AMF.\n\n8\\. The AMF sends the INITIAL CONTEXT SETUP REQUEST message to the\ngNB-CU.\n\nDocument: \n\n8\\. The AMF sends the INITIAL CONTEXT SETUP REQUEST message to the\ngNB-CU.\n\n9\\. The gNB-CU sends the UE CONTEXT SETUP REQUEST message to establish\nthe UE context in the gNB-DU. In this message, it may also encapsulate\nthe *SecurityModeCommand* message.\n\n10\\. The gNB-DU sends the *SecurityModeCommand* message to the UE.\n\n11\\. The gNB-DU sends the UE CONTEXT SETUP RESPONSE message to the\ngNB-CU.\n\n12\\. The UE responds with the *SecurityModeComplete* message\n\n13\\. The gNB-DU encapsulates the RRC message in the UL RRC MESSAGE\nTRANSFER message and sends it to the gNB-CU.\n\n14\\. The gNB-CU generates the *RRCReconfiguration* message and\nencapsulates it in the DL RRC MESSAGE TRANSFER message\n\n15\\. The gNB-DU sends *RRCReconfiguration* message to the UE.\n\n16\\. The UE sends *RRCReconfigurationComplete* message to the gNB-DU.\n\n17\\. The gNB-DU encapsulates the RRC message in the UL RRC MESSAGE\nTRANSFER message and send it to the gNB-CU.\n\n18\\. The gNB-CU sends the INITIAL CONTEXT SETUP RESPONSE message to the\nAMF.\n\nDocument: \n\nThe following list of initial conditions are applicable for this specific test case:\nF1 Setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2]\nTest UE or UE emulator has registered to the network, ie, Registration procedure specified in NR C-Plane profile specification [2] Section 6.1.2 has been successfully completed\n2.3.1.51.4 \tProcedure\n1.\tInitiate Write-Replace Warning procedure from Core or Core emulator (5GC capabilities).\nAn example of how this procedure can be performed (or triggered) is listed below. The exact method to perform (or trigger) this procedure is out of scope of this specification and is left up to the implementation of the DUT.\na.\tPerform Write-Replace Warning by AMF by setting \u201cWarning Area List\u201d IE to broadcast in part of cells of gNB-DU to at least one cell in NGAP: WRITE-REPLACE WARNING REQUEST on Core emulator.\n\nDocument: \n\nThe following list of initial conditions are applicable for this specific test case:\nF1 Setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2]\nTest UE or UE emulator has registered to the network, ie, Registration procedure specified in NR C-Plane profile specification [2] section 6.1.2 has been successfully completed\n2.3.1.51.4 \tProcedure\n1.\tInitiate Write-Replace Warning procedure from Core or Core emulator (5GC capabilities).\nAn example of how this procedure can be performed (or triggered) is listed below. The exact method to perform (or trigger) this procedure is out of scope of this specification and is left up to the implementation of the DUT.\na.\tPerform Write-Replace Warning by AMF by setting \"Warning Area List\" IE to broadcast in part of cells of gNB-DU to at least one cell in NGAP: WRITE-REPLACE WARNING REQUEST on Core emulator.\n\nDocument: \n\n8.1 UE Initial Access\n---------------------\n\nThe signalling flow for UE Initial access is shown in Figure 8.1-1.\n\nFigure 8.1-1: UE Initial Access procedure\n\n1\\. The UE sends an *RRCSetupRequest* message to the gNB-DU.\n\n2\\. The gNB-DU includes the RRC message and, if the UE is admitted, the\ncorresponding low layer configuration for the UE in the INITIAL UL RRC\nMESSAGE TRANSFER message and transfers to the gNB-CU. The INITIAL UL RRC\nMESSAGE TRANSFER message includes the C-RNTI allocated by the gNB-DU. If\nthe gNB-DU identifies the UE as a Reduced Capability UE during the\nrandom access procedure, a NR RedCap UE Indication is provided in the\nINITIAL UL RRC MESSAGE TRANSFER message.\n\n3\\. The gNB-CU allocates a gNB-CU UE F1AP ID for the UE and generates a\n*RRCSetup* message towards UE. The RRC message is encapsulated in -the\nDL RRC MESSAGE TRANSFER message.\n\n4\\. The gNB-DU sends the *RRCSetup* message to the UE.\n\n5\\. The UE sends the RRC CONNECTION SETUP COMPLETE message to the\ngNB-DU.\n\nDocument: \n\nThe following list of initial conditions are applicable for this specific test case:\nF1 Setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2] \nMultiple Test UEs or emulated UEs have registered to the network, ie, Registration procedure and Service Request procedure specified in the NR C-plane profile specification [2] has been successfully completed\nData transfer between the Application Test Server and Test UE or UE emulator is possible\n2.3.1.29.4 \tProcedure\n1.\t Perform the gNB-CU initiated Reset procedure over F1 to indicate the release of all allocated UE contexts.\nAn example of how this procedure can be performed (or triggered) is listed below. The exact method to perform (or trigger) this procedure is out of scope of this specification and is left up to the implementation of the DUT.\n\nDocument: \n\nThe following list of initial conditions are applicable for this specific test case:\nF1 Setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2] \nMultiple Test UEs or emulated UEs have registered to the network, ie, Registration procedure and Service Request procedure specified in the NR C-Plane profile specification [2] has been successfully completed\nData transfer between the Application Test Server and Test UE or UE emulator is possible\n2.3.1.29.4 \tProcedure\n1.\t Perform the gNB-CU initiated Reset procedure over F1 to indicate the release of all allocated UE contexts.\nAn example of how this procedure can be performed (or triggered) is listed below. The exact method to perform (or trigger) this procedure is out of scope of this specification and is left up to the implementation of the DUT.\n\nDocument: \n\nThe following list of initial conditions are applicable for this specific test case:\nF1 Setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2] \nMultiple Test UEs or emulated UEs have registered to the network, ie, Registration procedure and Service Request procedure specified in the NR C-plane profile specification [2] has been successfully completed\nData transfer between the Application Test Server and Test UE or UE emulator is possible\n2.3.1.30.4 \tProcedure\n1.\t Perform the gNB-DU initiated Reset procedure over F1 to indicate the release of all allocated UE contexts.\nAn example of how this procedure can be performed (or triggered) is listed below. The exact method to perform (or trigger) this procedure is out of scope of this specification and is left up to the implementation of the DUT.\n\nDocument: \n\n#### 8.4.1.2 Successful operation\n\n![](media/image29.emf)\n\nFigure 8.4.1.2-1: Initial UL RRC Message Transfer procedure.\n\nThe establishment of the UE-associated logical F1-connection shall be\ninitiated as part of the procedure.\n\nIf the ***DU to CU RRC Container*** IE is not included in the INITIAL UL\nRRC MESSAGE TRANSFER, the gNB-CU should reject the UE under the\nassumption that the gNB-DU is not able to serve such UE. If the gNB-DU\nis able to serve the UE, the gNB-DU shall include the ***DU to CU RRC\nContainer*** IE and the gNB-CU shall configure the UE as specified in TS\n38.331 \\[8\\]. The gNB-DU shall not include the *ReconfigurationWithSync*\nfield in the *CellGroupConfig* IE as defined in TS 38.331 \\[8\\] of the\n***DU to CU RRC Container*** IE.\n\nIf the *SUL Access Indication* IE is included in the INITIAL UL RRC\nMESSAGE TRANSFER, the gNB-CU shall consider that the UE has performed\naccess on SUL carrier.\n\nDocument: \n\nThe following list of initial conditions are applicable for this specific test case:\nF1 Setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2] \nMultiple Test UEs or emulated UEs have registered to the network, ie, Registration procedure and Service Request procedure specified in the NR C-Plane profile specification [2] has been successfully completed\nData transfer between the Application Test Server and Test UE or UE emulator is possible\n2.3.1.30.4 \tProcedure\n1.\t Perform the gNB-DU initiated Reset procedure over F1 to indicate the release of all allocated UE contexts.\nAn example of how this procedure can be performed (or triggered) is listed below. The exact method to perform (or trigger) this procedure is out of scope of this specification and is left up to the implementation of the DUT.\n\nDocument: \n\nThe following list of initial conditions are applicable for this specific test case:\nThe F1 Setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2] \nTest UE or UE emulator has registered to the network and a PDU session has been established, ie, Registration procedure specified in NR C-Plane profile specification [2] section 6.1.2 has been successfully completed\n2.3.1.21.1.4 \tProcedure\n1.\tPerform data transfer in both directions between the Application Test Server and the Test UE or UE emulator. \nIt should be noted that this test case does not specify the test data pattern generated by the Application Test Server, but it is recommended that the test data pattern should include some level of randomness (ie, avoiding all zeros)\n2.\tInitiate gNB-DU initiated UE Context Release procedure from UE or UE emulator.\n\nDocument: \n\nThe following list of initial conditions are applicable for this specific test case:\nThe F1 Setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2] \nTest UE or UE emulator has registered to the network and a PDU session has been established, ie, Registration procedure specified in NR C-Plane profile specification [2] Section 6.1.2 has been successfully completed\n2.3.1.21.1.4 \tProcedure\n1.\tPerform data transfer in both directions between the Application Test Server and the Test UE or UE emulator. \nIt should be noted that this test case does not specify the test data pattern generated by the Application Test Server, but it is recommended that the test data pattern should include some level of randomness (ie, avoiding all zeros)\n2.\tInitiate gNB-DU initiated UE Context Release procedure from UE or UE emulator.\n\nDocument: \n\nNOTE steps 8 and 9 can be performed in parallel.\n\n### 8.9.7 Trace activation/deactivation over F1 and E1\n\nFigure 8.9.6-1 shows the procedure used for the activation and the\ndeactivation of UE traces in the gNB-DU, the gNB-CU-UP or both.\n\nFigure 8.9.6-1: Trace activation/deactivation over F1 and E1\n\n1\\. The gNB-CU-CP receives a TRACE START message from the AMF or the\nMeNB (in case of EN-DC).\n\n2\\. The gNB-CU-CP initiates the Trace Start procedure by sending a TRACE\nSTART message to the gNB-DU, the gNB-CU-UP or both.\n\n3\\. Upon reception of the TRACE START message, the gNB-DU, the gNB-CU-UP\nor both initiate the requested trace session and report it as described\nin TS 32.422 \\[20\\].\n\n4\\. The gNB-CU-CP receives a DEACTIVATE TRACE message from the AMF or\nthe MeNB (in case of EN-DC).\n\n5\\. The gNB-CU-CP initiates the Deactivate Trace procedure by sending a\nDEACTIVATE TRACE message to the gNB-DU, the gNB-CU-UP or both.\n\nDocument: \n\n### 8.9.1 UE Initial Access\n\nThe signalling flow for UE Initial access involving E1 and F1 is shown\nin Figure 8.9.1-1.\n\nFigure 8.9.1-1: UE Initial Access procedure involving E1 and F1\n\nSteps 1-8 are defined in clause 8.1.\n\n9\\. The gNB-CU-CP sends the BEARER CONTEXT SETUP REQUEST message to\nestablish the bearer\u3000context in the gNB-CU-UP.\n\n10 The gNB-CU-UP sends the BEARER CONTEXT SETUP RESPONSE message to the\ngNB-CU-CP, including F1-U UL TEID and transport layer address allocated\nby the gNB-CU-UP.\n\nSteps 11-13 are defined in clause 8.1.\n\n14\\. The gNB-CU-CP sends the BEARER CONTEXT MODIFICATION REQUEST message\nto the gNB-CU-UP, including F1-U DL TEID and transport layer address\nallocated by the gNB-DU.\n\n15\\. The gNB-CU-UP sends the BEARER CONTEXT MODIFICATION RESPONSE\nmessage to the gNB-CU-CP.\n\nSteps 16-22 are defined in clause 8.1.\n\nNOTE: Steps 14-15 and steps 16-17 can happen in parallel, but both are\nbefore step 18.\n\n### 8.9.2 Bearer context setup over F1-U\n\nDocument: \n\n2.3.1.36.3\tInitial Conditions\nRefer to Section 2.3 for the F1 related standard list of initial conditions.\nThe following list of initial conditions are applicable for this specific test case:\nF1 setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2].\nTest UE or UE emulator has registered to the network, ie, Registration procedure and Service Request procedure specified in the NR C-Plane profile specification [2] has been successfully completed.\n2.3.1.36.4\tProcedure\n1.\tPerform data transfer in both directions between the Application Test Server and the Test UE or UE emulator \n2.\tPerform Inter gNB-DU Handover procedure from source gNB-DU to target gNB-DU\nAn example of how this procedure can be performed (or triggered) is listed below. The exact method to perform (or trigger) this procedure is out of scope of this specification and is left up to the implementation of the DUT",
+    "top_documents": [
+        {
+            "page_content": "Figure 8.1-1: UE Initial Access procedure\n\n1\\. The UE sends an *RRCSetupRequest* message to the gNB-DU.\n\n2\\. The gNB-DU includes the RRC message and, if the UE is admitted, the\ncorresponding low layer configuration for the UE in the INITIAL UL RRC\nMESSAGE TRANSFER message and transfers to the gNB-CU. The INITIAL UL RRC\nMESSAGE TRANSFER message includes the C-RNTI allocated by the gNB-DU.\n\n3\\. The gNB-CU allocates a gNB-CU UE F1AP ID for the UE and generates a\n*RRCSetup* message towards UE. The RRC message is encapsulated in -the\nDL RRC MESSAGE TRANSFER message.\n\n4\\. The gNB-DU sends the *RRCSetup* message to the UE.\n\n5\\. The UE sends the RRC CONNECTION SETUP COMPLETE message to the\ngNB-DU.\n\n6\\. The gNB-DU encapsulates the RRC message in the UL RRC MESSAGE\nTRANSFER message and sends it to the gNB-CU.\n\n7\\. The gNB-CU sends the INITIAL UE MESSAGE message to the AMF.\n\n8\\. The AMF sends the INITIAL CONTEXT SETUP REQUEST message to the\ngNB-CU.",
+            "metadata": {
+                "source": "docs2/mds/38401-fa0.md"
+            }
+        },
+        {
+            "page_content": "8\\. The AMF sends the INITIAL CONTEXT SETUP REQUEST message to the\ngNB-CU.\n\n9\\. The gNB-CU sends the UE CONTEXT SETUP REQUEST message to establish\nthe UE context in the gNB-DU. In this message, it may also encapsulate\nthe *SecurityModeCommand* message.\n\n10\\. The gNB-DU sends the *SecurityModeCommand* message to the UE.\n\n11\\. The gNB-DU sends the UE CONTEXT SETUP RESPONSE message to the\ngNB-CU.\n\n12\\. The UE responds with the *SecurityModeComplete* message\n\n13\\. The gNB-DU encapsulates the RRC message in the UL RRC MESSAGE\nTRANSFER message and sends it to the gNB-CU.\n\n14\\. The gNB-CU generates the *RRCReconfiguration* message and\nencapsulates it in the DL RRC MESSAGE TRANSFER message\n\n15\\. The gNB-DU sends *RRCReconfiguration* message to the UE.\n\n16\\. The UE sends *RRCReconfigurationComplete* message to the gNB-DU.\n\n17\\. The gNB-DU encapsulates the RRC message in the UL RRC MESSAGE\nTRANSFER message and send it to the gNB-CU.\n\n18\\. The gNB-CU sends the INITIAL CONTEXT SETUP RESPONSE message to the\nAMF.",
+            "metadata": {
+                "source": "docs2/mds/38401-fa0.md"
+            }
+        },
+        {
+            "page_content": "The following list of initial conditions are applicable for this specific test case:\nF1 Setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2]\nTest UE or UE emulator has registered to the network, ie, Registration procedure specified in NR C-Plane profile specification [2] Section 6.1.2 has been successfully completed\n2.3.1.51.4 \tProcedure\n1.\tInitiate Write-Replace Warning procedure from Core or Core emulator (5GC capabilities).\nAn example of how this procedure can be performed (or triggered) is listed below. The exact method to perform (or trigger) this procedure is out of scope of this specification and is left up to the implementation of the DUT.\na.\tPerform Write-Replace Warning by AMF by setting \u201cWarning Area List\u201d IE to broadcast in part of cells of gNB-DU to at least one cell in NGAP: WRITE-REPLACE WARNING REQUEST on Core emulator.",
+            "metadata": {
+                "source": "/home/prgajjar/pranshav/docs_oran_new/Newer Releases - March 2025/O-RAN.WG5.IOT.0-R004-v11.00.docx"
+            }
+        },
+        {
+            "page_content": "The following list of initial conditions are applicable for this specific test case:\nF1 Setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2]\nTest UE or UE emulator has registered to the network, ie, Registration procedure specified in NR C-Plane profile specification [2] section 6.1.2 has been successfully completed\n2.3.1.51.4 \tProcedure\n1.\tInitiate Write-Replace Warning procedure from Core or Core emulator (5GC capabilities).\nAn example of how this procedure can be performed (or triggered) is listed below. The exact method to perform (or trigger) this procedure is out of scope of this specification and is left up to the implementation of the DUT.\na.\tPerform Write-Replace Warning by AMF by setting \"Warning Area List\" IE to broadcast in part of cells of gNB-DU to at least one cell in NGAP: WRITE-REPLACE WARNING REQUEST on Core emulator.",
+            "metadata": {
+                "source": "docs_oran1/docs/O-RAN.WG5.IOT.0-R003-v09.00.docx"
+            }
+        },
+        {
+            "page_content": "8.1 UE Initial Access\n---------------------\n\nThe signalling flow for UE Initial access is shown in Figure 8.1-1.\n\nFigure 8.1-1: UE Initial Access procedure\n\n1\\. The UE sends an *RRCSetupRequest* message to the gNB-DU.\n\n2\\. The gNB-DU includes the RRC message and, if the UE is admitted, the\ncorresponding low layer configuration for the UE in the INITIAL UL RRC\nMESSAGE TRANSFER message and transfers to the gNB-CU. The INITIAL UL RRC\nMESSAGE TRANSFER message includes the C-RNTI allocated by the gNB-DU. If\nthe gNB-DU identifies the UE as a Reduced Capability UE during the\nrandom access procedure, a NR RedCap UE Indication is provided in the\nINITIAL UL RRC MESSAGE TRANSFER message.\n\n3\\. The gNB-CU allocates a gNB-CU UE F1AP ID for the UE and generates a\n*RRCSetup* message towards UE. The RRC message is encapsulated in -the\nDL RRC MESSAGE TRANSFER message.\n\n4\\. The gNB-DU sends the *RRCSetup* message to the UE.\n\n5\\. The UE sends the RRC CONNECTION SETUP COMPLETE message to the\ngNB-DU.",
+            "metadata": {
+                "source": "docs2/mds/38401-h60.md"
+            }
+        },
+        {
+            "page_content": "The following list of initial conditions are applicable for this specific test case:\nF1 Setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2] \nMultiple Test UEs or emulated UEs have registered to the network, ie, Registration procedure and Service Request procedure specified in the NR C-plane profile specification [2] has been successfully completed\nData transfer between the Application Test Server and Test UE or UE emulator is possible\n2.3.1.29.4 \tProcedure\n1.\t Perform the gNB-CU initiated Reset procedure over F1 to indicate the release of all allocated UE contexts.\nAn example of how this procedure can be performed (or triggered) is listed below. The exact method to perform (or trigger) this procedure is out of scope of this specification and is left up to the implementation of the DUT.",
+            "metadata": {
+                "source": "docs_oran1/docs/O-RAN.WG5.IOT.0-R003-v09.00.docx"
+            }
+        },
+        {
+            "page_content": "The following list of initial conditions are applicable for this specific test case:\nF1 Setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2] \nMultiple Test UEs or emulated UEs have registered to the network, ie, Registration procedure and Service Request procedure specified in the NR C-Plane profile specification [2] has been successfully completed\nData transfer between the Application Test Server and Test UE or UE emulator is possible\n2.3.1.29.4 \tProcedure\n1.\t Perform the gNB-CU initiated Reset procedure over F1 to indicate the release of all allocated UE contexts.\nAn example of how this procedure can be performed (or triggered) is listed below. The exact method to perform (or trigger) this procedure is out of scope of this specification and is left up to the implementation of the DUT.",
+            "metadata": {
+                "source": "/home/prgajjar/pranshav/docs_oran_new/Newer Releases - March 2025/O-RAN.WG5.IOT.0-R004-v11.00.docx"
+            }
+        },
+        {
+            "page_content": "The following list of initial conditions are applicable for this specific test case:\nF1 Setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2] \nMultiple Test UEs or emulated UEs have registered to the network, ie, Registration procedure and Service Request procedure specified in the NR C-plane profile specification [2] has been successfully completed\nData transfer between the Application Test Server and Test UE or UE emulator is possible\n2.3.1.30.4 \tProcedure\n1.\t Perform the gNB-DU initiated Reset procedure over F1 to indicate the release of all allocated UE contexts.\nAn example of how this procedure can be performed (or triggered) is listed below. The exact method to perform (or trigger) this procedure is out of scope of this specification and is left up to the implementation of the DUT.",
+            "metadata": {
+                "source": "docs_oran1/docs/O-RAN.WG5.IOT.0-R003-v09.00.docx"
+            }
+        },
+        {
+            "page_content": "#### 8.4.1.2 Successful operation\n\n![](media/image29.emf)\n\nFigure 8.4.1.2-1: Initial UL RRC Message Transfer procedure.\n\nThe establishment of the UE-associated logical F1-connection shall be\ninitiated as part of the procedure.\n\nIf the ***DU to CU RRC Container*** IE is not included in the INITIAL UL\nRRC MESSAGE TRANSFER, the gNB-CU should reject the UE under the\nassumption that the gNB-DU is not able to serve such UE. If the gNB-DU\nis able to serve the UE, the gNB-DU shall include the ***DU to CU RRC\nContainer*** IE and the gNB-CU shall configure the UE as specified in TS\n38.331 \\[8\\]. The gNB-DU shall not include the *ReconfigurationWithSync*\nfield in the *CellGroupConfig* IE as defined in TS 38.331 \\[8\\] of the\n***DU to CU RRC Container*** IE.\n\nIf the *SUL Access Indication* IE is included in the INITIAL UL RRC\nMESSAGE TRANSFER, the gNB-CU shall consider that the UE has performed\naccess on SUL carrier.",
+            "metadata": {
+                "source": "docs2/mds/38473-fh0.md"
+            }
+        },
+        {
+            "page_content": "The following list of initial conditions are applicable for this specific test case:\nF1 Setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2] \nMultiple Test UEs or emulated UEs have registered to the network, ie, Registration procedure and Service Request procedure specified in the NR C-Plane profile specification [2] has been successfully completed\nData transfer between the Application Test Server and Test UE or UE emulator is possible\n2.3.1.30.4 \tProcedure\n1.\t Perform the gNB-DU initiated Reset procedure over F1 to indicate the release of all allocated UE contexts.\nAn example of how this procedure can be performed (or triggered) is listed below. The exact method to perform (or trigger) this procedure is out of scope of this specification and is left up to the implementation of the DUT.",
+            "metadata": {
+                "source": "/home/prgajjar/pranshav/docs_oran_new/Newer Releases - March 2025/O-RAN.WG5.IOT.0-R004-v11.00.docx"
+            }
+        },
+        {
+            "page_content": "The following list of initial conditions are applicable for this specific test case:\nThe F1 Setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2] \nTest UE or UE emulator has registered to the network and a PDU session has been established, ie, Registration procedure specified in NR C-Plane profile specification [2] section 6.1.2 has been successfully completed\n2.3.1.21.1.4 \tProcedure\n1.\tPerform data transfer in both directions between the Application Test Server and the Test UE or UE emulator. \nIt should be noted that this test case does not specify the test data pattern generated by the Application Test Server, but it is recommended that the test data pattern should include some level of randomness (ie, avoiding all zeros)\n2.\tInitiate gNB-DU initiated UE Context Release procedure from UE or UE emulator.",
+            "metadata": {
+                "source": "docs_oran1/docs/O-RAN.WG5.IOT.0-R003-v09.00.docx"
+            }
+        },
+        {
+            "page_content": "The following list of initial conditions are applicable for this specific test case:\nThe F1 Setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2] \nTest UE or UE emulator has registered to the network and a PDU session has been established, ie, Registration procedure specified in NR C-Plane profile specification [2] Section 6.1.2 has been successfully completed\n2.3.1.21.1.4 \tProcedure\n1.\tPerform data transfer in both directions between the Application Test Server and the Test UE or UE emulator. \nIt should be noted that this test case does not specify the test data pattern generated by the Application Test Server, but it is recommended that the test data pattern should include some level of randomness (ie, avoiding all zeros)\n2.\tInitiate gNB-DU initiated UE Context Release procedure from UE or UE emulator.",
+            "metadata": {
+                "source": "/home/prgajjar/pranshav/docs_oran_new/Newer Releases - March 2025/O-RAN.WG5.IOT.0-R004-v11.00.docx"
+            }
+        },
+        {
+            "page_content": "NOTE steps 8 and 9 can be performed in parallel.\n\n### 8.9.7 Trace activation/deactivation over F1 and E1\n\nFigure 8.9.6-1 shows the procedure used for the activation and the\ndeactivation of UE traces in the gNB-DU, the gNB-CU-UP or both.\n\nFigure 8.9.6-1: Trace activation/deactivation over F1 and E1\n\n1\\. The gNB-CU-CP receives a TRACE START message from the AMF or the\nMeNB (in case of EN-DC).\n\n2\\. The gNB-CU-CP initiates the Trace Start procedure by sending a TRACE\nSTART message to the gNB-DU, the gNB-CU-UP or both.\n\n3\\. Upon reception of the TRACE START message, the gNB-DU, the gNB-CU-UP\nor both initiate the requested trace session and report it as described\nin TS 32.422 \\[20\\].\n\n4\\. The gNB-CU-CP receives a DEACTIVATE TRACE message from the AMF or\nthe MeNB (in case of EN-DC).\n\n5\\. The gNB-CU-CP initiates the Deactivate Trace procedure by sending a\nDEACTIVATE TRACE message to the gNB-DU, the gNB-CU-UP or both.",
+            "metadata": {
+                "source": "docs2/mds/38401-h60.md"
+            }
+        },
+        {
+            "page_content": "### 8.9.1 UE Initial Access\n\nThe signalling flow for UE Initial access involving E1 and F1 is shown\nin Figure 8.9.1-1.\n\nFigure 8.9.1-1: UE Initial Access procedure involving E1 and F1\n\nSteps 1-8 are defined in clause 8.1.\n\n9\\. The gNB-CU-CP sends the BEARER CONTEXT SETUP REQUEST message to\nestablish the bearer\u3000context in the gNB-CU-UP.\n\n10 The gNB-CU-UP sends the BEARER CONTEXT SETUP RESPONSE message to the\ngNB-CU-CP, including F1-U UL TEID and transport layer address allocated\nby the gNB-CU-UP.\n\nSteps 11-13 are defined in clause 8.1.\n\n14\\. The gNB-CU-CP sends the BEARER CONTEXT MODIFICATION REQUEST message\nto the gNB-CU-UP, including F1-U DL TEID and transport layer address\nallocated by the gNB-DU.\n\n15\\. The gNB-CU-UP sends the BEARER CONTEXT MODIFICATION RESPONSE\nmessage to the gNB-CU-CP.\n\nSteps 16-22 are defined in clause 8.1.\n\nNOTE: Steps 14-15 and steps 16-17 can happen in parallel, but both are\nbefore step 18.\n\n### 8.9.2 Bearer context setup over F1-U",
+            "metadata": {
+                "source": "docs2/mds/38401-h60.md"
+            }
+        },
+        {
+            "page_content": "2.3.1.36.3\tInitial Conditions\nRefer to Section 2.3 for the F1 related standard list of initial conditions.\nThe following list of initial conditions are applicable for this specific test case:\nF1 setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2].\nTest UE or UE emulator has registered to the network, ie, Registration procedure and Service Request procedure specified in the NR C-Plane profile specification [2] has been successfully completed.\n2.3.1.36.4\tProcedure\n1.\tPerform data transfer in both directions between the Application Test Server and the Test UE or UE emulator \n2.\tPerform Inter gNB-DU Handover procedure from source gNB-DU to target gNB-DU\nAn example of how this procedure can be performed (or triggered) is listed below. The exact method to perform (or trigger) this procedure is out of scope of this specification and is left up to the implementation of the DUT",
+            "metadata": {
+                "source": "/home/prgajjar/pranshav/docs_oran_new/Newer Releases - March 2025/O-RAN.WG5.IOT.0-R004-v11.00.docx"
+            }
+        }
+    ],
+    "unique_sources": [
+        "docs2/mds/38401-fa0.md",
+        "/home/prgajjar/pranshav/docs_oran_new/Newer Releases - March 2025/O-RAN.WG5.IOT.0-R004-v11.00.docx",
+        "docs_oran1/docs/O-RAN.WG5.IOT.0-R003-v09.00.docx",
+        "docs2/mds/38401-h60.md",
+        "docs2/mds/38473-fh0.md"
+    ],
+    "ranked_results": [
+        {
+            "score": 4.10004997253418,
+            "document": {
+                "page_content": "Figure 8.1-1: UE Initial Access procedure\n\n1\\. The UE sends an *RRCSetupRequest* message to the gNB-DU.\n\n2\\. The gNB-DU includes the RRC message and, if the UE is admitted, the\ncorresponding low layer configuration for the UE in the INITIAL UL RRC\nMESSAGE TRANSFER message and transfers to the gNB-CU. The INITIAL UL RRC\nMESSAGE TRANSFER message includes the C-RNTI allocated by the gNB-DU.\n\n3\\. The gNB-CU allocates a gNB-CU UE F1AP ID for the UE and generates a\n*RRCSetup* message towards UE. The RRC message is encapsulated in -the\nDL RRC MESSAGE TRANSFER message.\n\n4\\. The gNB-DU sends the *RRCSetup* message to the UE.\n\n5\\. The UE sends the RRC CONNECTION SETUP COMPLETE message to the\ngNB-DU.\n\n6\\. The gNB-DU encapsulates the RRC message in the UL RRC MESSAGE\nTRANSFER message and sends it to the gNB-CU.\n\n7\\. The gNB-CU sends the INITIAL UE MESSAGE message to the AMF.\n\n8\\. The AMF sends the INITIAL CONTEXT SETUP REQUEST message to the\ngNB-CU.",
+                "metadata": {
+                    "source": "docs2/mds/38401-fa0.md"
+                }
+            }
+        },
+        {
+            "score": 4.10004997253418,
+            "document": {
+                "page_content": "Figure 8.1-1: UE Initial Access procedure\n\n1\\. The UE sends an *RRCSetupRequest* message to the gNB-DU.\n\n2\\. The gNB-DU includes the RRC message and, if the UE is admitted, the\ncorresponding low layer configuration for the UE in the INITIAL UL RRC\nMESSAGE TRANSFER message and transfers to the gNB-CU. The INITIAL UL RRC\nMESSAGE TRANSFER message includes the C-RNTI allocated by the gNB-DU.\n\n3\\. The gNB-CU allocates a gNB-CU UE F1AP ID for the UE and generates a\n*RRCSetup* message towards UE. The RRC message is encapsulated in -the\nDL RRC MESSAGE TRANSFER message.\n\n4\\. The gNB-DU sends the *RRCSetup* message to the UE.\n\n5\\. The UE sends the RRC CONNECTION SETUP COMPLETE message to the\ngNB-DU.\n\n6\\. The gNB-DU encapsulates the RRC message in the UL RRC MESSAGE\nTRANSFER message and sends it to the gNB-CU.\n\n7\\. The gNB-CU sends the INITIAL UE MESSAGE message to the AMF.\n\n8\\. The AMF sends the INITIAL CONTEXT SETUP REQUEST message to the\ngNB-CU.",
+                "metadata": {
+                    "source": "docs2/mds/38401-gb0.md"
+                }
+            }
+        },
+        {
+            "score": 2.3183085918426514,
+            "document": {
+                "page_content": "8\\. The AMF sends the INITIAL CONTEXT SETUP REQUEST message to the\ngNB-CU.\n\n9\\. The gNB-CU sends the UE CONTEXT SETUP REQUEST message to establish\nthe UE context in the gNB-DU. In this message, it may also encapsulate\nthe *SecurityModeCommand* message.\n\n10\\. The gNB-DU sends the *SecurityModeCommand* message to the UE.\n\n11\\. The gNB-DU sends the UE CONTEXT SETUP RESPONSE message to the\ngNB-CU.\n\n12\\. The UE responds with the *SecurityModeComplete* message\n\n13\\. The gNB-DU encapsulates the RRC message in the UL RRC MESSAGE\nTRANSFER message and sends it to the gNB-CU.\n\n14\\. The gNB-CU generates the *RRCReconfiguration* message and\nencapsulates it in the DL RRC MESSAGE TRANSFER message\n\n15\\. The gNB-DU sends *RRCReconfiguration* message to the UE.\n\n16\\. The UE sends *RRCReconfigurationComplete* message to the gNB-DU.\n\n17\\. The gNB-DU encapsulates the RRC message in the UL RRC MESSAGE\nTRANSFER message and send it to the gNB-CU.\n\n18\\. The gNB-CU sends the INITIAL CONTEXT SETUP RESPONSE message to the\nAMF.",
+                "metadata": {
+                    "source": "docs2/mds/38401-fa0.md"
+                }
+            }
+        },
+        {
+            "score": 2.0632643699645996,
+            "document": {
+                "page_content": "The following list of initial conditions are applicable for this specific test case:\nF1 Setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2]\nTest UE or UE emulator has registered to the network, ie, Registration procedure specified in NR C-Plane profile specification [2] Section 6.1.2 has been successfully completed\n2.3.1.51.4 \tProcedure\n1.\tInitiate Write-Replace Warning procedure from Core or Core emulator (5GC capabilities).\nAn example of how this procedure can be performed (or triggered) is listed below. The exact method to perform (or trigger) this procedure is out of scope of this specification and is left up to the implementation of the DUT.\na.\tPerform Write-Replace Warning by AMF by setting \u201cWarning Area List\u201d IE to broadcast in part of cells of gNB-DU to at least one cell in NGAP: WRITE-REPLACE WARNING REQUEST on Core emulator.",
+                "metadata": {
+                    "source": "/home/prgajjar/pranshav/docs_oran_new/Newer Releases - March 2025/O-RAN.WG5.IOT.0-R004-v11.00.docx"
+                }
+            }
+        },
+        {
+            "score": 2.0632643699645996,
+            "document": {
+                "page_content": "The following list of initial conditions are applicable for this specific test case:\nF1 Setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2]\nTest UE or UE emulator has registered to the network, ie, Registration procedure specified in NR C-Plane profile specification [2] Section 6.1.2 has been successfully completed\n2.3.1.51.4 \tProcedure\n1.\tInitiate Write-Replace Warning procedure from Core or Core emulator (5GC capabilities).\nAn example of how this procedure can be performed (or triggered) is listed below. The exact method to perform (or trigger) this procedure is out of scope of this specification and is left up to the implementation of the DUT.\na.\tPerform Write-Replace Warning by AMF by setting \u201cWarning Area List\u201d IE to broadcast in part of cells of gNB-DU to at least one cell in NGAP: WRITE-REPLACE WARNING REQUEST on Core emulator.",
+                "metadata": {
+                    "source": "/home/prgajjar/pranshav/docs_oran_new/Newer Releases - March 2025/O-RAN.WG5.TS.IOT.0-R004-v12.00.docx"
+                }
+            }
+        },
+        {
+            "score": 2.0532288551330566,
+            "document": {
+                "page_content": "The following list of initial conditions are applicable for this specific test case:\nF1 Setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2]\nTest UE or UE emulator has registered to the network, ie, Registration procedure specified in NR C-Plane profile specification [2] section 6.1.2 has been successfully completed\n2.3.1.51.4 \tProcedure\n1.\tInitiate Write-Replace Warning procedure from Core or Core emulator (5GC capabilities).\nAn example of how this procedure can be performed (or triggered) is listed below. The exact method to perform (or trigger) this procedure is out of scope of this specification and is left up to the implementation of the DUT.\na.\tPerform Write-Replace Warning by AMF by setting \"Warning Area List\" IE to broadcast in part of cells of gNB-DU to at least one cell in NGAP: WRITE-REPLACE WARNING REQUEST on Core emulator.",
+                "metadata": {
+                    "source": "docs_oran1/docs/O-RAN.WG5.IOT.0-R003-v09.00.docx"
+                }
+            }
+        },
+        {
+            "score": 2.038278102874756,
+            "document": {
+                "page_content": "8.1 UE Initial Access\n---------------------\n\nThe signalling flow for UE Initial access is shown in Figure 8.1-1.\n\nFigure 8.1-1: UE Initial Access procedure\n\n1\\. The UE sends an *RRCSetupRequest* message to the gNB-DU.\n\n2\\. The gNB-DU includes the RRC message and, if the UE is admitted, the\ncorresponding low layer configuration for the UE in the INITIAL UL RRC\nMESSAGE TRANSFER message and transfers to the gNB-CU. The INITIAL UL RRC\nMESSAGE TRANSFER message includes the C-RNTI allocated by the gNB-DU. If\nthe gNB-DU identifies the UE as a Reduced Capability UE during the\nrandom access procedure, a NR RedCap UE Indication is provided in the\nINITIAL UL RRC MESSAGE TRANSFER message.\n\n3\\. The gNB-CU allocates a gNB-CU UE F1AP ID for the UE and generates a\n*RRCSetup* message towards UE. The RRC message is encapsulated in -the\nDL RRC MESSAGE TRANSFER message.\n\n4\\. The gNB-DU sends the *RRCSetup* message to the UE.\n\n5\\. The UE sends the RRC CONNECTION SETUP COMPLETE message to the\ngNB-DU.",
+                "metadata": {
+                    "source": "docs2/mds/38401-h60.md"
+                }
+            }
+        },
+        {
+            "score": 1.871088981628418,
+            "document": {
+                "page_content": "The following list of initial conditions are applicable for this specific test case:\nF1 Setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2] \nMultiple Test UEs or emulated UEs have registered to the network, ie, Registration procedure and Service Request procedure specified in the NR C-plane profile specification [2] has been successfully completed\nData transfer between the Application Test Server and Test UE or UE emulator is possible\n2.3.1.29.4 \tProcedure\n1.\t Perform the gNB-CU initiated Reset procedure over F1 to indicate the release of all allocated UE contexts.\nAn example of how this procedure can be performed (or triggered) is listed below. The exact method to perform (or trigger) this procedure is out of scope of this specification and is left up to the implementation of the DUT.",
+                "metadata": {
+                    "source": "docs_oran1/docs/O-RAN.WG5.IOT.0-R003-v09.00.docx"
+                }
+            }
+        },
+        {
+            "score": 1.863800048828125,
+            "document": {
+                "page_content": "The following list of initial conditions are applicable for this specific test case:\nF1 Setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2] \nMultiple Test UEs or emulated UEs have registered to the network, ie, Registration procedure and Service Request procedure specified in the NR C-Plane profile specification [2] has been successfully completed\nData transfer between the Application Test Server and Test UE or UE emulator is possible\n2.3.1.29.4 \tProcedure\n1.\t Perform the gNB-CU initiated Reset procedure over F1 to indicate the release of all allocated UE contexts.\nAn example of how this procedure can be performed (or triggered) is listed below. The exact method to perform (or trigger) this procedure is out of scope of this specification and is left up to the implementation of the DUT.",
+                "metadata": {
+                    "source": "/home/prgajjar/pranshav/docs_oran_new/Newer Releases - March 2025/O-RAN.WG5.IOT.0-R004-v11.00.docx"
+                }
+            }
+        },
+        {
+            "score": 1.863800048828125,
+            "document": {
+                "page_content": "The following list of initial conditions are applicable for this specific test case:\nF1 Setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2] \nMultiple Test UEs or emulated UEs have registered to the network, ie, Registration procedure and Service Request procedure specified in the NR C-Plane profile specification [2] has been successfully completed\nData transfer between the Application Test Server and Test UE or UE emulator is possible\n2.3.1.29.4 \tProcedure\n1.\t Perform the gNB-CU initiated Reset procedure over F1 to indicate the release of all allocated UE contexts.\nAn example of how this procedure can be performed (or triggered) is listed below. The exact method to perform (or trigger) this procedure is out of scope of this specification and is left up to the implementation of the DUT.",
+                "metadata": {
+                    "source": "/home/prgajjar/pranshav/docs_oran_new/Newer Releases - March 2025/O-RAN.WG5.TS.IOT.0-R004-v12.00.docx"
+                }
+            }
+        },
+        {
+            "score": 1.8146553039550781,
+            "document": {
+                "page_content": "The following list of initial conditions are applicable for this specific test case:\nF1 Setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2] \nMultiple Test UEs or emulated UEs have registered to the network, ie, Registration procedure and Service Request procedure specified in the NR C-plane profile specification [2] has been successfully completed\nData transfer between the Application Test Server and Test UE or UE emulator is possible\n2.3.1.30.4 \tProcedure\n1.\t Perform the gNB-DU initiated Reset procedure over F1 to indicate the release of all allocated UE contexts.\nAn example of how this procedure can be performed (or triggered) is listed below. The exact method to perform (or trigger) this procedure is out of scope of this specification and is left up to the implementation of the DUT.",
+                "metadata": {
+                    "source": "docs_oran1/docs/O-RAN.WG5.IOT.0-R003-v09.00.docx"
+                }
+            }
+        },
+        {
+            "score": 1.809035062789917,
+            "document": {
+                "page_content": "#### 8.4.1.2 Successful operation\n\n![](media/image29.emf)\n\nFigure 8.4.1.2-1: Initial UL RRC Message Transfer procedure.\n\nThe establishment of the UE-associated logical F1-connection shall be\ninitiated as part of the procedure.\n\nIf the ***DU to CU RRC Container*** IE is not included in the INITIAL UL\nRRC MESSAGE TRANSFER, the gNB-CU should reject the UE under the\nassumption that the gNB-DU is not able to serve such UE. If the gNB-DU\nis able to serve the UE, the gNB-DU shall include the ***DU to CU RRC\nContainer*** IE and the gNB-CU shall configure the UE as specified in TS\n38.331 \\[8\\]. The gNB-DU shall not include the *ReconfigurationWithSync*\nfield in the *CellGroupConfig* IE as defined in TS 38.331 \\[8\\] of the\n***DU to CU RRC Container*** IE.\n\nIf the *SUL Access Indication* IE is included in the INITIAL UL RRC\nMESSAGE TRANSFER, the gNB-CU shall consider that the UE has performed\naccess on SUL carrier.",
+                "metadata": {
+                    "source": "docs2/mds/38473-fh0.md"
+                }
+            }
+        },
+        {
+            "score": 1.8080949783325195,
+            "document": {
+                "page_content": "The following list of initial conditions are applicable for this specific test case:\nF1 Setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2] \nMultiple Test UEs or emulated UEs have registered to the network, ie, Registration procedure and Service Request procedure specified in the NR C-Plane profile specification [2] has been successfully completed\nData transfer between the Application Test Server and Test UE or UE emulator is possible\n2.3.1.30.4 \tProcedure\n1.\t Perform the gNB-DU initiated Reset procedure over F1 to indicate the release of all allocated UE contexts.\nAn example of how this procedure can be performed (or triggered) is listed below. The exact method to perform (or trigger) this procedure is out of scope of this specification and is left up to the implementation of the DUT.",
+                "metadata": {
+                    "source": "/home/prgajjar/pranshav/docs_oran_new/Newer Releases - March 2025/O-RAN.WG5.IOT.0-R004-v11.00.docx"
+                }
+            }
+        },
+        {
+            "score": 1.8080949783325195,
+            "document": {
+                "page_content": "The following list of initial conditions are applicable for this specific test case:\nF1 Setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2] \nMultiple Test UEs or emulated UEs have registered to the network, ie, Registration procedure and Service Request procedure specified in the NR C-Plane profile specification [2] has been successfully completed\nData transfer between the Application Test Server and Test UE or UE emulator is possible\n2.3.1.30.4 \tProcedure\n1.\t Perform the gNB-DU initiated Reset procedure over F1 to indicate the release of all allocated UE contexts.\nAn example of how this procedure can be performed (or triggered) is listed below. The exact method to perform (or trigger) this procedure is out of scope of this specification and is left up to the implementation of the DUT.",
+                "metadata": {
+                    "source": "/home/prgajjar/pranshav/docs_oran_new/Newer Releases - March 2025/O-RAN.WG5.TS.IOT.0-R004-v12.00.docx"
+                }
+            }
+        },
+        {
+            "score": 1.6539976596832275,
+            "document": {
+                "page_content": "The following list of initial conditions are applicable for this specific test case:\nThe F1 Setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2] \nTest UE or UE emulator has registered to the network and a PDU session has been established, ie, Registration procedure specified in NR C-Plane profile specification [2] section 6.1.2 has been successfully completed\n2.3.1.21.1.4 \tProcedure\n1.\tPerform data transfer in both directions between the Application Test Server and the Test UE or UE emulator. \nIt should be noted that this test case does not specify the test data pattern generated by the Application Test Server, but it is recommended that the test data pattern should include some level of randomness (ie, avoiding all zeros)\n2.\tInitiate gNB-DU initiated UE Context Release procedure from UE or UE emulator.",
+                "metadata": {
+                    "source": "docs_oran1/docs/O-RAN.WG5.IOT.0-R003-v09.00.docx"
+                }
+            }
+        },
+        {
+            "score": 1.6321344375610352,
+            "document": {
+                "page_content": "The following list of initial conditions are applicable for this specific test case:\nThe F1 Setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2] \nTest UE or UE emulator has registered to the network and a PDU session has been established, ie, Registration procedure specified in NR C-Plane profile specification [2] Section 6.1.2 has been successfully completed\n2.3.1.21.1.4 \tProcedure\n1.\tPerform data transfer in both directions between the Application Test Server and the Test UE or UE emulator. \nIt should be noted that this test case does not specify the test data pattern generated by the Application Test Server, but it is recommended that the test data pattern should include some level of randomness (ie, avoiding all zeros)\n2.\tInitiate gNB-DU initiated UE Context Release procedure from UE or UE emulator.",
+                "metadata": {
+                    "source": "/home/prgajjar/pranshav/docs_oran_new/Newer Releases - March 2025/O-RAN.WG5.IOT.0-R004-v11.00.docx"
+                }
+            }
+        },
+        {
+            "score": 1.6321344375610352,
+            "document": {
+                "page_content": "The following list of initial conditions are applicable for this specific test case:\nThe F1 Setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2] \nTest UE or UE emulator has registered to the network and a PDU session has been established, ie, Registration procedure specified in NR C-Plane profile specification [2] Section 6.1.2 has been successfully completed\n2.3.1.21.1.4 \tProcedure\n1.\tPerform data transfer in both directions between the Application Test Server and the Test UE or UE emulator. \nIt should be noted that this test case does not specify the test data pattern generated by the Application Test Server, but it is recommended that the test data pattern should include some level of randomness (ie, avoiding all zeros)\n2.\tInitiate gNB-DU initiated UE Context Release procedure from UE or UE emulator.",
+                "metadata": {
+                    "source": "/home/prgajjar/pranshav/docs_oran_new/Newer Releases - March 2025/O-RAN.WG5.TS.IOT.0-R004-v12.00.docx"
+                }
+            }
+        },
+        {
+            "score": 1.4654181003570557,
+            "document": {
+                "page_content": "NOTE steps 8 and 9 can be performed in parallel.\n\n### 8.9.7 Trace activation/deactivation over F1 and E1\n\nFigure 8.9.6-1 shows the procedure used for the activation and the\ndeactivation of UE traces in the gNB-DU, the gNB-CU-UP or both.\n\nFigure 8.9.6-1: Trace activation/deactivation over F1 and E1\n\n1\\. The gNB-CU-CP receives a TRACE START message from the AMF or the\nMeNB (in case of EN-DC).\n\n2\\. The gNB-CU-CP initiates the Trace Start procedure by sending a TRACE\nSTART message to the gNB-DU, the gNB-CU-UP or both.\n\n3\\. Upon reception of the TRACE START message, the gNB-DU, the gNB-CU-UP\nor both initiate the requested trace session and report it as described\nin TS 32.422 \\[20\\].\n\n4\\. The gNB-CU-CP receives a DEACTIVATE TRACE message from the AMF or\nthe MeNB (in case of EN-DC).\n\n5\\. The gNB-CU-CP initiates the Deactivate Trace procedure by sending a\nDEACTIVATE TRACE message to the gNB-DU, the gNB-CU-UP or both.",
+                "metadata": {
+                    "source": "docs2/mds/38401-h60.md"
+                }
+            }
+        },
+        {
+            "score": 1.4299887418746948,
+            "document": {
+                "page_content": "### 8.9.1 UE Initial Access\n\nThe signalling flow for UE Initial access involving E1 and F1 is shown\nin Figure 8.9.1-1.\n\nFigure 8.9.1-1: UE Initial Access procedure involving E1 and F1\n\nSteps 1-8 are defined in clause 8.1.\n\n9\\. The gNB-CU-CP sends the BEARER CONTEXT SETUP REQUEST message to\nestablish the bearer\u3000context in the gNB-CU-UP.\n\n10 The gNB-CU-UP sends the BEARER CONTEXT SETUP RESPONSE message to the\ngNB-CU-CP, including F1-U UL TEID and transport layer address allocated\nby the gNB-CU-UP.\n\nSteps 11-13 are defined in clause 8.1.\n\n14\\. The gNB-CU-CP sends the BEARER CONTEXT MODIFICATION REQUEST message\nto the gNB-CU-UP, including F1-U DL TEID and transport layer address\nallocated by the gNB-DU.\n\n15\\. The gNB-CU-UP sends the BEARER CONTEXT MODIFICATION RESPONSE\nmessage to the gNB-CU-CP.\n\nSteps 16-22 are defined in clause 8.1.\n\nNOTE: Steps 14-15 and steps 16-17 can happen in parallel, but both are\nbefore step 18.\n\n### 8.9.2 Bearer context setup over F1-U",
+                "metadata": {
+                    "source": "docs2/mds/38401-h60.md"
+                }
+            }
+        },
+        {
+            "score": 1.1861275434494019,
+            "document": {
+                "page_content": "2.3.1.36.3\tInitial Conditions\nRefer to Section 2.3 for the F1 related standard list of initial conditions.\nThe following list of initial conditions are applicable for this specific test case:\nF1 setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2].\nTest UE or UE emulator has registered to the network, ie, Registration procedure and Service Request procedure specified in the NR C-Plane profile specification [2] has been successfully completed.\n2.3.1.36.4\tProcedure\n1.\tPerform data transfer in both directions between the Application Test Server and the Test UE or UE emulator \n2.\tPerform Inter gNB-DU Handover procedure from source gNB-DU to target gNB-DU\nAn example of how this procedure can be performed (or triggered) is listed below. The exact method to perform (or trigger) this procedure is out of scope of this specification and is left up to the implementation of the DUT",
+                "metadata": {
+                    "source": "/home/prgajjar/pranshav/docs_oran_new/Newer Releases - March 2025/O-RAN.WG5.IOT.0-R004-v11.00.docx"
+                }
+            }
+        },
+        {
+            "score": 1.1861275434494019,
+            "document": {
+                "page_content": "2.3.1.36.3\tInitial Conditions\nRefer to Section 2.3 for the F1 related standard list of initial conditions.\nThe following list of initial conditions are applicable for this specific test case:\nF1 setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2].\nTest UE or UE emulator has registered to the network, ie, Registration procedure and Service Request procedure specified in the NR C-Plane profile specification [2] has been successfully completed.\n2.3.1.36.4\tProcedure\n1.\tPerform data transfer in both directions between the Application Test Server and the Test UE or UE emulator \n2.\tPerform Inter gNB-DU Handover procedure from source gNB-DU to target gNB-DU\nAn example of how this procedure can be performed (or triggered) is listed below. The exact method to perform (or trigger) this procedure is out of scope of this specification and is left up to the implementation of the DUT",
+                "metadata": {
+                    "source": "/home/prgajjar/pranshav/docs_oran_new/Newer Releases - March 2025/O-RAN.WG5.TS.IOT.0-R004-v12.00.docx"
+                }
+            }
+        },
+        {
+            "score": 1.1674551963806152,
+            "document": {
+                "page_content": "2.3.1.36.3\tInitial Conditions\nRefer to Section 2.3 for the F1 related standard list of initial conditions.\nThe following list of initial conditions are applicable for this specific test case:\nF1 setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2].\nTest UE or UE emulator has registered to the network, ie, Registration procedure and Service Request procedure specified in the NR C-plane profile specification [2] has been successfully completed.\n2.3.1.36.4\tProcedure\n1.\tPerform data transfer in both directions between the Application Test Server and the Test UE or UE emulator \n2.\tPerform Inter gNB-DU Handover procedure from source gNB-DU to target gNB-DU\nAn example of how this procedure can be performed (or triggered) is listed below. The exact method to perform (or trigger) this procedure is out of scope of this specification and is left up to the implementation of the DUT",
+                "metadata": {
+                    "source": "docs_oran1/docs/O-RAN.WG5.IOT.0-R003-v09.00.docx"
+                }
+            }
+        },
+        {
+            "score": 1.0624983310699463,
+            "document": {
+                "page_content": "2.3.1.35.3\tInitial Conditions\nRefer to Section 2.3 for the F1 related standard list of initial conditions.\nThe following list of initial conditions are applicable for this specific test case:\nF1 setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2].\nTest UE or UE emulator has registered to the network, ie, Registration procedure and Service Request procedure specified in the NR C-Plane profile specification [2] has been successfully completed.\n2.3.1.35.4\tProcedure\n1.\tPerform data transfer in both directions between the Application Test Server and the Test UE or UE emulator\n2.\tPerform Intra gNB-DU, Inter Cell Handover procedure from source gNB cell to target gNB cell\nAn example of how this procedure can be performed (or triggered) is listed below. The exact method to perform (or trigger) this procedure is out of scope of this specification and is left up to the implementation of the DUT",
+                "metadata": {
+                    "source": "/home/prgajjar/pranshav/docs_oran_new/Newer Releases - March 2025/O-RAN.WG5.IOT.0-R004-v11.00.docx"
+                }
+            }
+        },
+        {
+            "score": 1.0624983310699463,
+            "document": {
+                "page_content": "2.3.1.35.3\tInitial Conditions\nRefer to Section 2.3 for the F1 related standard list of initial conditions.\nThe following list of initial conditions are applicable for this specific test case:\nF1 setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2].\nTest UE or UE emulator has registered to the network, ie, Registration procedure and Service Request procedure specified in the NR C-Plane profile specification [2] has been successfully completed.\n2.3.1.35.4\tProcedure\n1.\tPerform data transfer in both directions between the Application Test Server and the Test UE or UE emulator\n2.\tPerform Intra gNB-DU, Inter Cell Handover procedure from source gNB cell to target gNB cell\nAn example of how this procedure can be performed (or triggered) is listed below. The exact method to perform (or trigger) this procedure is out of scope of this specification and is left up to the implementation of the DUT",
+                "metadata": {
+                    "source": "/home/prgajjar/pranshav/docs_oran_new/Newer Releases - March 2025/O-RAN.WG5.TS.IOT.0-R004-v12.00.docx"
+                }
+            }
+        },
+        {
+            "score": 1.051241397857666,
+            "document": {
+                "page_content": "2.3.1.35.3\tInitial Conditions\nRefer to Section 2.3 for the F1 related standard list of initial conditions.\nThe following list of initial conditions are applicable for this specific test case:\nF1 setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2].\nTest UE or UE emulator has registered to the network, ie, Registration procedure and Service Request procedure specified in the NR C-plane profile specification [2] has been successfully completed.\n2.3.1.35.4\tProcedure\n1.\tPerform data transfer in both directions between the Application Test Server and the Test UE or UE emulator\n2.\tPerform Intra gNB-DU, Inter Cell Handover procedure from source gNB cell to target gNB cell\nAn example of how this procedure can be performed (or triggered) is listed below. The exact method to perform (or trigger) this procedure is out of scope of this specification and is left up to the implementation of the DUT",
+                "metadata": {
+                    "source": "docs_oran1/docs/O-RAN.WG5.IOT.0-R003-v09.00.docx"
+                }
+            }
+        },
+        {
+            "score": 0.8512641787528992,
+            "document": {
+                "page_content": "The establishment of the UE-associated logical F1-connection shall be\ninitiated as part of the procedure.\n\nIf the ***DU to CU RRC Container*** IE is not included in the INITIAL UL\nRRC MESSAGE TRANSFER, the gNB-CU should reject the UE under the\nassumption that the gNB-DU is not able to serve such UE. If the gNB-DU\nis able to serve the UE, the gNB-DU shall include the ***DU to CU RRC\nContainer*** IE and the gNB-CU shall configure the UE as specified in TS\n38.331 \\[8\\]. The gNB-DU shall not include the *ReconfigurationWithSync*\nfield in the *CellGroupConfig* IE as defined in TS 38.331 \\[8\\] of the\n***DU to CU RRC Container*** IE.\n\nIf the *SUL Access Indication* IE is included in the INITIAL UL RRC\nMESSAGE TRANSFER, the gNB-CU shall consider that the UE has performed\naccess on SUL carrier.\n\nIf the *RRC-Container-RRCSetupComplete* IE is included in the INITIAL UL\nRRC MESSAGE TRANSFER, the gNB-CU shall take it into account as specified\nin TS 38.401 \\[4\\].\n\n#### 8.4.1.3 Abnormal Conditions\n\nNot applicable.",
+                "metadata": {
+                    "source": "docs2/mds/38473-gf0.md"
+                }
+            }
+        },
+        {
+            "score": 0.7789122462272644,
+            "document": {
+                "page_content": "Protocol Analyzer: used to record and observe F1 procedural flows and contents\n2.3.2.17.3 \tInitial Conditions\nRefer to Section 2.3 for the standard list of initial conditions.\nThe following list of initial conditions are applicable for this specific test case:\nF1 setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2]\nTest UE or UE emulator has registered to the network, ie, Registration procedure and Service Request procedure specified in the NR C-plane profile specification [2] has been successfully completed\n2.3.2.17.4 \tProcedure\n1.\tSend Downlink User Data PDU(s) from gNB-CU to gNB-DU with Assistance Information Report polling Flag IE whose value is set to \u20181\u2019.\nAn example of how this procedure can be performed (or triggered) is listed below. The exact method to perform (or trigger) this procedure is out of scope of this specification and is left up to the implementation of the DUT:",
+                "metadata": {
+                    "source": "docs_oran1/docs/O-RAN.WG5.IOT.0-R003-v09.00.docx"
+                }
+            }
+        },
+        {
+            "score": 0.6833443641662598,
+            "document": {
+                "page_content": "Protocol Analyzer: used to record and observe F1 procedural flows and Content\n2.3.1.31.3\tInitial Conditions\nRefer to Section 2.3 for the F1 related standard list of initial conditions.\nThe following list of initial conditions are applicable for this specific test case:\nF1 setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2]\nTest UE or UE emulator has registered to the network, ie, Registration procedure and Service Request procedure specified in the NR C-Plane profile specification [2] has been successfully completed\nData transfer between the Application Test Server and Test UE or UE emulator is possible\n2.3.1.31.4\tProcedure\n1.\tPerform data transfer in the both directions between the Application Test Server and the Test UE or UE emulator\n2.\tPerform Intra gNB-DU, Intra cell handover",
+                "metadata": {
+                    "source": "/home/prgajjar/pranshav/docs_oran_new/Newer Releases - March 2025/O-RAN.WG5.IOT.0-R004-v11.00.docx"
+                }
+            }
+        },
+        {
+            "score": 0.6833443641662598,
+            "document": {
+                "page_content": "Protocol Analyzer: used to record and observe F1 procedural flows and Content\n2.3.1.31.3\tInitial Conditions\nRefer to Section 2.3 for the F1 related standard list of initial conditions.\nThe following list of initial conditions are applicable for this specific test case:\nF1 setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2]\nTest UE or UE emulator has registered to the network, ie, Registration procedure and Service Request procedure specified in the NR C-Plane profile specification [2] has been successfully completed\nData transfer between the Application Test Server and Test UE or UE emulator is possible\n2.3.1.31.4\tProcedure\n1.\tPerform data transfer in the both directions between the Application Test Server and the Test UE or UE emulator\n2.\tPerform Intra gNB-DU, Intra cell handover",
+                "metadata": {
+                    "source": "/home/prgajjar/pranshav/docs_oran_new/Newer Releases - March 2025/O-RAN.WG5.TS.IOT.0-R004-v12.00.docx"
+                }
+            }
+        },
+        {
+            "score": 0.6816193461418152,
+            "document": {
+                "page_content": "Protocol Analyzer: used to record and observe F1 procedural flows and Content\n2.3.1.31.3\tInitial Conditions\nRefer to Section 2.3 for the F1 related standard list of initial conditions.\nThe following list of initial conditions are applicable for this specific test case:\nF1 setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2]\nTest UE or UE emulator has registered to the network, ie, Registration procedure and Service Request procedure specified in the NR C-plane profile specification [2] has been successfully completed\nData transfer between the Application Test Server and Test UE or UE emulator is possible\n2.3.1.31.4\tProcedure\n1.\tPerform data transfer in the both directions between the Application Test Server and the Test UE or UE emulator\n2.\tPerform Intra gNB-DU, Intra cell handover",
+                "metadata": {
+                    "source": "docs_oran1/docs/O-RAN.WG5.IOT.0-R003-v09.00.docx"
+                }
+            }
+        },
+        {
+            "score": 0.49533700942993164,
+            "document": {
+                "page_content": "2\\. The gNB-DU buffers the UL SDT data and/or UL SDT signalling.\n\n3\\. The step 3 is as defined in step 4 in clause 8.6.2, including an\nindication of SDT access. The gNB-DU may also provide SDT assistance\ninformation.\n\n4-5. If UE context is successfully retrieved as specified in TS 38.300\n\\[2\\], the steps 4-5 are as defined in steps 6-7 in clause 8.9.6.2. The\nUL SDT data, if any, is forwarded to the gNB-CU-UP, and the UL\nsignalling, if any, is forwarded to the gNB-CU-CP via the UL RRC MESSAGE\nTRANSFER message, in which any UL NAS PDU is delivered to AMF.",
+                "metadata": {
+                    "source": "docs2/mds/38401-h60.md"
+                }
+            }
+        },
+        {
+            "score": 0.4831782281398773,
+            "document": {
+                "page_content": "Figure 6.1.2.2-1: Initial access - UE context creation for initial registration\nNOTE1:\tIn case UE Capabilities are not provided by AMF in message 8. INITIAL CONTEXT SETUP REQUEST the message sequence as shown in the options box applies with additional UE CapabilityEnquiry procedure and related DL and UL RRC Transfer messages\nNOTE2:\tAccording to Ref [4] chapter 5.3.1.1 messages 11 / 16 can be initiated by gNB-CU after having activated ASsecurity before receiving message 10\nNOTE3:\tIt is AMF decision to include NAS message Registration Accept either in message 8 or send separate optional message 15. The illustration here is used as example and outside scope of this specification\nNOTE4:\tNAS Authentication and Security depend on the AMF. It is outside the scope of this specification.\n6.1.2.3\tF1-C IE handling",
+                "metadata": {
+                    "source": "/home/prgajjar/pranshav/docs_oran_new/Newer Releases - March 2025/O-RAN.WG5.TS.C.1-R004-v14.00.docx"
+                }
+            }
+        },
+        {
+            "score": 0.4831782281398773,
+            "document": {
+                "page_content": "Figure 6.1.2.2-1: Initial access - UE context creation for initial registration\nNOTE1:\tIn case UE Capabilities are not provided by AMF in message 8. INITIAL CONTEXT SETUP REQUEST the message sequence as shown in the options box applies with additional UE CapabilityEnquiry procedure and related DL and UL RRC Transfer messages\nNOTE2:\tAccording to Ref [4] chapter 5.3.1.1 messages 11 / 16 can be initiated by gNB-CU after having activated ASsecurity before receiving message 10\nNOTE3:\tIt is AMF decision to include NAS message Registration Accept either in message 8 or send separate optional message 15. The illustration here is used as example and outside scope of this specification\nNOTE4:\tNAS Authentication and Security depend on the AMF. It is outside the scope of this specification.\n6.1.2.3\tF1-C IE handling",
+                "metadata": {
+                    "source": "/home/prgajjar/pranshav/docs_oran_new/Newer Releases - March 2025/O-RAN.WG5.C.1-R004-v13.00.docx"
+                }
+            }
+        },
+        {
+            "score": 0.4745531976222992,
+            "document": {
+                "page_content": "The gNB-CU initiates the procedure by sending the UE CONTEXT RELEASE\nCOMMAND message to the gNB-DU.\n\nUpon reception of the UE CONTEXT RELEASE COMMAND message, the gNB-DU\nshall release all related signalling and user data transport resources\nand reply with the UE CONTEXT RELEASE COMPLETE message.\n\nIf the *old gNB-DU UE F1AP ID* IE is included in the UE CONTEXT RELEASE\nCOMMAND message, the gNB-DU shall additionally release the UE context\nassociated with the old gNB-DU UE F1AP ID.\n\nIf the UE CONTEXT RELEASE COMMAND message contains the *RRC-Container\nIE*, the gNB-DU shall send the RRC container to the UE via the SRB\nindicated by the *SRB ID* IE.\n\nIf the UE CONTEXT RELEASE COMMAND message includes the *Execute\nDuplication* IE, the gNB-DU shall perform CA based duplication, if\nconfigured, for the SRB for the included *RRC-Container* IE.",
+                "metadata": {
+                    "source": "docs2/mds/38473-gf0.md"
+                }
+            }
+        },
+        {
+            "score": 0.43837594985961914,
+            "document": {
+                "page_content": "The following list of initial conditions are applicable for this specific test case:\nF1 Setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2]\n2.3.1.52.4 \tProcedure\n1.\tPerform the System Information Delivery procedure.\nAn example of how this procedure can be performed (or triggered) is listed below. The exact method to perform (or trigger) this procedure is out of scope of this specification and is left up to the implementation of the DUT.\na.\tOne of the possible methods can be to make use of O&M command in the gNB-CU to change any Other SI (SIB2 - SIB9), eg, SIB Type2: Cell re-selection information common for intra-frequency, inter-frequency and/or inter-RAT cell re-selection. Depending on DUT implementation cell lock/unlock may be required.\n2.3.1.52.5\tExpected Results and Log Observations\n2.3.1.52.5.1\tExpected Results\nThe System Information Delivery procedure is successfully completed.",
+                "metadata": {
+                    "source": "docs_oran1/docs/O-RAN.WG5.IOT.0-R003-v09.00.docx"
+                }
+            }
+        },
+        {
+            "score": 0.43389445543289185,
+            "document": {
+                "page_content": "The following list of initial conditions are applicable for this specific test case:\nF1 Setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2]\n2.3.1.52.4 \tProcedure\n1.\tPerform the System Information Delivery procedure.\nAn example of how this procedure can be performed (or triggered) is listed below. The exact method to perform (or trigger) this procedure is out of scope of this specification and is left up to the implementation of the DUT.\na.\tOne of the possible methods can be to make use of O&M command in the gNB-CU to change any Other SI (SIB2 \u2013 SIB9), eg, SIB Type2: Cell re-selection information common for intra-frequency, inter-frequency and/or inter-RAT cell re-selection. Depending on DUT implementation cell lock/unlock may be required.\n2.3.1.52.5\tExpected Results and Log Observations\n2.3.1.52.5.1\tExpected Results\nThe System Information Delivery procedure is successfully completed.",
+                "metadata": {
+                    "source": "/home/prgajjar/pranshav/docs_oran_new/Newer Releases - March 2025/O-RAN.WG5.IOT.0-R004-v11.00.docx"
+                }
+            }
+        },
+        {
+            "score": 0.43389445543289185,
+            "document": {
+                "page_content": "The following list of initial conditions are applicable for this specific test case:\nF1 Setup procedure has been successfully completed between the gNB-CU and gNB-DU according to the NR C-Plane profile specification [2]\n2.3.1.52.4 \tProcedure\n1.\tPerform the System Information Delivery procedure.\nAn example of how this procedure can be performed (or triggered) is listed below. The exact method to perform (or trigger) this procedure is out of scope of this specification and is left up to the implementation of the DUT.\na.\tOne of the possible methods can be to make use of O&M command in the gNB-CU to change any Other SI (SIB2 \u2013 SIB9), eg, SIB Type2: Cell re-selection information common for intra-frequency, inter-frequency and/or inter-RAT cell re-selection. Depending on DUT implementation cell lock/unlock may be required.\n2.3.1.52.5\tExpected Results and Log Observations\n2.3.1.52.5.1\tExpected Results\nThe System Information Delivery procedure is successfully completed.",
+                "metadata": {
+                    "source": "/home/prgajjar/pranshav/docs_oran_new/Newer Releases - March 2025/O-RAN.WG5.TS.IOT.0-R004-v12.00.docx"
+                }
+            }
+        },
+        {
+            "score": 0.22501404583454132,
+            "document": {
+                "page_content": "Figure 6.1.2.2-1: Initial access - UE context creation for initial registration \nNOTE1:\tIn case UE Capabilities are not provided by AMF in message 8. INITIAL CONTEXT SETUP REQUEST the message sequence as shown in the options box applies with additional UE CapabilityEnquiry procedure andrelated DL and UL RRC Transfer messages.\nNOTE2:\tAccording to Ref [4] chapter 5.3.1.1 messages 11 / 16 can be initiated by gNB-CU after having activated ASsecurity before receiving message 10.\nNOTE3:\tIt is AMF decision to include NAS message Registration Accept either in message 8 or send separate optional message 15. The illustration here is used as example and outside scope of this specification.\n6.1.2.3 \tF1-C IE handling",
+                "metadata": {
+                    "source": "docs_oran1/docs/O-RAN.WG5.C.1-R003-v11.00.docx"
+                }
+            }
+        },
+        {
+            "score": 0.14197559654712677,
+            "document": {
+                "page_content": "2.\tPerform Intra gNB-DU, Intra cell handover\nAn example of how this procedure can be performed (or triggered) is listed below. The exact method to perform (or trigger) this procedure is out of scope of this specification and is left up to the implementation of the DUT.\na.\tPerform Security Key update by AMF by setting \"Security Key\" IE in NGAP: UE CONTEXT MODIFICATION REQUEST on Core emulator\n3.\tStop data transfer between the Application Test Server and Test UE or UE emulator\n4.\tPerform data transfer in both directions between the Application test Server and Test UE or UE emulator for 10 seconds\n5.\tObserve the Protocol Analyzer F1 logs and Test UE or UE emulator logs\n2.3.1.31.5\tExpected Results and Log Observation\n2.3.1.31.5.1 \tExpected Results \nIntra gNB-DU, Intra Cell Handover\u00a0procedure is successfully completed.\nData transfer is still ongoing.\n2.3.1.31.5.2 \tLog Observation",
+                "metadata": {
+                    "source": "docs_oran1/docs/O-RAN.WG5.IOT.0-R003-v09.00.docx"
+                }
+            }
+        },
+        {
+            "score": 0.14197559654712677,
+            "document": {
+                "page_content": "2.\tPerform Intra gNB-DU, Intra cell handover\nAn example of how this procedure can be performed (or triggered) is listed below. The exact method to perform (or trigger) this procedure is out of scope of this specification and is left up to the implementation of the DUT.\na.\tPerform Security Key update by AMF by setting \"Security Key\" IE in NGAP: UE CONTEXT MODIFICATION REQUEST on Core emulator\n3.\tStop data transfer between the Application Test Server and Test UE or UE emulator\n4.\tPerform data transfer in both directions between the Application test Server and Test UE or UE emulator for 10 seconds\n5.\tObserve the Protocol Analyzer F1 logs and Test UE or UE emulator logs\n2.3.1.31.5\tExpected Results and Log Observation\n2.3.1.31.5.1 \tExpected Results \nIntra gNB-DU, Intra Cell Handover\u00a0procedure is successfully completed.\nData transfer is still ongoing.\n2.3.1.31.5.2 \tLog Observation",
+                "metadata": {
+                    "source": "/home/prgajjar/pranshav/docs_oran_new/Newer Releases - March 2025/O-RAN.WG5.IOT.0-R004-v11.00.docx"
+                }
+            }
+        },
+        {
+            "score": 0.14197559654712677,
+            "document": {
+                "page_content": "2.\tPerform Intra gNB-DU, Intra cell handover\nAn example of how this procedure can be performed (or triggered) is listed below. The exact method to perform (or trigger) this procedure is out of scope of this specification and is left up to the implementation of the DUT.\na.\tPerform Security Key update by AMF by setting \"Security Key\" IE in NGAP: UE CONTEXT MODIFICATION REQUEST on Core emulator\n3.\tStop data transfer between the Application Test Server and Test UE or UE emulator\n4.\tPerform data transfer in both directions between the Application test Server and Test UE or UE emulator for 10 seconds\n5.\tObserve the Protocol Analyzer F1 logs and Test UE or UE emulator logs\n2.3.1.31.5\tExpected Results and Log Observation\n2.3.1.31.5.1 \tExpected Results \nIntra gNB-DU, Intra Cell Handover\u00a0procedure is successfully completed.\nData transfer is still ongoing.\n2.3.1.31.5.2 \tLog Observation",
+                "metadata": {
+                    "source": "/home/prgajjar/pranshav/docs_oran_new/Newer Releases - March 2025/O-RAN.WG5.TS.IOT.0-R004-v12.00.docx"
+                }
+            }
+        },
+        {
+            "score": 0.13380038738250732,
+            "document": {
+                "page_content": "**Case 1- Initial Registration:**\n\nThe steps involved in the solution shown in Figure 6.4.2-1 is described\nas follows.\n\nStep 1-3. The UE sends the Registration Request to the initial AMF and\nthe procedure can follow similar to TS\u00a023.502\u00a0\\[2\\] clause 4.2.2.2.2 and\nclause 4.2.2.2.3. Where at this step, the UE and network authentication\nwould have been successfully completed and following a successful\nprimary authentication, the NAS security between the UE and the initial\nAMF would also have been successfully setup.\n\nNOTE\u00a01: The UE indicates in the Registration Request the support for AMF\nReallocation. The indication can be similar to the indication used in\nsolution 1 and 3 of the present document.",
+                "metadata": {
+                    "source": "docs2/mds/33864-h00.md"
+                }
+            }
+        },
+        {
+            "score": -0.20958557724952698,
+            "document": {
+                "page_content": "8/9. The gNB-CU-CP retrieves the MRB configuration for the joined UE\nfrom the gNB-DU via F1 UE Context Management procedures.\n\nNOTE 2: The interactions between the gNB-CU-CP and gNB-CU-UP for UE\nspecific Berarer Context management before and after step 8/9 are not\nillustrated in this Figure.\n\n10\\. The gNB-DU triggers the establishment of F1-U resources, which are\nestablished either per gNB-DU or per cell or per MBS Area Session ID.\n\n11/12. The gNB-CU-UP side of the F1-U is established by means of the\nE1AP MC Bearer Context Modification procedure, providing the gNB-DU side\nF1-U TNL to the gNB-CU-UP, which provides the gNB-CU-UP side F1-U TNL\naddress in return.\n\n13\\. The gNB-CU-UP side F1-U TNL address is provided to the gNB-DU.\n\n14\\. In case of NG-U multicast transport, the gNB-CU-UP joins the NG-U\nmulticast group.\n\n15\\. The gNB successfully terminates the NGAP procedure for establishing\nthe multicast session context.\n\n16\\. The gNB-CU-CP RRC-configures each UE which has joined the multicast\ngroup.",
+                "metadata": {
+                    "source": "docs2/mds/38401-h60.md"
+                }
+            }
+        },
+        {
+            "score": -0.33565381169319153,
+            "document": {
+                "page_content": "#### 8.2.3.2 Successful Operation\n\nFigure 8.2.3.2-1: F1 Setup procedure: Successful Operation\n\nThe gNB-DU initiates the procedure by sending a F1 SETUP REQUEST message\nincluding the appropriate data to the gNB-CU. The gNB-CU responds with a\nF1 SETUP RESPONSE message including the appropriate data.\n\nThe exchanged data shall be stored in respective node and used as long\nas there is an operational TNL association. When this procedure is\nfinished, the F1 interface is operational and other F1 messages may be\nexchanged.\n\nIf the F1 SETUP REQUEST message contains the *gNB-DU Name* IE, the\ngNB-CU may use this IE as a human readable name of the gNB-DU. If the F1\nSETUP REQUEST message contains the *Extended gNB-DU Name* IE, the gNB-CU\nmay use this IE as a human readable name of the gNB-DU and shall ignore\nthe *gNB-DU Name* IE if included.",
+                "metadata": {
+                    "source": "docs2/mds/38473-gf0.md"
+                }
+            }
+        },
+        {
+            "score": -0.33565381169319153,
+            "document": {
+                "page_content": "#### 8.2.3.2 Successful Operation\n\nFigure 8.2.3.2-1: F1 Setup procedure: Successful Operation\n\nThe gNB-DU initiates the procedure by sending a F1 SETUP REQUEST message\nincluding the appropriate data to the gNB-CU. The gNB-CU responds with a\nF1 SETUP RESPONSE message including the appropriate data.\n\nThe exchanged data shall be stored in respective node and used as long\nas there is an operational TNL association. When this procedure is\nfinished, the F1 interface is operational and other F1 messages may be\nexchanged.\n\nIf the F1 SETUP REQUEST message contains the *gNB-DU Name* IE, the\ngNB-CU may use this IE as a human readable name of the gNB-DU. If the F1\nSETUP REQUEST message contains the *Extended gNB-DU Name* IE, the gNB-CU\nmay use this IE as a human readable name of the gNB-DU and shall ignore\nthe *gNB-DU Name* IE if included.",
+                "metadata": {
+                    "source": "docs2/mds/38473-h60.md"
+                }
+            }
+        },
+        {
+            "score": -0.3692372143268585,
+            "document": {
+                "page_content": "**EN-DC operation:** Used in this specification when the F1AP is applied\nfor gNB-CU and gNB-DU in E-UTRAN.\n\n**gNB: as defined in TS 38.300 \\[6\\].**\n\n**gNB-CU: as defined in TS 38.401 \\[4\\].**\n\n**gNB-CU UE F1AP ID:** as defined in TS 38.401 \\[4\\].\n\n**gNB-DU: as defined in TS 38.401 \\[4\\].**\n\n**gNB-DU UE F1AP ID:** as defined in TS 38.401 \\[4\\].\n\n**en-gNB: as defined in TS 37.340 \\[7\\].**\n\n**IAB-MT**: as defined in TS 38.300 \\[6\\].\n\n**IAB-DU**: as defined in TS 38.300 \\[6\\].\n\n**IAB-node**: as defined in TS 38.300 \\[6\\].\n\n**IAB-donor**: as defined in TS 38.300 \\[6\\].\n\n**IAB-donor-CU**: as defined in TS 38.401 \\[4\\].\n\n**IAB-donor-DU**: as defined in TS 38.401 \\[4\\].\n\n**Other SI: as defined in TS 38.300 \\[6\\].**\n\n**Public network integrated NPN:** as defined in TS 23.501 \\[21\\].\n\n**Stand-alone Non-Public Network**: as defined in TS 23.501 \\[21\\].",
+                "metadata": {
+                    "source": "docs2/mds/38473-gf0.md"
+                }
+            }
+        },
+        {
+            "score": -0.43351688981056213,
+            "document": {
+                "page_content": "When the UE receives an indication that the procedure is a key change\non-the-fly procedure, the UE shall derive a temporary K~gNB~ by applying\nthe key derivation function as specified in Annex A.9 using the K~AMF~\nfrom the current 5G NAS security context and the uplink NAS COUNT in the\nmost recent NAS Security Mode Complete message. UE-side handling of AS\nkey re-keying that occur as a part of Xn and N2 handovers is described\nin clause 6.9.2.3.4 of the present document.\n\nFrom this temporary K~gNB~ the UE shall derive the K~NG-RAN~\\* as normal\n(see Annex A.11/A.12). The gNB/ng-eNB shall take the K~gNB~ it received\nfrom the AMF, which is equal to the temporary K~gNB~, as basis for its\nK~NG-RAN~\\* derivations. From this step onwards, the key derivations\ncontinue as in a normal handover.\n\nIf the AS level re-keying fails, then the AMF shall complete another NAS\nsecurity mode procedure before initiating a new AS level re-keying. This\nensures that a fresh K~gNB~ is used.",
+                "metadata": {
+                    "source": "docs2/mds/33501-fh0.md"
+                }
+            }
+        },
+        {
+            "score": -0.5659304857254028,
+            "document": {
+                "page_content": "When the UE receives the AS SMC without having received a NAS Security\nMode Command after the Registration Request with \\\"PDU session(s) to be\nre-activated\\\", it shall use the uplink NAS COUNT of the Registration\nRequest message that triggered the AS SMC to be sent as freshness\nparameter in the derivation of the initial K~gNB~/K~eNB~. From this\ninitial K~gNB~/K~eNB~ the RRC protection keys and the UP protection keys\nshall be derived as described in sub-clause 6.2.3.1.\n\nThe same procedure for generating initial K~gNB~/K~eNB~ can be used\nregardless of the fact if the UE is connecting to the same AMF to which\nit was connected previously or to a different AMF. In case UE connects\nto a different AMF and this AMF selects different NAS algorithms, the\nNAS keys have to be re-derived in the AMF with the new algorithm IDs as\ninput using the KDF as specified in Annex A.",
+                "metadata": {
+                    "source": "docs2/mds/33501-fh0.md"
+                }
+            }
+        },
+        {
+            "score": -0.6101720929145813,
+            "document": {
+                "page_content": "Direction: gNB-DU \u2192 gNB-CU\n\n  ----------------------- ---------- ------- ----------------------- ----------------------- ------------- ----------------------\n  IE/Group Name           Presence   Range   IE type and reference   Semantics description   Criticality   Assigned Criticality\n  Message Type            M                  9.3.1.1                                         YES           ignore\n  **gNB-CU UE F1AP ID**   M                  9.3.1.4                                         YES           reject\n  **gNB-DU UE F1AP ID**   M                  9.3.1.5                                         YES           reject\n  NR CGI                  M                  9.3.1.12                                        YES           reject\n  ----------------------- ---------- ------- ----------------------- ----------------------- ------------- ----------------------\n\n### 9.2.3 RRC Message Transfer messages\n\n#### 9.2.3.1 INITIAL UL RRC MESSAGE TRANSFER",
+                "metadata": {
+                    "source": "docs2/mds/38473-gf0.md"
+                }
+            }
+        },
+        {
+            "score": -0.6101720929145813,
+            "document": {
+                "page_content": "Direction: gNB-DU \u2192 gNB-CU\n\n  ----------------------- ---------- ------- ----------------------- ----------------------- ------------- ----------------------\n  IE/Group Name           Presence   Range   IE type and reference   Semantics description   Criticality   Assigned Criticality\n  Message Type            M                  9.3.1.1                                         YES           ignore\n  **gNB-CU UE F1AP ID**   M                  9.3.1.4                                         YES           reject\n  **gNB-DU UE F1AP ID**   M                  9.3.1.5                                         YES           reject\n  NR CGI                  M                  9.3.1.12                                        YES           reject\n  ----------------------- ---------- ------- ----------------------- ----------------------- ------------- ----------------------\n\n### 9.2.3 RRC Message Transfer messages\n\n#### 9.2.3.1 INITIAL UL RRC MESSAGE TRANSFER",
+                "metadata": {
+                    "source": "docs2/mds/38473-h60.md"
+                }
+            }
+        },
+        {
+            "score": -0.6877567768096924,
+            "document": {
+                "page_content": "Direction: gNB-CU \u2192 gNB-DU.\n\n  --------------------------- ---------- ------- ----------------------- ----------------------- ------------- ----------------------\n  IE/Group Name               Presence   Range   IE type and reference   Semantics description   Criticality   Assigned Criticality\n  Message Type                M                  9.3.1.1                                         YES           ignore\n  gNB-CU UE F1AP ID           M                  9.3.1.4                                         YES           reject\n  gNB-DU UE F1AP ID           M                  9.3.1.5                                         YES           reject\n  RAN UE PDC Measurement ID   M                  INTEGER (1..16, ...)                            YES           ignore\n  --------------------------- ---------- ------- ----------------------- ----------------------- ------------- ----------------------\n\n#### 9.2.15.6 PDC MEASUREMENT FAILURE INDICATION",
+                "metadata": {
+                    "source": "docs2/mds/38473-h60.md"
+                }
+            }
+        },
+        {
+            "score": -0.7134062051773071,
+            "document": {
+                "page_content": "Direction: gNB-CU \u2192 gNB-DU.\n\n  ----------------------- ---------- ------- ------------------------ ----------------------- ------------- ----------------------\n  IE/Group Name           Presence   Range   IE type and reference    Semantics description   Criticality   Assigned Criticality\n  Message Type            M                  9.3.1.1                                          YES           ignore\n  gNB-CU UE F1AP ID       M                  9.3.1.4                                          YES           reject\n  gNB-DU UE F1AP ID       M                  9.3.1.5                                          YES           reject\n  LMF UE Measurement ID   M                  INTEGER (1.. 256, ...)                           YES           reject\n  RAN UE Measurement ID   M                  INTEGER (1.. 256, ...)                           YES           reject\n  ----------------------- ---------- ------- ------------------------ ----------------------- ------------- ----------------------",
+                "metadata": {
+                    "source": "docs2/mds/38473-gf0.md"
+                }
+            }
+        },
+        {
+            "score": -0.7134062051773071,
+            "document": {
+                "page_content": "Direction: gNB-CU \u2192 gNB-DU.\n\n  ----------------------- ---------- ------- ------------------------ ----------------------- ------------- ----------------------\n  IE/Group Name           Presence   Range   IE type and reference    Semantics description   Criticality   Assigned Criticality\n  Message Type            M                  9.3.1.1                                          YES           ignore\n  gNB-CU UE F1AP ID       M                  9.3.1.4                                          YES           reject\n  gNB-DU UE F1AP ID       M                  9.3.1.5                                          YES           reject\n  LMF UE Measurement ID   M                  INTEGER (1.. 256, ...)                           YES           reject\n  RAN UE Measurement ID   M                  INTEGER (1.. 256, ...)                           YES           reject\n  ----------------------- ---------- ------- ------------------------ ----------------------- ------------- ----------------------",
+                "metadata": {
+                    "source": "docs2/mds/38473-h60.md"
+                }
+            }
+        },
+        {
+            "score": -0.7283371686935425,
+            "document": {
+                "page_content": "Direction: gNB-DU \u2192 gNB-CU.\n\n  --------------------------- ---------- ------- ----------------------- ----------------------- ------------- ----------------------\n  IE/Group Name               Presence   Range   IE type and reference   Semantics description   Criticality   Assigned Criticality\n  Message Type                M                  9.3.1.1                                         YES           ignore\n  gNB-CU UE F1AP ID           M                  9.3.1.4                                         YES           reject\n  gNB-DU UE F1AP ID           M                  9.3.1.5                                         YES           reject\n  RAN UE PDC Measurement ID   M                  INTEGER (1..16, ...)                            YES           reject\n  PDC Measurement Result      M                  9.3.1.232                                       YES           ignore\n  --------------------------- ---------- ------- ----------------------- ----------------------- ------------- ----------------------",
+                "metadata": {
+                    "source": "docs2/mds/38473-h60.md"
+                }
+            }
+        },
+        {
+            "score": -0.808647871017456,
+            "document": {
+                "page_content": "gNB CU F1AP provides the information received from DU to RRC in UE Context Modification Response.\nNote: If RRC maintains the DU CellGroupConfig then steps 4 to 7 are not required.\nStarts TNGRELOCprep timer.\nSource gNB RRC sends Handover Required message to the AMF.\nTarget gNB RRC receives Handover Request from AMF.\nRRC performs UE admission control and allocates resources for the UE.\nRRC creates UE entity at PDCP by sending message PDCP Entity Establishment Request.\nAfter creating UE entity, PDCP sends response message PDCP Entity Establishment Response to RRC.\nRRC creates UE entity at F1U by sending message F1U Entity Establishment Request.\nAfter creating UE entity, F1U sends response message F1U Entity Establishment Response to RRC. This message includes UL tunnel information for each DRB to be shared with DU to receive uplink data from DU.\nRRC sends UE Context Setup Request message to F1AP to create UE entity at DU.\nF1AP sends UE Context Setup Request message to DU to create UE entity at DU.",
+                "metadata": {
+                    "source": "docs_oran1/docs/O-RAN.WG8.AAD.0-R003-v11.00.docx"
+                }
+            }
+        },
+        {
+            "score": -0.808647871017456,
+            "document": {
+                "page_content": "gNB CU F1AP provides the information received from DU to RRC in UE Context Modification Response.\nNote: If RRC maintains the DU CellGroupConfig then steps 4 to 7 are not required.\nStarts TNGRELOCprep timer.\nSource gNB RRC sends Handover Required message to the AMF.\nTarget gNB RRC receives Handover Request from AMF.\nRRC performs UE admission control and allocates resources for the UE.\nRRC creates UE entity at PDCP by sending message PDCP Entity Establishment Request.\nAfter creating UE entity, PDCP sends response message PDCP Entity Establishment Response to RRC.\nRRC creates UE entity at F1U by sending message F1U Entity Establishment Request.\nAfter creating UE entity, F1U sends response message F1U Entity Establishment Response to RRC. This message includes UL tunnel information for each DRB to be shared with DU to receive uplink data from DU.\nRRC sends UE Context Setup Request message to F1AP to create UE entity at DU.\nF1AP sends UE Context Setup Request message to DU to create UE entity at DU.",
+                "metadata": {
+                    "source": "/home/prgajjar/pranshav/docs_oran_new/Newer Releases - March 2025/O-RAN.WG8.AAD.0-R004-v13.00.docx"
+                }
+            }
+        },
+        {
+            "score": -0.808647871017456,
+            "document": {
+                "page_content": "gNB CU F1AP provides the information received from DU to RRC in UE Context Modification Response.\nNote: If RRC maintains the DU CellGroupConfig then steps 4 to 7 are not required.\nStarts TNGRELOCprep timer.\nSource gNB RRC sends Handover Required message to the AMF.\nTarget gNB RRC receives Handover Request from AMF.\nRRC performs UE admission control and allocates resources for the UE.\nRRC creates UE entity at PDCP by sending message PDCP Entity Establishment Request.\nAfter creating UE entity, PDCP sends response message PDCP Entity Establishment Response to RRC.\nRRC creates UE entity at F1U by sending message F1U Entity Establishment Request.\nAfter creating UE entity, F1U sends response message F1U Entity Establishment Response to RRC. This message includes UL tunnel information for each DRB to be shared with DU to receive uplink data from DU.\nRRC sends UE Context Setup Request message to F1AP to create UE entity at DU.\nF1AP sends UE Context Setup Request message to DU to create UE entity at DU.",
+                "metadata": {
+                    "source": "/home/prgajjar/pranshav/docs_oran_new/Newer Releases - March 2025/O-RAN.WG8.AAD.0-R004-v14.00.docx"
+                }
+            }
+        },
+        {
+            "score": -0.8388335108757019,
+            "document": {
+                "page_content": "Direction: gNB-DU \u2192 gNB-CU.\n\n  --------------------------- ---------- ------- ----------------------- ----------------------- ------------- ----------------------\n  IE/Group Name               Presence   Range   IE type and reference   Semantics description   Criticality   Assigned Criticality\n  Message Type                M                  9.3.1.1                                         YES           ignore\n  gNB-CU UE F1AP ID           M                  9.3.1.4                                         YES           reject\n  gNB-DU UE F1AP ID           M                  9.3.1.5                                         YES           reject\n  RAN UE PDC Measurement ID   M                  INTEGER (1..16, ...)                            YES           ignore\n  Cause                       M                  9.3.1.2                                         YES           ignore\n  --------------------------- ---------- ------- ----------------------- ----------------------- ------------- ----------------------",
+                "metadata": {
+                    "source": "docs2/mds/38473-h60.md"
+                }
+            }
+        },
+        {
+            "score": -0.9042215347290039,
+            "document": {
+                "page_content": "Direction: gNB-DU \u2192 gNB-CU\n\n  ----------------------------- ---------- ------- ----------------------- ----------------------- ------------- ----------------------\n  IE/Group Name                 Presence   Range   IE type and reference   Semantics description   Criticality   Assigned Criticality\n  Message Type                  M                  9.3.1.1                                         YES           reject\n  **gNB-CU UE F1AP ID**         M                  9.3.1.4                                         YES           reject\n  gNB-DU UE F1AP ID             M                  9.3.1.5                                         YES           reject\n  **Criticality Diagnostics**   O                  9.3.1.3                                         YES           ignore\n  ----------------------------- ---------- ------- ----------------------- ----------------------- ------------- ----------------------\n\n#### 9.2.2.7 UE CONTEXT MODIFICATION REQUEST",
+                "metadata": {
+                    "source": "docs2/mds/38473-gf0.md"
+                }
+            }
+        },
+        {
+            "score": -0.9042215347290039,
+            "document": {
+                "page_content": "Direction: gNB-DU \u2192 gNB-CU\n\n  ----------------------------- ---------- ------- ----------------------- ----------------------- ------------- ----------------------\n  IE/Group Name                 Presence   Range   IE type and reference   Semantics description   Criticality   Assigned Criticality\n  Message Type                  M                  9.3.1.1                                         YES           reject\n  **gNB-CU UE F1AP ID**         M                  9.3.1.4                                         YES           reject\n  gNB-DU UE F1AP ID             M                  9.3.1.5                                         YES           reject\n  **Criticality Diagnostics**   O                  9.3.1.3                                         YES           ignore\n  ----------------------------- ---------- ------- ----------------------- ----------------------- ------------- ----------------------\n\n#### 9.2.2.7 UE CONTEXT MODIFICATION REQUEST",
+                "metadata": {
+                    "source": "docs2/mds/38473-h60.md"
+                }
+            }
+        },
+        {
+            "score": -1.059499740600586,
+            "document": {
+                "page_content": "**gNB-DU UE F1AP ID:**\n\n> A gNB-DU UE F1AP ID shall be allocated so as to uniquely identify the\n> UE over the F1 interface within a gNB-DU. When a gNB-CU receives a\n> gNB-DU UE F1AP ID it shall store it for the duration of the\n> UE-associated logical F1-connection for this UE. The gNB-DU UE F1AP ID\n> shall be unique within the gNB-DU logical node.\n\n**gNB-CU-CP UE E1AP ID:**\n\n> A gNB-CU-CP UE E1AP ID shall be allocated so as to uniquely identify\n> the UE over the E1 interface within a gNB-CU-CP (respectively an\n> ng-eNB-CU-CP, or an eNB-CP as defined in TS 36.401\\[28\\]). When a\n> gNB-CU-UP (respectively an ng-eNB-CU-UP, or an eNB-UP as defined in TS\n> 36.401\\[28\\]) receives a gNB-CU-CP UE E1AP ID it shall store it for\n> the duration of the UE-associated logical E1-connection for this UE.\n> The gNB-CU-CP UE E1AP ID shall be unique within the gNB-CU-CP\n> (respectively the ng-eNB-CU-CP, or the eNB-CP as defined in TS\n> 36.401\\[28\\]) logical node.\n\n**gNB-CU-UP UE E1AP ID:**",
+                "metadata": {
+                    "source": "docs2/mds/38401-h60.md"
+                }
+            }
+        },
+        {
+            "score": -1.144167184829712,
+            "document": {
+                "page_content": "|                        |                 | Assume an \\\"average\\\"  |\n|                        |                 | value.                 |\n+------------------------+-----------------+------------------------+\n| Step 4: UE reports the | 2 - 5           | Large UL payload       |\n| measurements and are   |                 | needed. Even with      |\n| decoded successfully   |                 | cap-2 UE in FDD, 1     |\n| by the gNB. NAS        |                 | msec would not be      |\n| container is ready to  |                 | possible. Note: Does   |\n| be forwarded to the    |                 | not involve any        |\n| AMF                    |                 | required time for the  |\n|                        |                 | gNB processing to have |\n|                        |                 | the NAS container      |\n|                        |                 | ready to be forwarded  |\n|                        |                 | to the AMF.            |",
+                "metadata": {
+                    "source": "docs2/mds/38857-h00 annex C1.2.md"
+                }
+            }
+        },
+        {
+            "score": -1.2335561513900757,
+            "document": {
+                "page_content": "Direction: gNB-CU \u2192 gNB-DU\n\n  ----------------------- ---------- ------- ------------------------ ------------------------------------------ ------------- ----------------------\n  IE/Group Name           Presence   Range   IE type and reference    Semantics description                      Criticality   Assigned Criticality\n  Message Type            M                  9.3.1.1                                                             YES           ignore\n  **gNB-CU UE F1AP ID**   M                  9.3.1.4                                                             YES           reject\n  **gNB-DU UE F1AP ID**   M                  9.3.1.5                                                             YES           reject\n  *Trace ID*              M                  OCTET STRING (SIZE(8))   As per Trace ID in *Trace Activation* IE   YES           ignore\n  ----------------------- ---------- ------- ------------------------ ------------------------------------------ ------------- ----------------------",
+                "metadata": {
+                    "source": "docs2/mds/38473-gf0.md"
+                }
+            }
+        },
+        {
+            "score": -1.2335561513900757,
+            "document": {
+                "page_content": "Direction: gNB-CU \u2192 gNB-DU\n\n  ----------------------- ---------- ------- ------------------------ ------------------------------------------ ------------- ----------------------\n  IE/Group Name           Presence   Range   IE type and reference    Semantics description                      Criticality   Assigned Criticality\n  Message Type            M                  9.3.1.1                                                             YES           ignore\n  **gNB-CU UE F1AP ID**   M                  9.3.1.4                                                             YES           reject\n  **gNB-DU UE F1AP ID**   M                  9.3.1.5                                                             YES           reject\n  *Trace ID*              M                  OCTET STRING (SIZE(8))   As per Trace ID in *Trace Activation* IE   YES           ignore\n  ----------------------- ---------- ------- ------------------------ ------------------------------------------ ------------- ----------------------",
+                "metadata": {
+                    "source": "docs2/mds/38473-h60.md"
+                }
+            }
+        },
+        {
+            "score": -1.3186105489730835,
+            "document": {
+                "page_content": "Direction: gNB-DU \u2192 gNB-CU\n\n  ------------------------- ---------- ------- ------------------------ ----------------------- ------------- ----------------------\n  IE/Group Name             Presence   Range   IE type and reference    Semantics description   Criticality   Assigned Criticality\n  Message Type              M                  9.3.1.1                                          YES           reject\n  Transaction ID            M                  9.3.1.23                                         YES           reject\n  gNB-CU Measurement ID     M                  INTEGER (1..4095,\\...)   Allocated by gNB-CU     YES           reject\n  gNB-DU Measurement ID     M                  INTEGER (1..4095,\\...)   Allocated by gNB-DU     YES           ignore\n  Criticality Diagnostics   O                  9.3.1.3                                          YES           ignore\n  ------------------------- ---------- ------- ------------------------ ----------------------- ------------- ----------------------",
+                "metadata": {
+                    "source": "docs2/mds/38473-gf0.md"
+                }
+            }
+        },
+        {
+            "score": -1.3186105489730835,
+            "document": {
+                "page_content": "Direction: gNB-DU \u2192 gNB-CU\n\n  ------------------------- ---------- ------- ------------------------ ----------------------- ------------- ----------------------\n  IE/Group Name             Presence   Range   IE type and reference    Semantics description   Criticality   Assigned Criticality\n  Message Type              M                  9.3.1.1                                          YES           reject\n  Transaction ID            M                  9.3.1.23                                         YES           reject\n  gNB-CU Measurement ID     M                  INTEGER (1..4095,\\...)   Allocated by gNB-CU     YES           reject\n  gNB-DU Measurement ID     M                  INTEGER (1..4095,\\...)   Allocated by gNB-DU     YES           ignore\n  Criticality Diagnostics   O                  9.3.1.3                                          YES           ignore\n  ------------------------- ---------- ------- ------------------------ ----------------------- ------------- ----------------------",
+                "metadata": {
+                    "source": "docs2/mds/38473-h60.md"
+                }
+            }
+        },
+        {
+            "score": -1.3934816122055054,
+            "document": {
+                "page_content": "**gNB-DU UE F1AP ID:**\n\n> A gNB-DU UE F1AP ID shall be allocated so as to uniquely identify the\n> UE over the F1 interface within a gNB-DU. When a gNB-CU receives a\n> gNB-DU UE F1AP ID it shall store it for the duration of the\n> UE-associated logical F1-connection for this UE. The gNB-DU UE F1AP ID\n> shall be unique within the gNB-DU logical node.\n\n**gNB-CU-CP UE E1AP ID:**\n\n> A gNB-CU-CP UE E1AP ID shall be allocated so as to uniquely identify\n> the UE over the E1 interface within a gNB-CU-CP. When a gNB-CU-UP\n> receives a gNB-CU-CP UE E1AP ID it shall store it for the duration of\n> the UE-associated logical E1-connection for this UE. The gNB-CU-CP UE\n> E1AP ID shall be unique within the gNB-CU-CP logical node.\n\n**gNB-CU-UP UE E1AP ID:**",
+                "metadata": {
+                    "source": "docs2/mds/38401-gb0.md"
+                }
+            }
+        },
+        {
+            "score": -1.4515318870544434,
+            "document": {
+                "page_content": "If the *InterFrequencyConfig-NoGap* IE is included in the *DU to CU RRC\nInformation* IE contained in the UE CONTEXT SETUP RESPONSE message, the\ngNB-CU shall, if supported, use it as described in TS 38.331 \\[8\\].\n\nIf the *ul-GapFR2-Config* IE is contained in the *DU to CU RRC\nInformation* IE that is included in the UE CONTEXT SETUP RESPONSE\nmessage, the gNB-CU shall, if supported, use it as described in TS\n38.331 \\[8\\].\n\nIf the\u00a0*TwoPHRModeMCG* IE or the *TwoPHRModeSCG* IE is contained in the\n*DU to CU RRC Information* IE that is included in the UE CONTEXT SETUP\nRESPONSE message, the gNB-CU shall, if supported, use this value as\ndescribed in TS 38.331 \\[8\\].\n\nIf the *MBSInterestIndication* IE is included in the *CU to DU RRC\nInformation* IE in the UE CONTEXT SETUP REQUEST message, the gNB-DU\nshall, if supported, take it into account when configuring resources for\nthe UE.",
+                "metadata": {
+                    "source": "docs2/mds/38473-h60.md"
+                }
+            }
+        },
+        {
+            "score": -1.4804258346557617,
+            "document": {
+                "page_content": "NOTE 2: Since the AMF does not send the NH value to gNB/ng-eNB at the\ninitial connection setup, the NH value associated with the NCC value one\ncannot be used in the next Xn handover or the next\nintra-gNB/intra-ng-eNB-CU handover, for the next Xn handover or the next\nintra-gNB-CU/intra-ng-eNB handover the horizontal key derivation (see\nFigure 6.9.2.1.1-1) will apply.\n\nNOTE 3: One of the rules specified for the AMF in sub-clause 6.9.2.3.3\nof the present document states that the AMF always computes a fresh {NH,\nNCC} pair that is given to the target gNB/ng-eNB. An implication of this\nis that the first {NH, NCC} pair will never be used to derive a K~gNB~.\nIt only serves as an initial value for the NH chain.",
+                "metadata": {
+                    "source": "docs2/mds/33501-fh0.md"
+                }
+            }
+        },
+        {
+            "score": -1.4934319257736206,
+            "document": {
+                "page_content": "|             |             |           | already     |             |\n|             |             |           | allocated   |             |\n|             |             |           | gNB-DU UE   |             |\n|             |             |           | F1AP ID,    |             |\n|             |             |           |             |             |\n|             |             |           | Unknown or  |             |\n|             |             |           | i           |             |\n|             |             |           | nconsistent |             |\n|             |             |           | pair of UE  |             |\n|             |             |           | F1AP ID,    |             |\n|             |             |           |             |             |\n|             |             |           | Interaction |             |\n|             |             |           | with other  |             |\n|             |             |           | procedure,  |             |",
+                "metadata": {
+                    "source": "docs2/mds/38473-fh0.md"
+                }
+            }
+        },
+        {
+            "score": -1.4934319257736206,
+            "document": {
+                "page_content": "|             |             |           | already     |             |\n|             |             |           | allocated   |             |\n|             |             |           | gNB-DU UE   |             |\n|             |             |           | F1AP ID,    |             |\n|             |             |           |             |             |\n|             |             |           | Unknown or  |             |\n|             |             |           | i           |             |\n|             |             |           | nconsistent |             |\n|             |             |           | pair of UE  |             |\n|             |             |           | F1AP ID,    |             |\n|             |             |           |             |             |\n|             |             |           | Interaction |             |\n|             |             |           | with other  |             |\n|             |             |           | procedure,  |             |",
+                "metadata": {
+                    "source": "docs2/mds/38473-gf0.md"
+                }
+            }
+        },
+        {
+            "score": -1.4934319257736206,
+            "document": {
+                "page_content": "|             |             |           | already     |             |\n|             |             |           | allocated   |             |\n|             |             |           | gNB-DU UE   |             |\n|             |             |           | F1AP ID,    |             |\n|             |             |           |             |             |\n|             |             |           | Unknown or  |             |\n|             |             |           | i           |             |\n|             |             |           | nconsistent |             |\n|             |             |           | pair of UE  |             |\n|             |             |           | F1AP ID,    |             |\n|             |             |           |             |             |\n|             |             |           | Interaction |             |\n|             |             |           | with other  |             |\n|             |             |           | procedure,  |             |",
+                "metadata": {
+                    "source": "docs2/mds/38473-h60.md"
+                }
+            }
+        },
+        {
+            "score": -1.5417628288269043,
+            "document": {
+                "page_content": "Direction: gNB-DU \u2192 gNB-CU\n\n  ----------------------------- ---------- ------- ----------------------- ----------------------- ------------- ----------------------\n  IE/Group Name                 Presence   Range   IE type and reference   Semantics description   Criticality   Assigned Criticality\n  Message Type                  M                  9.3.1.1                                         YES           reject\n  gNB-CU MBS F1AP ID            M                  9.3.1.219                                       YES           reject\n  gNB-DU MBS F1AP ID            M                  9.3.1.220                                       YES           reject\n  **Criticality Diagnostics**   O                  9.3.1.3                                         YES           ignore\n  ----------------------------- ---------- ------- ----------------------- ----------------------- ------------- ----------------------\n\n#### 9.2.14.6a MULTICAST CONTEXT RELEASE REQUEST",
+                "metadata": {
+                    "source": "docs2/mds/38473-h60.md"
+                }
+            }
+        },
+        {
+            "score": -1.578607201576233,
+            "document": {
+                "page_content": "|                       |                    |                       |\n|                       |                    | \\- gNB-AMF:           |\n|                       |                    | T~gNB-AMF~            |\n|                       |                    |                       |\n|                       |                    | \\- AMF-LMF:           |\n|                       |                    | T~AMF-LMF~            |\n|                       |                    |                       |\n|                       |                    | Note 4: Should not be |\n|                       |                    | counted if the        |\n|                       |                    | periodic SRS is used. |\n+-----------------------+--------------------+-----------------------+\n| ***Step 7 MAC         | > 1-3.5            | Processing delays:    |\n| Activate UE SRS       |                    | 1-3ms                 |\n| transmission***       |                    |                       |",
+                "metadata": {
+                    "source": "docs2/mds/38857-h00.md"
+                }
+            }
+        },
+        {
+            "score": -1.5929505825042725,
+            "document": {
+                "page_content": "|                |                |                | UE             |\n|                |                |                | -\\>(IAB        |\n|                |                |                | -DU/IAB-Donor) |\n+----------------+----------------+----------------+----------------+\n|                |                | DL: gNB-\\>UE   | DL:            |\n|                |                |                | (              |\n|                |                |                | IAB-DU/IAB-Don |\n|                |                |                | or)-\\>(IAB-MT) |\n|                |                |                | & UE           |\n+----------------+----------------+----------------+----------------+\n|                | 2              | DL: gNB-\\>UE   | DL: (IAB-MT)   |\n|                |                |                | -\\>(IAB        |\n|                |                |                | -DU/IAB-Donor) |\n|                |                |                | &              |",
+                "metadata": {
+                    "source": "docs2/mds/38809-g60.md"
+                }
+            }
+        },
+        {
+            "score": -1.6166119575500488,
+            "document": {
+                "page_content": "Direction: gNB-DU \u2192 gNB-CU\n\n  ----------------------------- ---------- ------- ----------------------- ----------------------- ------------- ----------------------\n  IE/Group Name                 Presence   Range   IE type and reference   Semantics description   Criticality   Assigned Criticality\n  Message Type                  M                  9.3.1.1                                         YES           reject\n  gNB-CU MBS F1AP ID            M                  9.3.1.219                                       YES           reject\n  gNB-DU MBS F1AP ID            M                  9.3.1.220                                       YES           reject\n  **Criticality Diagnostics**   O                  9.3.1.3                                         YES           ignore\n  ----------------------------- ---------- ------- ----------------------- ----------------------- ------------- ----------------------\n\n#### 9.2.13.5a BROADCAST CONTEXT RELEASE REQUEST",
+                "metadata": {
+                    "source": "docs2/mds/38473-h60.md"
+                }
+            }
+        },
+        {
+            "score": -1.6950831413269043,
+            "document": {
+                "page_content": "**gNB-CU UE F1AP ID:**\n\n> A gNB-CU UE F1AP ID shall be allocated so as to uniquely identify the\n> UE over the F1 interface within a gNB-CU. When a gNB-DU receives a\n> gNB-CU UE F1AP ID it shall store it for the duration of the\n> UE-associated logical F1-connection for this UE. The gNB-CU UE F1AP ID\n> shall be unique within the gNB-CU logical node.\n\n**gNB-DU UE F1AP ID:**\n\n> A gNB-DU UE F1AP ID shall be allocated so as to uniquely identify the\n> UE over the F1 interface within a gNB-DU. When a gNB-CU receives a\n> gNB-DU UE F1AP ID it shall store it for the duration of the\n> UE-associated logical F1-connection for this UE. The gNB-DU UE F1AP ID\n> shall be unique within the gNB-DU logical node.\n\n**gNB-CU-CP UE E1AP ID:**",
+                "metadata": {
+                    "source": "docs2/mds/38401-fa0.md"
+                }
+            }
+        },
+        {
+            "score": -1.8229222297668457,
+            "document": {
+                "page_content": "|                |                | DL:            | DL: gNB-\\>UE   |\n|                |                | (              |                |\n|                |                | IAB-DU/IAB-Don |                |\n|                |                | or)-\\>(IAB-MT) |                |\n|                |                | & UE           |                |\n+----------------+----------------+----------------+----------------+\n|                | **2**          | DL: (IAB-MT)   | DL: gNB-\\>UE   |\n|                |                | -\\>(IAB-       |                |\n|                |                | DU/IAB-Donor)& |                |\n|                |                |                |                |\n|                |                | DL:            |                |\n|                |                | (IAB-DU/IAB-Do |                |\n|                |                | nor)-\\>(IAB-MT |                |\n|                |                | & UE)          |                |",
+                "metadata": {
+                    "source": "docs2/mds/38809-g60.md"
+                }
+            }
+        },
+        {
+            "score": -1.988152027130127,
+            "document": {
+                "page_content": "This solution is based on the ECDH. The UE has an eSK and an ePK, and\nthe gNB has a SK~gNB~ and a PK~gNB~.\n\na\\) The gNB can provision the PK~gNB~ in the early stage, so the UE can\nget the PK~gNB~ of gNB. There are 2 methods to provision PK~gNB~ into\nthe UE: The PK~gNB~ can be provisioned into the UE at manufacture time,\nin USIM or in ME. Which means, it can be performed in\nimplementation-independed way;\n\n> Editor Note: It is FFS in the manufacturing time how the PK~gNB~ for\n> the target network/markets are known by the ME/USIM manufactures.\n\nb\\) After UE registered and performed authentication with the network,\nUE applies for the PK~gNB~ from the trusted Serving network.\n\nThe UE can send the ePK in the uplink message, for example, in Msg5, so\nthe gNB can get the ePK of UE.\n\nAfter both gNB and the UE get the ePK and the PK~gNB~, they can perform\nECDH to get a fresh shared key Ksig, which can be used to protect all\nthe unicast messages before the AS security activation.",
+                "metadata": {
+                    "source": "docs2/mds/33809-0n0.md"
+                }
+            }
+        },
+        {
+            "score": -2.0357518196105957,
+            "document": {
+                "page_content": "This solution is based on the ECDH. The UE has an eSK and an ePK, and\nthe gNB has a SK~gNB~ and a PK~gNB~.\n\na)  The gNB can provision the PK~gNB~ in the early stage, so the UE can\n    get the PK~gNB~ of gNB. There are 2 methods to provision PK~gNB~\n    into the UE: The PK~gNB~ can be provisioned into the UE at\n    manufacture time, in USIM or in ME. Which means, it can be performed\n    in implementation-independed way;\n\n> Editor Note: It is FFS in the manufacturing time how the PK~gNB~ for\n> the target network/markets are known by the ME/USIM manufactures.\n\nb)  After UE registered and performed authentication with the network,\n    UE applies for the PK~gNB~ from the trusted Serving network.\n\nThe UE can send the ePK in the uplink message, for example, in Msg5, so\nthe gNB can get the ePK of UE.\n\nAfter both gNB and the UE get the ePK and the PK~gNB~ , they can perform\nECDH to get a fresh shared key Ksig, which can be used to protect all\nthe unicast messages before the AS security activation.",
+                "metadata": {
+                    "source": "docs2/mds/33809-0b0.md"
+                }
+            }
+        },
+        {
+            "score": -2.081993579864502,
+            "document": {
+                "page_content": "This solution is based on the ECDH. The UE has an eSK and an ePK, and\nthe gNB has a SK~gNB~ and a PK~gNB~.\n\na\\) The gNB can provision the PK~gNB~ in the early stage, so the UE can\nget the PK~gNB~ of gNB. There are 2 methods to provision PK~gNB~ into\nthe UE: The PK~gNB~ can be provisioned into the UE at manufacture time,\nin USIM or in ME. Which means, it can be performed in\nimplementation-independent way;\n\nNOTE : It is not addressed in the present document in the manufacturing\ntime how the PK~gNB~ for the target network/markets are known by the\nME/USIM manufactures.\n\nb\\) After UE registered and performed authentication with the network,\nUE applies for the PK~gNB~ from the trusted Serving network.\n\nThe UE can send the ePK in the uplink message, for example, in Msg5, so\nthe gNB can get the ePK of UE.\n\nAfter both gNB and the UE get the ePK and the PK~gNB~, they can perform\nECDH to get a fresh shared key Ksig, which can be used to protect all\nthe unicast messages before the AS security activation.",
+                "metadata": {
+                    "source": "docs2/mds/33809-i10.md"
+                }
+            }
+        },
+        {
+            "score": -2.2107179164886475,
+            "document": {
+                "page_content": "If the *NeedForGapsInfoNR* IE is included in the *CU to DU RRC\nInformation* IE in the UE CONTEXT SETUP REQUEST message, the gNB-DU\nshall, if supported, use it as described in TS 38.331 \\[8\\]. If the\n*NeedForGapNCSG-InfoNR* IE is included in the *CU to DU RRC Information*\nIE in the UE CONTEXT SETUP REQUEST message, the gNB-DU shall, if\nsupported, use it as described in TS 38.331 \\[8\\]. If the\n*NeedForGapNCSG-InfoEUTRA* IE is included in the *CU to DU RRC\nInformation* IE in the UE CONTEXT SETUP REQUEST message, the gNB-DU\nshall, if supported, use it as described in TS 38.331 \\[8\\].",
+                "metadata": {
+                    "source": "docs2/mds/38473-h60.md"
+                }
+            }
+        },
+        {
+            "score": -2.211855411529541,
+            "document": {
+                "page_content": "| > UE    |         |         |         |         |         |         |\n| > F1AP  |         |         |         |         |         |         |\n| > ID    |         |         |         |         |         |         |\n+---------+---------+---------+---------+---------+---------+---------+\n| > \\     | O       |         | 9.3.1.5 |         | \\-      |         |\n| >\\>\\>\\> |         |         |         |         |         |         |\n| >       |         |         |         |         |         |         |\n|  gNB-DU |         |         |         |         |         |         |\n| > UE    |         |         |         |         |         |         |\n| > F1AP  |         |         |         |         |         |         |\n| > ID    |         |         |         |         |         |         |\n+---------+---------+---------+---------+---------+---------+---------+",
+                "metadata": {
+                    "source": "docs2/mds/38473-fh0.md"
+                }
+            }
+        },
+        {
+            "score": -2.211855411529541,
+            "document": {
+                "page_content": "| > UE    |         |         |         |         |         |         |\n| > F1AP  |         |         |         |         |         |         |\n| > ID    |         |         |         |         |         |         |\n+---------+---------+---------+---------+---------+---------+---------+\n| > \\     | O       |         | 9.3.1.5 |         | \\-      |         |\n| >\\>\\>\\> |         |         |         |         |         |         |\n| >       |         |         |         |         |         |         |\n|  gNB-DU |         |         |         |         |         |         |\n| > UE    |         |         |         |         |         |         |\n| > F1AP  |         |         |         |         |         |         |\n| > ID    |         |         |         |         |         |         |\n+---------+---------+---------+---------+---------+---------+---------+",
+                "metadata": {
+                    "source": "docs2/mds/38473-gf0.md"
+                }
+            }
+        },
+        {
+            "score": -2.211855411529541,
+            "document": {
+                "page_content": "| > UE    |         |         |         |         |         |         |\n| > F1AP  |         |         |         |         |         |         |\n| > ID    |         |         |         |         |         |         |\n+---------+---------+---------+---------+---------+---------+---------+\n| > \\     | O       |         | 9.3.1.5 |         | \\-      |         |\n| >\\>\\>\\> |         |         |         |         |         |         |\n| >       |         |         |         |         |         |         |\n|  gNB-DU |         |         |         |         |         |         |\n| > UE    |         |         |         |         |         |         |\n| > F1AP  |         |         |         |         |         |         |\n| > ID    |         |         |         |         |         |         |\n+---------+---------+---------+---------+---------+---------+---------+",
+                "metadata": {
+                    "source": "docs2/mds/38473-h60.md"
+                }
+            }
+        },
+        {
+            "score": -2.4247817993164062,
+            "document": {
+                "page_content": "|           |           |   |           | \\- when   |           |\n|           |           |   |           | UE/AMF    |           |\n|           |           |   |           | initiates |           |\n|           |           |   |           | MA PDU    |           |\n|           |           |   |           | session   |           |\n|           |           |   |           | release   |           |\n|           |           |   |           | over one  |           |\n|           |           |   |           | access;   |           |\n|           |           |   |           | or        |           |\n|           |           |   |           |           |           |\n|           |           |   |           | \\- when   |           |\n|           |           |   |           | UE        |           |\n|           |           |   |           | de        |           |\n|           |           |   |           | registers |           |\n|           |           |   |           | from one  |           |",
+                "metadata": {
+                    "source": "docs2/mds/29502-ha0.md"
+                }
+            }
+        },
+        {
+            "score": -2.5490612983703613,
+            "document": {
+                "page_content": "+-------+-------+-------+-------+-------+-------+-------+-------+\n| (N    |       |       |       |       |       |       |       |\n| G-RAN |       |       |       |       |       |       |       |\n| node) |       |       |       |       |       |       |       |\n| ng-   |       |       |       |       |       |       |       |\n| eNB/g |       |       |       |       |       |       |       |\n| NB-CU |       |       |       |       |       |       |       |\n| -CP/g |       |       |       |       |       |       |       |\n| NB-CU |       |       |       |       |       |       |       |\n| -UP/g |       |       |       |       |       |       |       |\n| NB-DU |       |       |       |       |       |       |       |\n| (     |       |       |       |       |       |       |       |\n| Manag |       |       |       |       |       |       |       |\n| ement |       |       |       |       |       |       |       |\n| Based |       |       |       |       |       |       |       |",
+                "metadata": {
+                    "source": "docs2/mds/32422-i00.md"
+                }
+            }
+        },
+        {
+            "score": -2.5490612983703613,
+            "document": {
+                "page_content": "+-------+-------+-------+-------+-------+-------+-------+-------+\n| (N    |       |       |       |       |       |       |       |\n| G-RAN |       |       |       |       |       |       |       |\n| node) |       |       |       |       |       |       |       |\n| ng-   |       |       |       |       |       |       |       |\n| eNB/g |       |       |       |       |       |       |       |\n| NB-CU |       |       |       |       |       |       |       |\n| -CP/g |       |       |       |       |       |       |       |\n| NB-CU |       |       |       |       |       |       |       |\n| -UP/g |       |       |       |       |       |       |       |\n| NB-DU |       |       |       |       |       |       |       |\n| (     |       |       |       |       |       |       |       |\n| Manag |       |       |       |       |       |       |       |\n| ement |       |       |       |       |       |       |       |\n| Based |       |       |       |       |       |       |       |",
+                "metadata": {
+                    "source": "docs2/mds/32422-ha0.md"
+                }
+            }
+        },
+        {
+            "score": -2.5490612983703613,
+            "document": {
+                "page_content": "+-------+-------+-------+-------+-------+-------+-------+-------+\n| (N    |       |       |       |       |       |       |       |\n| G-RAN |       |       |       |       |       |       |       |\n| node) |       |       |       |       |       |       |       |\n| ng-   |       |       |       |       |       |       |       |\n| eNB/g |       |       |       |       |       |       |       |\n| NB-CU |       |       |       |       |       |       |       |\n| -CP/g |       |       |       |       |       |       |       |\n| NB-CU |       |       |       |       |       |       |       |\n| -UP/g |       |       |       |       |       |       |       |\n| NB-DU |       |       |       |       |       |       |       |\n| (     |       |       |       |       |       |       |       |\n| Manag |       |       |       |       |       |       |       |\n| ement |       |       |       |       |       |       |       |\n| Based |       |       |       |       |       |       |       |",
+                "metadata": {
+                    "source": "docs2/mds/32422-f60_clean.md"
+                }
+            }
+        },
+        {
+            "score": -2.5490612983703613,
+            "document": {
+                "page_content": "+-------+-------+-------+-------+-------+-------+-------+-------+\n| (N    |       |       |       |       |       |       |       |\n| G-RAN |       |       |       |       |       |       |       |\n| node) |       |       |       |       |       |       |       |\n| ng-   |       |       |       |       |       |       |       |\n| eNB/g |       |       |       |       |       |       |       |\n| NB-CU |       |       |       |       |       |       |       |\n| -CP/g |       |       |       |       |       |       |       |\n| NB-CU |       |       |       |       |       |       |       |\n| -UP/g |       |       |       |       |       |       |       |\n| NB-DU |       |       |       |       |       |       |       |\n| (     |       |       |       |       |       |       |       |\n| Manag |       |       |       |       |       |       |       |\n| ement |       |       |       |       |       |       |       |\n| Based |       |       |       |       |       |       |       |",
+                "metadata": {
+                    "source": "docs2/mds/32422-gc0.md"
+                }
+            }
+        },
+        {
+            "score": -2.6631691455841064,
+            "document": {
+                "page_content": "|               |               |   |             | 4.2.2.2 of    |\n|               |               |   |             | 3GPP\u00a0TS\u00a0      |\n|               |               |   |             | 23.502\u00a0\\[3\\], |\n|               |               |   |             | if the old    |\n|               |               |   |             | AMF holds UE  |\n|               |               |   |             | context       |\n|               |               |   |             | established   |\n|               |               |   |             | via           |\n|               |               |   |             | N3IW          |\n|               |               |   |             | F/W-AGF/TNGF, |\n|               |               |   |             | the UE is in  |\n|               |               |   |             | CM-CONNECTED  |\n|               |               |   |             | state via     |\n|               |               |   |             | N3I           |\n|               |               |   |             | WF/W-AGF/TNGF |",
+                "metadata": {
+                    "source": "docs2/mds/29518-gf0.md"
+                }
+            }
+        },
+        {
+            "score": -3.0663223266601562,
+            "document": {
+                "page_content": "|         |         |         |         |         |       |       |\n| gNB     |         |         |         |         |       |       |\n| Config  |         |         |         |         |       |       |\n| =       |         |         |         |         |       |       |\n| (       |         |         |         |         |       |       |\n| 8,8,2,1 |         |         |         |         |       |       |\n| ,1;4,4) |         |         |         |         |       |       |\n|         |         |         |         |         |       |       |\n| UE      |         |         |         |         |       |       |\n| Config  |         |         |         |         |       |       |\n| =       |         |         |         |         |       |       |\n| (2,4    |         |         |         |         |       |       |\n| ,2,1,1; |         |         |         |         |       |       |\n| 1,2)    |         |         |         |         |       |       |\n+---------+---------+---------+---------+---------+-------+-------+",
+                "metadata": {
+                    "source": "docs2/mds/37910-h00.md"
+                }
+            }
+        },
+        {
+            "score": -3.0663223266601562,
+            "document": {
+                "page_content": "|         |         |         |         |         |       |       |\n| gNB     |         |         |         |         |       |       |\n| Config  |         |         |         |         |       |       |\n| =       |         |         |         |         |       |       |\n| (       |         |         |         |         |       |       |\n| 8,8,2,1 |         |         |         |         |       |       |\n| ,1;4,4) |         |         |         |         |       |       |\n|         |         |         |         |         |       |       |\n| UE      |         |         |         |         |       |       |\n| Config  |         |         |         |         |       |       |\n| =       |         |         |         |         |       |       |\n| (2,4    |         |         |         |         |       |       |\n| ,2,1,1; |         |         |         |         |       |       |\n| 1,2)    |         |         |         |         |       |       |\n+---------+---------+---------+---------+---------+-------+-------+",
+                "metadata": {
+                    "source": "docs2/mds/37910-g10.md"
+                }
+            }
+        },
+        {
+            "score": -3.1683638095855713,
+            "document": {
+                "page_content": "|                      |                      | the UE (for Alt 2)   |\n|                      |                      |                      |\n|                      |                      | \\- Decoding the MG   |\n|                      |                      | request by the gNB   |\n|                      |                      | (for Alt 1 & 2)      |\n|                      |                      |                      |\n|                      |                      | \\- Receiving the MG  |\n|                      |                      | configuration and    |\n|                      |                      | apply the            |\n|                      |                      | configuration. (for  |\n|                      |                      | Alt 1 & 2)           |\n|                      |                      |                      |\n|                      |                      | \\- UE calculating    |\n|                      |                      | location (for Alt 1  |",
+                "metadata": {
+                    "source": "docs2/mds/38857-h00.md"
+                }
+            }
+        },
+        {
+            "score": -3.2374281883239746,
+            "document": {
+                "page_content": "The following step only gets executed in case of *ALTERNATIVE 2*:\n\na\\) AMF retrieves from the PCF the PDU session parameters associated\nwith the requested Relay Service Code (to be returned to the\nUE-to-Network relay).\n\n**Step 6:** In case of ***ALTERNATIVE 1:*** The UE-to-Network relay\\'s\nAMF adds the decrypted Relay Service Code and the encrypted and\nintegrity protected new Relay Service Code alias and User Info ID\nreceived from the PCF for the Remote UE (as received in step 5a) and, if\nreceived from the Remote UE\\'s AMF, a fresh 5G-GUTI to the NAS Relay\nAuthorization Response/Key Response message to be sent back to the\nUE-to-Network Relay",
+                "metadata": {
+                    "source": "docs2/mds/33847-h10.md"
+                }
+            }
+        },
+        {
+            "score": -4.028614044189453,
+            "document": {
+                "page_content": "+--------------+----------+-----------+--------------+--------------+\n| ***gNB-ID-Le | UE       | CY        | No           | No           |\n| ngthReportin |          |           |              |              |\n| g-NPN-r17*** |          |           |              |              |\n|              |          |           |              |              |\n| Indicates    |          |           |              |              |\n| whether the  |          |           |              |              |\n| UE supports  |          |           |              |              |\n| acquisition  |          |           |              |              |\n| of           |          |           |              |              |\n| NPN-relevant |          |           |              |              |\n| gNB ID       |          |           |              |              |\n| length from  |          |           |              |              |\n| a            |          |           |              |              |",
+                "metadata": {
+                    "source": "docs2/mds/38306-h60.md"
+                }
+            }
+        },
+        {
+            "score": -5.194430828094482,
+            "document": {
+                "page_content": "|           |           |   |           | holds UE  |           |\n|           |           |   |           | context   |           |\n|           |           |   |           | es        |           |\n|           |           |   |           | tablished |           |\n|           |           |   |           | via       |           |\n|           |           |   |           | N3IWF/W   |           |\n|           |           |   |           | -AGF/TNGF |           |\n|           |           |   |           | and the   |           |\n|           |           |   |           | UE is in  |           |\n|           |           |   |           | CM-       |           |\n|           |           |   |           | CONNECTED |           |\n|           |           |   |           | state via |           |\n|           |           |   |           | N3IWF/W   |           |\n|           |           |   |           | -AGF/TNGF |           |\n|           |           |   |           | and if    |           |",
+                "metadata": {
+                    "source": "docs2/mds/29518-i30.md"
+                }
+            }
+        },
+        {
+            "score": -6.3817949295043945,
+            "document": {
+                "page_content": "+----------------------------------+----------------------------------+\n| NOTE\u00a01: If the UE supports       |                                  |\n| multiple CC Combinations in the  |                                  |\n| EN-DC Configuration with the     |                                  |\n| same N~RB\\_agg~, only the        |                                  |\n| combination with the highest     |                                  |\n| N~RB\\_SCG~ is tested for Lowest  |                                  |\n| N~RB\\_agg~ and Highest           |                                  |\n| N~RB\\_agg~, respectively.        |                                  |\n+----------------------------------+----------------------------------+",
+                "metadata": {
+                    "source": "docs2/mds/38521-3-i00.md"
+                }
+            }
+        },
+        {
+            "score": -6.3817949295043945,
+            "document": {
+                "page_content": "+----------------------------------+----------------------------------+\n| NOTE\u00a01: If the UE supports       |                                  |\n| multiple CC Combinations in the  |                                  |\n| EN-DC Configuration with the     |                                  |\n| same N~RB\\_agg~, only the        |                                  |\n| combination with the highest     |                                  |\n| N~RB\\_SCG~ is tested for Lowest  |                                  |\n| N~RB\\_agg~ and Highest           |                                  |\n| N~RB\\_agg~, respectively.        |                                  |\n+----------------------------------+----------------------------------+",
+                "metadata": {
+                    "source": "docs2/mds/38521-3-ha0.md"
+                }
+            }
+        },
+        {
+            "score": -6.994372367858887,
+            "document": {
+                "page_content": "|             |             |             |             | to UE and   |\n|             | **USIM**:   |             |             | UDM only.   |\n|             | USIM        |             |             |             |\n+-------------+-------------+-------------+-------------+-------------+",
+                "metadata": {
+                    "source": "docs2/mds/33846-h00.md"
+                }
+            }
+        }
+    ]
+}

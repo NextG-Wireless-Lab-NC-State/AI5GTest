@@ -1,0 +1,1008 @@
+{
+    "title": "Inter gNB-DU Mobility for 5G NSA and SA",
+    "prompt": "Give the Inter-gNB-DU Mobility for intra-NR procedure between the UE, gNB-CU, and gNB-DU",
+    "final_prompt": "\nYou are an O-RAN assistant for question-answering tasks. Use the following pieces of retrieved context to answer the question in as much detail as possible. These are the relevant documents from the official O-RAN Specifications:\n\n18\\. The gNB-CU sends the INITIAL CONTEXT SETUP RESPONSE message to the\nAMF.\n\n8.2 Intra-gNB-CU Mobility\n-------------------------\n\n### 8.2.1 Intra-NR Mobility\n\n#### 8.2.1.1 Inter-gNB-DU Mobility\n\nThis procedure is used for the case when the UE moves from one gNB-DU to\nanother gNB-DU within the same gNB-CU during NR operation. Figure\n8.2.1.1-1 shows the inter-gNB-DU mobility procedure for intra-NR.\n\nFigure 8.2.1.1-1: Inter-gNB-DU Mobility for intra-NR\n\n1\\. The UE sends a *MeasurementReport* message to the source gNB-DU.\n\n2\\. The source gNB-DU sends an UL RRC MESSAGE TRANSFER message to the\ngNB-CU to convey the received *MeasurementReport* message.\n\n> 2a. The gNB-CU may send an UE CONTEXT MODIFICATION REQUEST message to\n> the source gNB-DU to query the latest configuration.\n\n2b. The source gNB-DU responds with an UE CONTEXT MODIFICATION RESPONSE\nmessage that includes full configuration information.\n\nDocument: \n\n13\\. The gNB-DU encapsulates the RRC message in the UL RRC MESSAGE\nTRANSFER message and sends it to the gNB-CU.\n\n14\\. The gNB-CU generates the *RRCReconfiguration* message and\nencapsulates it in the DL RRC MESSAGE TRANSFER message.\n\n15\\. The gNB-DU sends *RRCReconfiguration* message to the UE.\n\n16\\. The UE sends *RRCReconfigurationComplete* message to the gNB-DU.\n\n17\\. The gNB-DU encapsulates the RRC message in the UL RRC MESSAGE\nTRANSFER message and send it to the gNB-CU.\n\n18\\. The gNB-CU sends the INITIAL CONTEXT SETUP RESPONSE message to the\nAMF.\n\n8.2 Intra-gNB-CU Mobility\n-------------------------\n\n### 8.2.1 Intra-NR Mobility\n\n#### 8.2.1.1 Inter-gNB-DU Mobility\n\nThis procedure is used for the case when the UE moves from one gNB-DU to\nanother gNB-DU within the same gNB-CU during NR operation. Figure\n8.2.1.1-1 shows the inter-gNB-DU mobility procedure for intra-NR.\n\nFigure 8.2.1.1-1: Inter-gNB-DU Mobility for intra-NR\n\n1\\. The UE sends a *MeasurementReport* message to the source gNB-DU.\n\nDocument: \n\n6.5.2\tIntra gNB-DU, Inter Cell Handover\nThe purpose of the procedure is to provide UE connected mode mobility between cells of the same gNB-DU during NR operation.\nIn alternative 1, the gNB-CU includes the Transmission Action Indicator in UE Context Modification Request (Step 3) and includes the RRCReconfiguration in DL RRC Message Transfer (Step 5) to the gNB-DU.\nIn alternative 2, the gNB-CU includes Transmission Action Indicator and RRCReconfiguration in UE Context Modification Request (Step 5) to the gNB-DU and the gNB-DU sends UE Context Modification Response in Step 7, in response to Step 5, to the gNB-CU.\nThe following parameter condition is applied for this procedure.\n\n6.5.2.1\tIntra gNB-DU, Inter Cell Handover message flow, Alternative 1\n\nFigure 6.5.2.1-1: Intra gNB-DU, Inter Cell Handover according to [7].\nNOTE:\tIt is up to gNB-CU implementation whether to start sending DL User Data to gNB-DU before or after reception of the Downlink Data Delivery Status.\n6.5.2.2\tF1-C IE handling\n\nDocument: \n\n6.5.2\tIntra gNB-DU, Inter Cell Handover\nThe purpose of the procedure is to provide UE connected mode mobility between cells of the same gNB-DU during NR operation.\nIn alternative 1, the gNB-CU includes the Transmission Action Indicator in UE Context Modification Request (Step 3) and includes the RRCReconfiguration in DL RRC Message Transfer (Step 5) to the gNB-DU.\nIn alternative 2, the gNB-CU includes Transmission Action Indicator and RRCReconfiguration in UE Context Modification Request (Step 5) to the gNB-DU and the gNB-DU sends UE Context Modification Response in Step 7, in response to Step 5, to the gNB-CU.\nThe following parameter condition is applied for this procedure.\n\n6.5.2.1\tIntra gNB-DU, Inter Cell Handover message flow, Alternative 1\n\nFigure 6.5.2.1-1: Intra gNB-DU, Inter Cell Handover according to [7].\nNOTE:\tIt is up to gNB-CU implementation whether to start sending DL User Data to gNB-DU before or after reception of the Downlink Data Delivery Status\n6.5.2.2\tF1-C IE handling\n\nDocument: \n\n#### 8.2.1.3 Inter-gNB-DU Conditional Handover or Conditional PSCell Change\n\nThis procedure is used for the case when the UE moves from one gNB-DU to\nanother gNB-DU within the same gNB-CU during NR operation for\nconditional handover or conditional PSCell change. Figure 8.2.1.3-1\nshows the inter-gNB-DU conditional mobility procedure for intra-NR.\n\nFigure 8.2.1.3-1: Inter-gNB-DU Conditional Handover or Conditional\nPSCell Change for intra-NR\n\n1-2. The steps 1-2 are as defined in clause 8.2.1.1.\n\n3\\. The gNB-CU sends an UE CONTEXT SETUP REQUEST message to the\ncandidate gNB-DU to create an UE context and setup one or more data\nbearers. The UE CONTEXT SETUP REQUEST message is sent for each candidate\ncell and includes a HandoverPreparationInformation (conditional\nhandover) or a CG-ConfigInfo (conditional PSCell change).\n\nDocument: \n\n#### 8.2.1.2 Intra-gNB-DU handover\n\nThis procedure is used for the case that the UE moves from one cell to\nanother cell within the same gNB-DU or for the case that intra-cell\nhandover is performed during NR operation, and supported by the UE\nContext Modification (gNB-CU initiated) procedure as specified in TS\n38.473 \\[4\\]. When the intra-gNB-DU handover is performed (either\ninter-cell or intra-cell), the gNB-CU provides new UL GTP TEID to the\ngNB-DU and the gNB-DU provides new DL GTP TEID to the gNB-CU. The gNB-DU\nshall continue sending UL PDCP PDUs to the gNB-CU using the previous UL\nGTP TEID until it re-establishes the RLC, and after then start sending\nusing the new UL GTP TEID. The gNB-CU shall continue sending DL PDCP\nPDUs to the gNB-DU using the previous DL GTP TEID until it performs PDCP\nre-establishment or PDCP data recovery, and after then start sending\nusing the new DL GTP TEID.\n\n### 8.2.2 EN-DC Mobility\n\n#### 8.2.2.1 Inter-gNB-DU Mobility using MCG SRB\n\nDocument: \n\n16\\. The UE sends *RRCReconfigurationComplete* message to the gNB-DU.\n\n17\\. The gNB-DU encapsulates the RRC message in the UL RRC MESSAGE\nTRANSFER message and send it to the gNB-CU.\n\n18\\. The gNB-CU sends the INITIAL CONTEXT SETUP RESPONSE message to the\nAMF.\n\n8.2 Intra-gNB-CU Mobility\n-------------------------\n\n### 8.2.1 Intra-NR Mobility\n\n#### 8.2.1.1 Inter-gNB-DU Mobility\n\nThis procedure is used for the case when the UE moves from one gNB-DU to\nanother gNB-DU within the same gNB-CU during NR operation. Figure\n8.2.1.1-1 shows the inter-gNB-DU mobility procedure for intra-NR.\n\nFigure 8.2.1.1-1: Inter-gNB-DU Mobility for intra-NR\n\n1\\. The UE sends a *MeasurementReport* message to the source gNB-DU.\n\n2\\. The source gNB-DU sends an UL RRC MESSAGE TRANSFER message to the\ngNB-CU to convey the received *MeasurementReport* message.\n\n> 2a. The gNB-CU may send an UE CONTEXT MODIFICATION REQUEST message to\n> the source gNB-DU to query the latest configuration.\n\nDocument: \n\nFigure 8.2.1.1-1: Inter-gNB-DU Mobility for intra-NR\n\n1\\. The UE sends a *MeasurementReport* message to the source gNB-DU.\n\n2\\. The source gNB-DU sends an UL RRC MESSAGE TRANSFER message to the\ngNB-CU to convey the received *MeasurementReport* message.\n\n> 2a. The gNB-CU may send an UE CONTEXT MODIFICATION REQUEST message to\n> the source gNB-DU to query the latest configuration.\n\n2b. The source gNB-DU responds with an UE CONTEXT MODIFICATION RESPONSE\nmessage that includes full configuration information.\n\n3\\. The gNB-CU sends an UE CONTEXT SETUP REQUEST message to the target\ngNB-DU to create an UE context and setup one or more data bearers. The\nUE CONTEXT SETUP REQUEST message includes a\nHandoverPreparationInformation. In case of NG-RAN sharing, the gNB-CU\nincludes the serving PLMN ID (for SNPNs the serving SNPN ID).\n\n4\\. The target gNB-DU responds to the gNB-CU with an UE CONTEXT SETUP\nRESPONSE message.\n\nDocument: \n\n16\\. The source gNB-DU releases the UE context and responds the gNB-CU\nwith an UE CONTEXT RELEASE COMPLETE message.\n\n#### 8.2.2.2 Inter-gNB-DU Mobility using SCG SRB (SRB3)\n\nThis procedure is used for the case the UE moves from one gNB-DU to\nanother gNB-DU when SCG SRB (SRB3) is available during EN-DC operation.\nThe procedure is the same as inter-gNB-DU Mobility for intra-NR as\ndefined in clause\u00a08.2.1.1 but the UE CONTEXT SETUP REQUEST message\nincludes a CG-ConfigInfo.\n\n#### 8.2.2.3 Inter-gNB-DU Conditional PSCell Change using MCG SRB without MN negotiation\n\nThis procedure is used for the case where the UE moves from one gNB-DU\nto another gNB-DU within the same gNB-CU when only MCG SRB is available\nand the MN's configuration is not changed during EN-DC operation for\nconditional PSCell change. Figure 8.2.2.3-1 shows the inter-gNB-DU\nconditional PSCell change procedure using MCG SRB in EN-DC.\n\nFigure 8.2.2.3-1: Inter-gNB-DU Conditional PSCell Change using MCG SRB\nwithout MN negotiation in EN-DC\n\nDocument: \n\n#### 8.2.1.2 Intra-gNB-DU handover\n\nThis procedure is used for the case that the UE moves from one cell to\nanother cell within the same gNB-DU or for the case that intra-cell\nhandover is performed during NR operation, and supported by the UE\nContext Modification (gNB-CU initiated) procedure as specified in TS\n38.473 \\[4\\]. When the intra-gNB-DU handover is performed (either\ninter-cell or intra-cell), the gNB-CU provides new UL GTP TEID to the\ngNB-DU and the gNB-DU provides new DL GTP TEID to the gNB-CU. The gNB-DU\nshall continue sending UL PDCP PDUs to the gNB-CU using the previous UL\nGTP TEID until it re-establishes the RLC, and after then start sending\nusing the new UL GTP TEID. The gNB-CU shall continue sending DL PDCP\nPDUs to the gNB-DU using the previous DL GTP TEID until it performs PDCP\nre-establishment or PDCP data recovery, and after then start sending\nusing the new DL GTP TEID.\n\n#### 8.2.1.3 Inter-gNB-DU Conditional Handover or Conditional PSCell Change\n\nDocument: \n\nNOTE: The step 13 may happen before step 12, as soon as the gNB-CU knows\nwhich cell the UE has successfully accessed.\n\nNOTE: The gNB-CU may initiate UE Context Release procedure toward the\nother signalling connections or other candidate target gNB-DUs, if any,\nto cancel conditional handover or conditional PSCell change for the UE.\n\n14\\. The source gNB-DU responds to the gNB-CU with the UE CONTEXT\nMODIFICATION RESPONSE message.\n\n> 15 -16. The steps 15-16 are as defined in steps 11-12 in clause\n> 8.2.1.1.\n\n### 8.2.2 EN-DC Mobility\n\n#### 8.2.2.1 Inter-gNB-DU Mobility using MCG SRB\n\nThis procedure is used for the case the UE moves from one gNB-DU to\nanother gNB-DU within the same gNB-CU when only MCG SRB is available\nduring EN-DC operation. Figure 8.2.2.1-1 shows the inter-gNB-DU mobility\nprocedure using MCG SRB in EN-DC.\n\nFigure 8.2.2.1-1: Inter-gNB-DU Mobility using MCG SRB in EN-DC\n\nDocument: \n\n### 8.2.2 EN-DC Mobility\n\n#### 8.2.2.1 Inter-gNB-DU Mobility using MCG SRB\n\nThis procedure is used for the case the UE moves from one gNB-DU to\nanother gNB-DU within the same gNB-CU when only MCG SRB is available\nduring EN-DC operation. Figure 8.2.2.1-1 shows the inter-gNB-DU mobility\nprocedure using MCG SRB in EN-DC.\n\nFigure 8.2.2.1-1: Inter-gNB-DU Mobility using MCG SRB in EN-DC\n\nDocument: \n\nFigure 6.4.1.5-1: Inter gNB Handover message flow for Xn according to [8]\nNote:\tNG messages replacing the Xn messages in 6.4.1.1 and 6.4.1.3 are presented with same numbers in steps 1, 2, and 4.\n6.4.1.6\tF1-C IE handling\nSee section 6.4.1.4 .\n6.5\tIntra gNB-Handover\n6.5.1\tIntra gNB-DU, Intra Cell Handover\nThe purpose of the procedure is to provide Intra Cell HO e.g., in case of Security Key Change, DRBid change (PDCP Count wrap around) or Full Reconfiguration (PDCP Count wrap around) during NR operation.\nIn alternative 1, the gNB-CU sends the Transmission Action Indicator in UE Context Modification Request (Step 1) and the RRCReconfiguration in DL RRC Message Transfer (Step 3) to the gNB-DU.\nIn alternative 2, the gNB-CU sends the Transmission Action Indicator and RRCReconfiguration in UE Context Modification Request (Step 3) to the gNB-CU and the gNB-DU sends UE Context Modification Response in Step 5, in response to Step 3, to the gNB-CU.\nThe following parameter condition is applied for this procedure.\n\nDocument: \n\nFigure 6.4.1.5-1: Inter gNB Handover message flow for Xn according to [8]\nNote:\tNG messages replacing the Xn messages in 6.4.1.1 and 6.4.1.3 are presented with same numbers in steps 1, 2, and 4.\n6.4.1.6\tF1-C IE handling\nSee section 6.4.1.4 .\n6.5\tIntra gNB-Handover\n6.5.1\tIntra gNB-DU, Intra Cell Handover\nThe purpose of the procedure is to provide Intra Cell HO e.g., in case of Security Key Change, DRBid change (PDCP Count wrap around) or Full Reconfiguration (PDCP Count wrap around) during NR operation.\nIn alternative 1, the gNB-CU sends the Transmission Action Indicator in UE Context Modification Request (Step 1) and the RRCReconfiguration in DL RRC Message Transfer (Step 3) to the gNB-DU.\nIn alternative 2, the gNB-CU sends the Transmission Action Indicator and RRCReconfiguration in UE Context Modification Request (Step 3) to the gNB-DU and the gNB-DU sends UE Context Modification Response in Step 5, in response to Step 3, to the gNB-CU.\nThe following parameter condition is applied for this procedure.\n\nDocument: \n\n|                  | duplication avoidance at handover can be         |\n|                  | guaranteed between target gNB and source gNB.*   |\n|                  |                                                  |\n|                  | *2) Inter-RAT handover: Intra 5GC inter RAT      |\n|                  | mobility is supported between NR and E-UTRA.     |\n|                  | Inter RAT measurements in NR are limited to      |\n|                  | E-UTRA and the source RAT should be able to      |\n|                  | support and configure Target RAT measurement and |\n|                  | reporting. The in-sequence and lossless handover |\n|                  | is supported for the handover between gNB and    |\n|                  | ng-eNB. Both Xn and NG based inter-RAT handover  |\n|                  | between NG-RAN nodes is supported. Whether the   |\n|                  | handover is over Xn or CN is transparent to the  |\n|                  | UE. The target RAT receives the UE NG-C context  |\n\n\nThe current input from the user is mentioned below:\nGive the Inter-gNB-DU Mobility for intra-NR procedure between the UE, gNB-CU, and gNB-DU\n\nIt can happen that some documents in the provided context have incomplete information and other documets complete that.\nIf you see some overlap in some steps combine that to obtain the final response.\nTry to generate a detailed response and clearly mention the response in a step by step manner.\nOnly mention the steps and no other information.\nThe steps should be numbered.\n",
+    "context": "18\\. The gNB-CU sends the INITIAL CONTEXT SETUP RESPONSE message to the\nAMF.\n\n8.2 Intra-gNB-CU Mobility\n-------------------------\n\n### 8.2.1 Intra-NR Mobility\n\n#### 8.2.1.1 Inter-gNB-DU Mobility\n\nThis procedure is used for the case when the UE moves from one gNB-DU to\nanother gNB-DU within the same gNB-CU during NR operation. Figure\n8.2.1.1-1 shows the inter-gNB-DU mobility procedure for intra-NR.\n\nFigure 8.2.1.1-1: Inter-gNB-DU Mobility for intra-NR\n\n1\\. The UE sends a *MeasurementReport* message to the source gNB-DU.\n\n2\\. The source gNB-DU sends an UL RRC MESSAGE TRANSFER message to the\ngNB-CU to convey the received *MeasurementReport* message.\n\n> 2a. The gNB-CU may send an UE CONTEXT MODIFICATION REQUEST message to\n> the source gNB-DU to query the latest configuration.\n\n2b. The source gNB-DU responds with an UE CONTEXT MODIFICATION RESPONSE\nmessage that includes full configuration information.\n\nDocument: \n\n13\\. The gNB-DU encapsulates the RRC message in the UL RRC MESSAGE\nTRANSFER message and sends it to the gNB-CU.\n\n14\\. The gNB-CU generates the *RRCReconfiguration* message and\nencapsulates it in the DL RRC MESSAGE TRANSFER message.\n\n15\\. The gNB-DU sends *RRCReconfiguration* message to the UE.\n\n16\\. The UE sends *RRCReconfigurationComplete* message to the gNB-DU.\n\n17\\. The gNB-DU encapsulates the RRC message in the UL RRC MESSAGE\nTRANSFER message and send it to the gNB-CU.\n\n18\\. The gNB-CU sends the INITIAL CONTEXT SETUP RESPONSE message to the\nAMF.\n\n8.2 Intra-gNB-CU Mobility\n-------------------------\n\n### 8.2.1 Intra-NR Mobility\n\n#### 8.2.1.1 Inter-gNB-DU Mobility\n\nThis procedure is used for the case when the UE moves from one gNB-DU to\nanother gNB-DU within the same gNB-CU during NR operation. Figure\n8.2.1.1-1 shows the inter-gNB-DU mobility procedure for intra-NR.\n\nFigure 8.2.1.1-1: Inter-gNB-DU Mobility for intra-NR\n\n1\\. The UE sends a *MeasurementReport* message to the source gNB-DU.\n\nDocument: \n\n6.5.2\tIntra gNB-DU, Inter Cell Handover\nThe purpose of the procedure is to provide UE connected mode mobility between cells of the same gNB-DU during NR operation.\nIn alternative 1, the gNB-CU includes the Transmission Action Indicator in UE Context Modification Request (Step 3) and includes the RRCReconfiguration in DL RRC Message Transfer (Step 5) to the gNB-DU.\nIn alternative 2, the gNB-CU includes Transmission Action Indicator and RRCReconfiguration in UE Context Modification Request (Step 5) to the gNB-DU and the gNB-DU sends UE Context Modification Response in Step 7, in response to Step 5, to the gNB-CU.\nThe following parameter condition is applied for this procedure.\n\n6.5.2.1\tIntra gNB-DU, Inter Cell Handover message flow, Alternative 1\n\nFigure 6.5.2.1-1: Intra gNB-DU, Inter Cell Handover according to [7].\nNOTE:\tIt is up to gNB-CU implementation whether to start sending DL User Data to gNB-DU before or after reception of the Downlink Data Delivery Status.\n6.5.2.2\tF1-C IE handling\n\nDocument: \n\n6.5.2\tIntra gNB-DU, Inter Cell Handover\nThe purpose of the procedure is to provide UE connected mode mobility between cells of the same gNB-DU during NR operation.\nIn alternative 1, the gNB-CU includes the Transmission Action Indicator in UE Context Modification Request (Step 3) and includes the RRCReconfiguration in DL RRC Message Transfer (Step 5) to the gNB-DU.\nIn alternative 2, the gNB-CU includes Transmission Action Indicator and RRCReconfiguration in UE Context Modification Request (Step 5) to the gNB-DU and the gNB-DU sends UE Context Modification Response in Step 7, in response to Step 5, to the gNB-CU.\nThe following parameter condition is applied for this procedure.\n\n6.5.2.1\tIntra gNB-DU, Inter Cell Handover message flow, Alternative 1\n\nFigure 6.5.2.1-1: Intra gNB-DU, Inter Cell Handover according to [7].\nNOTE:\tIt is up to gNB-CU implementation whether to start sending DL User Data to gNB-DU before or after reception of the Downlink Data Delivery Status\n6.5.2.2\tF1-C IE handling\n\nDocument: \n\n#### 8.2.1.3 Inter-gNB-DU Conditional Handover or Conditional PSCell Change\n\nThis procedure is used for the case when the UE moves from one gNB-DU to\nanother gNB-DU within the same gNB-CU during NR operation for\nconditional handover or conditional PSCell change. Figure 8.2.1.3-1\nshows the inter-gNB-DU conditional mobility procedure for intra-NR.\n\nFigure 8.2.1.3-1: Inter-gNB-DU Conditional Handover or Conditional\nPSCell Change for intra-NR\n\n1-2. The steps 1-2 are as defined in clause 8.2.1.1.\n\n3\\. The gNB-CU sends an UE CONTEXT SETUP REQUEST message to the\ncandidate gNB-DU to create an UE context and setup one or more data\nbearers. The UE CONTEXT SETUP REQUEST message is sent for each candidate\ncell and includes a HandoverPreparationInformation (conditional\nhandover) or a CG-ConfigInfo (conditional PSCell change).\n\nDocument: \n\n#### 8.2.1.2 Intra-gNB-DU handover\n\nThis procedure is used for the case that the UE moves from one cell to\nanother cell within the same gNB-DU or for the case that intra-cell\nhandover is performed during NR operation, and supported by the UE\nContext Modification (gNB-CU initiated) procedure as specified in TS\n38.473 \\[4\\]. When the intra-gNB-DU handover is performed (either\ninter-cell or intra-cell), the gNB-CU provides new UL GTP TEID to the\ngNB-DU and the gNB-DU provides new DL GTP TEID to the gNB-CU. The gNB-DU\nshall continue sending UL PDCP PDUs to the gNB-CU using the previous UL\nGTP TEID until it re-establishes the RLC, and after then start sending\nusing the new UL GTP TEID. The gNB-CU shall continue sending DL PDCP\nPDUs to the gNB-DU using the previous DL GTP TEID until it performs PDCP\nre-establishment or PDCP data recovery, and after then start sending\nusing the new DL GTP TEID.\n\n### 8.2.2 EN-DC Mobility\n\n#### 8.2.2.1 Inter-gNB-DU Mobility using MCG SRB\n\nDocument: \n\n16\\. The UE sends *RRCReconfigurationComplete* message to the gNB-DU.\n\n17\\. The gNB-DU encapsulates the RRC message in the UL RRC MESSAGE\nTRANSFER message and send it to the gNB-CU.\n\n18\\. The gNB-CU sends the INITIAL CONTEXT SETUP RESPONSE message to the\nAMF.\n\n8.2 Intra-gNB-CU Mobility\n-------------------------\n\n### 8.2.1 Intra-NR Mobility\n\n#### 8.2.1.1 Inter-gNB-DU Mobility\n\nThis procedure is used for the case when the UE moves from one gNB-DU to\nanother gNB-DU within the same gNB-CU during NR operation. Figure\n8.2.1.1-1 shows the inter-gNB-DU mobility procedure for intra-NR.\n\nFigure 8.2.1.1-1: Inter-gNB-DU Mobility for intra-NR\n\n1\\. The UE sends a *MeasurementReport* message to the source gNB-DU.\n\n2\\. The source gNB-DU sends an UL RRC MESSAGE TRANSFER message to the\ngNB-CU to convey the received *MeasurementReport* message.\n\n> 2a. The gNB-CU may send an UE CONTEXT MODIFICATION REQUEST message to\n> the source gNB-DU to query the latest configuration.\n\nDocument: \n\nFigure 8.2.1.1-1: Inter-gNB-DU Mobility for intra-NR\n\n1\\. The UE sends a *MeasurementReport* message to the source gNB-DU.\n\n2\\. The source gNB-DU sends an UL RRC MESSAGE TRANSFER message to the\ngNB-CU to convey the received *MeasurementReport* message.\n\n> 2a. The gNB-CU may send an UE CONTEXT MODIFICATION REQUEST message to\n> the source gNB-DU to query the latest configuration.\n\n2b. The source gNB-DU responds with an UE CONTEXT MODIFICATION RESPONSE\nmessage that includes full configuration information.\n\n3\\. The gNB-CU sends an UE CONTEXT SETUP REQUEST message to the target\ngNB-DU to create an UE context and setup one or more data bearers. The\nUE CONTEXT SETUP REQUEST message includes a\nHandoverPreparationInformation. In case of NG-RAN sharing, the gNB-CU\nincludes the serving PLMN ID (for SNPNs the serving SNPN ID).\n\n4\\. The target gNB-DU responds to the gNB-CU with an UE CONTEXT SETUP\nRESPONSE message.\n\nDocument: \n\n16\\. The source gNB-DU releases the UE context and responds the gNB-CU\nwith an UE CONTEXT RELEASE COMPLETE message.\n\n#### 8.2.2.2 Inter-gNB-DU Mobility using SCG SRB (SRB3)\n\nThis procedure is used for the case the UE moves from one gNB-DU to\nanother gNB-DU when SCG SRB (SRB3) is available during EN-DC operation.\nThe procedure is the same as inter-gNB-DU Mobility for intra-NR as\ndefined in clause\u00a08.2.1.1 but the UE CONTEXT SETUP REQUEST message\nincludes a CG-ConfigInfo.\n\n#### 8.2.2.3 Inter-gNB-DU Conditional PSCell Change using MCG SRB without MN negotiation\n\nThis procedure is used for the case where the UE moves from one gNB-DU\nto another gNB-DU within the same gNB-CU when only MCG SRB is available\nand the MN's configuration is not changed during EN-DC operation for\nconditional PSCell change. Figure 8.2.2.3-1 shows the inter-gNB-DU\nconditional PSCell change procedure using MCG SRB in EN-DC.\n\nFigure 8.2.2.3-1: Inter-gNB-DU Conditional PSCell Change using MCG SRB\nwithout MN negotiation in EN-DC\n\nDocument: \n\n#### 8.2.1.2 Intra-gNB-DU handover\n\nThis procedure is used for the case that the UE moves from one cell to\nanother cell within the same gNB-DU or for the case that intra-cell\nhandover is performed during NR operation, and supported by the UE\nContext Modification (gNB-CU initiated) procedure as specified in TS\n38.473 \\[4\\]. When the intra-gNB-DU handover is performed (either\ninter-cell or intra-cell), the gNB-CU provides new UL GTP TEID to the\ngNB-DU and the gNB-DU provides new DL GTP TEID to the gNB-CU. The gNB-DU\nshall continue sending UL PDCP PDUs to the gNB-CU using the previous UL\nGTP TEID until it re-establishes the RLC, and after then start sending\nusing the new UL GTP TEID. The gNB-CU shall continue sending DL PDCP\nPDUs to the gNB-DU using the previous DL GTP TEID until it performs PDCP\nre-establishment or PDCP data recovery, and after then start sending\nusing the new DL GTP TEID.\n\n#### 8.2.1.3 Inter-gNB-DU Conditional Handover or Conditional PSCell Change\n\nDocument: \n\nNOTE: The step 13 may happen before step 12, as soon as the gNB-CU knows\nwhich cell the UE has successfully accessed.\n\nNOTE: The gNB-CU may initiate UE Context Release procedure toward the\nother signalling connections or other candidate target gNB-DUs, if any,\nto cancel conditional handover or conditional PSCell change for the UE.\n\n14\\. The source gNB-DU responds to the gNB-CU with the UE CONTEXT\nMODIFICATION RESPONSE message.\n\n> 15 -16. The steps 15-16 are as defined in steps 11-12 in clause\n> 8.2.1.1.\n\n### 8.2.2 EN-DC Mobility\n\n#### 8.2.2.1 Inter-gNB-DU Mobility using MCG SRB\n\nThis procedure is used for the case the UE moves from one gNB-DU to\nanother gNB-DU within the same gNB-CU when only MCG SRB is available\nduring EN-DC operation. Figure 8.2.2.1-1 shows the inter-gNB-DU mobility\nprocedure using MCG SRB in EN-DC.\n\nFigure 8.2.2.1-1: Inter-gNB-DU Mobility using MCG SRB in EN-DC\n\nDocument: \n\n### 8.2.2 EN-DC Mobility\n\n#### 8.2.2.1 Inter-gNB-DU Mobility using MCG SRB\n\nThis procedure is used for the case the UE moves from one gNB-DU to\nanother gNB-DU within the same gNB-CU when only MCG SRB is available\nduring EN-DC operation. Figure 8.2.2.1-1 shows the inter-gNB-DU mobility\nprocedure using MCG SRB in EN-DC.\n\nFigure 8.2.2.1-1: Inter-gNB-DU Mobility using MCG SRB in EN-DC\n\nDocument: \n\nFigure 6.4.1.5-1: Inter gNB Handover message flow for Xn according to [8]\nNote:\tNG messages replacing the Xn messages in 6.4.1.1 and 6.4.1.3 are presented with same numbers in steps 1, 2, and 4.\n6.4.1.6\tF1-C IE handling\nSee section 6.4.1.4 .\n6.5\tIntra gNB-Handover\n6.5.1\tIntra gNB-DU, Intra Cell Handover\nThe purpose of the procedure is to provide Intra Cell HO e.g., in case of Security Key Change, DRBid change (PDCP Count wrap around) or Full Reconfiguration (PDCP Count wrap around) during NR operation.\nIn alternative 1, the gNB-CU sends the Transmission Action Indicator in UE Context Modification Request (Step 1) and the RRCReconfiguration in DL RRC Message Transfer (Step 3) to the gNB-DU.\nIn alternative 2, the gNB-CU sends the Transmission Action Indicator and RRCReconfiguration in UE Context Modification Request (Step 3) to the gNB-CU and the gNB-DU sends UE Context Modification Response in Step 5, in response to Step 3, to the gNB-CU.\nThe following parameter condition is applied for this procedure.\n\nDocument: \n\nFigure 6.4.1.5-1: Inter gNB Handover message flow for Xn according to [8]\nNote:\tNG messages replacing the Xn messages in 6.4.1.1 and 6.4.1.3 are presented with same numbers in steps 1, 2, and 4.\n6.4.1.6\tF1-C IE handling\nSee section 6.4.1.4 .\n6.5\tIntra gNB-Handover\n6.5.1\tIntra gNB-DU, Intra Cell Handover\nThe purpose of the procedure is to provide Intra Cell HO e.g., in case of Security Key Change, DRBid change (PDCP Count wrap around) or Full Reconfiguration (PDCP Count wrap around) during NR operation.\nIn alternative 1, the gNB-CU sends the Transmission Action Indicator in UE Context Modification Request (Step 1) and the RRCReconfiguration in DL RRC Message Transfer (Step 3) to the gNB-DU.\nIn alternative 2, the gNB-CU sends the Transmission Action Indicator and RRCReconfiguration in UE Context Modification Request (Step 3) to the gNB-DU and the gNB-DU sends UE Context Modification Response in Step 5, in response to Step 3, to the gNB-CU.\nThe following parameter condition is applied for this procedure.\n\nDocument: \n\n|                  | duplication avoidance at handover can be         |\n|                  | guaranteed between target gNB and source gNB.*   |\n|                  |                                                  |\n|                  | *2) Inter-RAT handover: Intra 5GC inter RAT      |\n|                  | mobility is supported between NR and E-UTRA.     |\n|                  | Inter RAT measurements in NR are limited to      |\n|                  | E-UTRA and the source RAT should be able to      |\n|                  | support and configure Target RAT measurement and |\n|                  | reporting. The in-sequence and lossless handover |\n|                  | is supported for the handover between gNB and    |\n|                  | ng-eNB. Both Xn and NG based inter-RAT handover  |\n|                  | between NG-RAN nodes is supported. Whether the   |\n|                  | handover is over Xn or CN is transparent to the  |\n|                  | UE. The target RAT receives the UE NG-C context  |",
+    "top_documents": [
+        {
+            "page_content": "18\\. The gNB-CU sends the INITIAL CONTEXT SETUP RESPONSE message to the\nAMF.\n\n8.2 Intra-gNB-CU Mobility\n-------------------------\n\n### 8.2.1 Intra-NR Mobility\n\n#### 8.2.1.1 Inter-gNB-DU Mobility\n\nThis procedure is used for the case when the UE moves from one gNB-DU to\nanother gNB-DU within the same gNB-CU during NR operation. Figure\n8.2.1.1-1 shows the inter-gNB-DU mobility procedure for intra-NR.\n\nFigure 8.2.1.1-1: Inter-gNB-DU Mobility for intra-NR\n\n1\\. The UE sends a *MeasurementReport* message to the source gNB-DU.\n\n2\\. The source gNB-DU sends an UL RRC MESSAGE TRANSFER message to the\ngNB-CU to convey the received *MeasurementReport* message.\n\n> 2a. The gNB-CU may send an UE CONTEXT MODIFICATION REQUEST message to\n> the source gNB-DU to query the latest configuration.\n\n2b. The source gNB-DU responds with an UE CONTEXT MODIFICATION RESPONSE\nmessage that includes full configuration information.",
+            "metadata": {
+                "source": "docs2/mds/38401-fa0.md"
+            }
+        },
+        {
+            "page_content": "13\\. The gNB-DU encapsulates the RRC message in the UL RRC MESSAGE\nTRANSFER message and sends it to the gNB-CU.\n\n14\\. The gNB-CU generates the *RRCReconfiguration* message and\nencapsulates it in the DL RRC MESSAGE TRANSFER message.\n\n15\\. The gNB-DU sends *RRCReconfiguration* message to the UE.\n\n16\\. The UE sends *RRCReconfigurationComplete* message to the gNB-DU.\n\n17\\. The gNB-DU encapsulates the RRC message in the UL RRC MESSAGE\nTRANSFER message and send it to the gNB-CU.\n\n18\\. The gNB-CU sends the INITIAL CONTEXT SETUP RESPONSE message to the\nAMF.\n\n8.2 Intra-gNB-CU Mobility\n-------------------------\n\n### 8.2.1 Intra-NR Mobility\n\n#### 8.2.1.1 Inter-gNB-DU Mobility\n\nThis procedure is used for the case when the UE moves from one gNB-DU to\nanother gNB-DU within the same gNB-CU during NR operation. Figure\n8.2.1.1-1 shows the inter-gNB-DU mobility procedure for intra-NR.\n\nFigure 8.2.1.1-1: Inter-gNB-DU Mobility for intra-NR\n\n1\\. The UE sends a *MeasurementReport* message to the source gNB-DU.",
+            "metadata": {
+                "source": "docs2/mds/38401-h60.md"
+            }
+        },
+        {
+            "page_content": "6.5.2\tIntra gNB-DU, Inter Cell Handover\nThe purpose of the procedure is to provide UE connected mode mobility between cells of the same gNB-DU during NR operation.\nIn alternative 1, the gNB-CU includes the Transmission Action Indicator in UE Context Modification Request (Step 3) and includes the RRCReconfiguration in DL RRC Message Transfer (Step 5) to the gNB-DU.\nIn alternative 2, the gNB-CU includes Transmission Action Indicator and RRCReconfiguration in UE Context Modification Request (Step 5) to the gNB-DU and the gNB-DU sends UE Context Modification Response in Step 7, in response to Step 5, to the gNB-CU.\nThe following parameter condition is applied for this procedure.\n\n6.5.2.1\tIntra gNB-DU, Inter Cell Handover message flow, Alternative 1\n\nFigure 6.5.2.1-1: Intra gNB-DU, Inter Cell Handover according to [7].\nNOTE:\tIt is up to gNB-CU implementation whether to start sending DL User Data to gNB-DU before or after reception of the Downlink Data Delivery Status.\n6.5.2.2\tF1-C IE handling",
+            "metadata": {
+                "source": "/home/prgajjar/pranshav/docs_oran_new/Newer Releases - March 2025/O-RAN.WG5.C.1-R004-v13.00.docx"
+            }
+        },
+        {
+            "page_content": "6.5.2\tIntra gNB-DU, Inter Cell Handover\nThe purpose of the procedure is to provide UE connected mode mobility between cells of the same gNB-DU during NR operation.\nIn alternative 1, the gNB-CU includes the Transmission Action Indicator in UE Context Modification Request (Step 3) and includes the RRCReconfiguration in DL RRC Message Transfer (Step 5) to the gNB-DU.\nIn alternative 2, the gNB-CU includes Transmission Action Indicator and RRCReconfiguration in UE Context Modification Request (Step 5) to the gNB-DU and the gNB-DU sends UE Context Modification Response in Step 7, in response to Step 5, to the gNB-CU.\nThe following parameter condition is applied for this procedure.\n\n6.5.2.1\tIntra gNB-DU, Inter Cell Handover message flow, Alternative 1\n\nFigure 6.5.2.1-1: Intra gNB-DU, Inter Cell Handover according to [7].\nNOTE:\tIt is up to gNB-CU implementation whether to start sending DL User Data to gNB-DU before or after reception of the Downlink Data Delivery Status\n6.5.2.2\tF1-C IE handling",
+            "metadata": {
+                "source": "/home/prgajjar/pranshav/docs_oran_new/Newer Releases - March 2025/O-RAN.WG5.TS.C.1-R004-v14.00.docx"
+            }
+        },
+        {
+            "page_content": "#### 8.2.1.3 Inter-gNB-DU Conditional Handover or Conditional PSCell Change\n\nThis procedure is used for the case when the UE moves from one gNB-DU to\nanother gNB-DU within the same gNB-CU during NR operation for\nconditional handover or conditional PSCell change. Figure 8.2.1.3-1\nshows the inter-gNB-DU conditional mobility procedure for intra-NR.\n\nFigure 8.2.1.3-1: Inter-gNB-DU Conditional Handover or Conditional\nPSCell Change for intra-NR\n\n1-2. The steps 1-2 are as defined in clause 8.2.1.1.\n\n3\\. The gNB-CU sends an UE CONTEXT SETUP REQUEST message to the\ncandidate gNB-DU to create an UE context and setup one or more data\nbearers. The UE CONTEXT SETUP REQUEST message is sent for each candidate\ncell and includes a HandoverPreparationInformation (conditional\nhandover) or a CG-ConfigInfo (conditional PSCell change).",
+            "metadata": {
+                "source": "docs2/mds/38401-gb0.md"
+            }
+        },
+        {
+            "page_content": "#### 8.2.1.2 Intra-gNB-DU handover\n\nThis procedure is used for the case that the UE moves from one cell to\nanother cell within the same gNB-DU or for the case that intra-cell\nhandover is performed during NR operation, and supported by the UE\nContext Modification (gNB-CU initiated) procedure as specified in TS\n38.473 \\[4\\]. When the intra-gNB-DU handover is performed (either\ninter-cell or intra-cell), the gNB-CU provides new UL GTP TEID to the\ngNB-DU and the gNB-DU provides new DL GTP TEID to the gNB-CU. The gNB-DU\nshall continue sending UL PDCP PDUs to the gNB-CU using the previous UL\nGTP TEID until it re-establishes the RLC, and after then start sending\nusing the new UL GTP TEID. The gNB-CU shall continue sending DL PDCP\nPDUs to the gNB-DU using the previous DL GTP TEID until it performs PDCP\nre-establishment or PDCP data recovery, and after then start sending\nusing the new DL GTP TEID.\n\n### 8.2.2 EN-DC Mobility\n\n#### 8.2.2.1 Inter-gNB-DU Mobility using MCG SRB",
+            "metadata": {
+                "source": "docs2/mds/38401-fa0.md"
+            }
+        },
+        {
+            "page_content": "16\\. The UE sends *RRCReconfigurationComplete* message to the gNB-DU.\n\n17\\. The gNB-DU encapsulates the RRC message in the UL RRC MESSAGE\nTRANSFER message and send it to the gNB-CU.\n\n18\\. The gNB-CU sends the INITIAL CONTEXT SETUP RESPONSE message to the\nAMF.\n\n8.2 Intra-gNB-CU Mobility\n-------------------------\n\n### 8.2.1 Intra-NR Mobility\n\n#### 8.2.1.1 Inter-gNB-DU Mobility\n\nThis procedure is used for the case when the UE moves from one gNB-DU to\nanother gNB-DU within the same gNB-CU during NR operation. Figure\n8.2.1.1-1 shows the inter-gNB-DU mobility procedure for intra-NR.\n\nFigure 8.2.1.1-1: Inter-gNB-DU Mobility for intra-NR\n\n1\\. The UE sends a *MeasurementReport* message to the source gNB-DU.\n\n2\\. The source gNB-DU sends an UL RRC MESSAGE TRANSFER message to the\ngNB-CU to convey the received *MeasurementReport* message.\n\n> 2a. The gNB-CU may send an UE CONTEXT MODIFICATION REQUEST message to\n> the source gNB-DU to query the latest configuration.",
+            "metadata": {
+                "source": "docs2/mds/38401-gb0.md"
+            }
+        },
+        {
+            "page_content": "Figure 8.2.1.1-1: Inter-gNB-DU Mobility for intra-NR\n\n1\\. The UE sends a *MeasurementReport* message to the source gNB-DU.\n\n2\\. The source gNB-DU sends an UL RRC MESSAGE TRANSFER message to the\ngNB-CU to convey the received *MeasurementReport* message.\n\n> 2a. The gNB-CU may send an UE CONTEXT MODIFICATION REQUEST message to\n> the source gNB-DU to query the latest configuration.\n\n2b. The source gNB-DU responds with an UE CONTEXT MODIFICATION RESPONSE\nmessage that includes full configuration information.\n\n3\\. The gNB-CU sends an UE CONTEXT SETUP REQUEST message to the target\ngNB-DU to create an UE context and setup one or more data bearers. The\nUE CONTEXT SETUP REQUEST message includes a\nHandoverPreparationInformation. In case of NG-RAN sharing, the gNB-CU\nincludes the serving PLMN ID (for SNPNs the serving SNPN ID).\n\n4\\. The target gNB-DU responds to the gNB-CU with an UE CONTEXT SETUP\nRESPONSE message.",
+            "metadata": {
+                "source": "docs2/mds/38401-h60.md"
+            }
+        },
+        {
+            "page_content": "16\\. The source gNB-DU releases the UE context and responds the gNB-CU\nwith an UE CONTEXT RELEASE COMPLETE message.\n\n#### 8.2.2.2 Inter-gNB-DU Mobility using SCG SRB (SRB3)\n\nThis procedure is used for the case the UE moves from one gNB-DU to\nanother gNB-DU when SCG SRB (SRB3) is available during EN-DC operation.\nThe procedure is the same as inter-gNB-DU Mobility for intra-NR as\ndefined in clause\u00a08.2.1.1 but the UE CONTEXT SETUP REQUEST message\nincludes a CG-ConfigInfo.\n\n#### 8.2.2.3 Inter-gNB-DU Conditional PSCell Change using MCG SRB without MN negotiation\n\nThis procedure is used for the case where the UE moves from one gNB-DU\nto another gNB-DU within the same gNB-CU when only MCG SRB is available\nand the MN's configuration is not changed during EN-DC operation for\nconditional PSCell change. Figure 8.2.2.3-1 shows the inter-gNB-DU\nconditional PSCell change procedure using MCG SRB in EN-DC.\n\nFigure 8.2.2.3-1: Inter-gNB-DU Conditional PSCell Change using MCG SRB\nwithout MN negotiation in EN-DC",
+            "metadata": {
+                "source": "docs2/mds/38401-gb0.md"
+            }
+        },
+        {
+            "page_content": "#### 8.2.1.2 Intra-gNB-DU handover\n\nThis procedure is used for the case that the UE moves from one cell to\nanother cell within the same gNB-DU or for the case that intra-cell\nhandover is performed during NR operation, and supported by the UE\nContext Modification (gNB-CU initiated) procedure as specified in TS\n38.473 \\[4\\]. When the intra-gNB-DU handover is performed (either\ninter-cell or intra-cell), the gNB-CU provides new UL GTP TEID to the\ngNB-DU and the gNB-DU provides new DL GTP TEID to the gNB-CU. The gNB-DU\nshall continue sending UL PDCP PDUs to the gNB-CU using the previous UL\nGTP TEID until it re-establishes the RLC, and after then start sending\nusing the new UL GTP TEID. The gNB-CU shall continue sending DL PDCP\nPDUs to the gNB-DU using the previous DL GTP TEID until it performs PDCP\nre-establishment or PDCP data recovery, and after then start sending\nusing the new DL GTP TEID.\n\n#### 8.2.1.3 Inter-gNB-DU Conditional Handover or Conditional PSCell Change",
+            "metadata": {
+                "source": "docs2/mds/38401-gb0.md"
+            }
+        },
+        {
+            "page_content": "NOTE: The step 13 may happen before step 12, as soon as the gNB-CU knows\nwhich cell the UE has successfully accessed.\n\nNOTE: The gNB-CU may initiate UE Context Release procedure toward the\nother signalling connections or other candidate target gNB-DUs, if any,\nto cancel conditional handover or conditional PSCell change for the UE.\n\n14\\. The source gNB-DU responds to the gNB-CU with the UE CONTEXT\nMODIFICATION RESPONSE message.\n\n> 15 -16. The steps 15-16 are as defined in steps 11-12 in clause\n> 8.2.1.1.\n\n### 8.2.2 EN-DC Mobility\n\n#### 8.2.2.1 Inter-gNB-DU Mobility using MCG SRB\n\nThis procedure is used for the case the UE moves from one gNB-DU to\nanother gNB-DU within the same gNB-CU when only MCG SRB is available\nduring EN-DC operation. Figure 8.2.2.1-1 shows the inter-gNB-DU mobility\nprocedure using MCG SRB in EN-DC.\n\nFigure 8.2.2.1-1: Inter-gNB-DU Mobility using MCG SRB in EN-DC",
+            "metadata": {
+                "source": "docs2/mds/38401-gb0.md"
+            }
+        },
+        {
+            "page_content": "### 8.2.2 EN-DC Mobility\n\n#### 8.2.2.1 Inter-gNB-DU Mobility using MCG SRB\n\nThis procedure is used for the case the UE moves from one gNB-DU to\nanother gNB-DU within the same gNB-CU when only MCG SRB is available\nduring EN-DC operation. Figure 8.2.2.1-1 shows the inter-gNB-DU mobility\nprocedure using MCG SRB in EN-DC.\n\nFigure 8.2.2.1-1: Inter-gNB-DU Mobility using MCG SRB in EN-DC",
+            "metadata": {
+                "source": "docs2/mds/38401-fa0.md"
+            }
+        },
+        {
+            "page_content": "Figure 6.4.1.5-1: Inter gNB Handover message flow for Xn according to [8]\nNote:\tNG messages replacing the Xn messages in 6.4.1.1 and 6.4.1.3 are presented with same numbers in steps 1, 2, and 4.\n6.4.1.6\tF1-C IE handling\nSee section 6.4.1.4 .\n6.5\tIntra gNB-Handover\n6.5.1\tIntra gNB-DU, Intra Cell Handover\nThe purpose of the procedure is to provide Intra Cell HO e.g., in case of Security Key Change, DRBid change (PDCP Count wrap around) or Full Reconfiguration (PDCP Count wrap around) during NR operation.\nIn alternative 1, the gNB-CU sends the Transmission Action Indicator in UE Context Modification Request (Step 1) and the RRCReconfiguration in DL RRC Message Transfer (Step 3) to the gNB-DU.\nIn alternative 2, the gNB-CU sends the Transmission Action Indicator and RRCReconfiguration in UE Context Modification Request (Step 3) to the gNB-CU and the gNB-DU sends UE Context Modification Response in Step 5, in response to Step 3, to the gNB-CU.\nThe following parameter condition is applied for this procedure.",
+            "metadata": {
+                "source": "/home/prgajjar/pranshav/docs_oran_new/Newer Releases - March 2025/O-RAN.WG5.C.1-R004-v13.00.docx"
+            }
+        },
+        {
+            "page_content": "Figure 6.4.1.5-1: Inter gNB Handover message flow for Xn according to [8]\nNote:\tNG messages replacing the Xn messages in 6.4.1.1 and 6.4.1.3 are presented with same numbers in steps 1, 2, and 4.\n6.4.1.6\tF1-C IE handling\nSee section 6.4.1.4 .\n6.5\tIntra gNB-Handover\n6.5.1\tIntra gNB-DU, Intra Cell Handover\nThe purpose of the procedure is to provide Intra Cell HO e.g., in case of Security Key Change, DRBid change (PDCP Count wrap around) or Full Reconfiguration (PDCP Count wrap around) during NR operation.\nIn alternative 1, the gNB-CU sends the Transmission Action Indicator in UE Context Modification Request (Step 1) and the RRCReconfiguration in DL RRC Message Transfer (Step 3) to the gNB-DU.\nIn alternative 2, the gNB-CU sends the Transmission Action Indicator and RRCReconfiguration in UE Context Modification Request (Step 3) to the gNB-DU and the gNB-DU sends UE Context Modification Response in Step 5, in response to Step 3, to the gNB-CU.\nThe following parameter condition is applied for this procedure.",
+            "metadata": {
+                "source": "/home/prgajjar/pranshav/docs_oran_new/Newer Releases - March 2025/O-RAN.WG5.TS.C.1-R004-v14.00.docx"
+            }
+        },
+        {
+            "page_content": "|                  | duplication avoidance at handover can be         |\n|                  | guaranteed between target gNB and source gNB.*   |\n|                  |                                                  |\n|                  | *2) Inter-RAT handover: Intra 5GC inter RAT      |\n|                  | mobility is supported between NR and E-UTRA.     |\n|                  | Inter RAT measurements in NR are limited to      |\n|                  | E-UTRA and the source RAT should be able to      |\n|                  | support and configure Target RAT measurement and |\n|                  | reporting. The in-sequence and lossless handover |\n|                  | is supported for the handover between gNB and    |\n|                  | ng-eNB. Both Xn and NG based inter-RAT handover  |\n|                  | between NG-RAN nodes is supported. Whether the   |\n|                  | handover is over Xn or CN is transparent to the  |\n|                  | UE. The target RAT receives the UE NG-C context  |",
+            "metadata": {
+                "source": "docs2/mds/Characteristics template for 3GPP 5G SRIT.md"
+            }
+        }
+    ],
+    "unique_sources": [
+        "docs2/mds/38401-fa0.md",
+        "docs2/mds/38401-h60.md",
+        "/home/prgajjar/pranshav/docs_oran_new/Newer Releases - March 2025/O-RAN.WG5.C.1-R004-v13.00.docx",
+        "/home/prgajjar/pranshav/docs_oran_new/Newer Releases - March 2025/O-RAN.WG5.TS.C.1-R004-v14.00.docx",
+        "docs2/mds/38401-gb0.md",
+        "docs2/mds/Characteristics template for 3GPP 5G SRIT.md"
+    ],
+    "ranked_results": [
+        {
+            "score": 3.953542470932007,
+            "document": {
+                "page_content": "18\\. The gNB-CU sends the INITIAL CONTEXT SETUP RESPONSE message to the\nAMF.\n\n8.2 Intra-gNB-CU Mobility\n-------------------------\n\n### 8.2.1 Intra-NR Mobility\n\n#### 8.2.1.1 Inter-gNB-DU Mobility\n\nThis procedure is used for the case when the UE moves from one gNB-DU to\nanother gNB-DU within the same gNB-CU during NR operation. Figure\n8.2.1.1-1 shows the inter-gNB-DU mobility procedure for intra-NR.\n\nFigure 8.2.1.1-1: Inter-gNB-DU Mobility for intra-NR\n\n1\\. The UE sends a *MeasurementReport* message to the source gNB-DU.\n\n2\\. The source gNB-DU sends an UL RRC MESSAGE TRANSFER message to the\ngNB-CU to convey the received *MeasurementReport* message.\n\n> 2a. The gNB-CU may send an UE CONTEXT MODIFICATION REQUEST message to\n> the source gNB-DU to query the latest configuration.\n\n2b. The source gNB-DU responds with an UE CONTEXT MODIFICATION RESPONSE\nmessage that includes full configuration information.",
+                "metadata": {
+                    "source": "docs2/mds/38401-fa0.md"
+                }
+            }
+        },
+        {
+            "score": 3.826730728149414,
+            "document": {
+                "page_content": "13\\. The gNB-DU encapsulates the RRC message in the UL RRC MESSAGE\nTRANSFER message and sends it to the gNB-CU.\n\n14\\. The gNB-CU generates the *RRCReconfiguration* message and\nencapsulates it in the DL RRC MESSAGE TRANSFER message.\n\n15\\. The gNB-DU sends *RRCReconfiguration* message to the UE.\n\n16\\. The UE sends *RRCReconfigurationComplete* message to the gNB-DU.\n\n17\\. The gNB-DU encapsulates the RRC message in the UL RRC MESSAGE\nTRANSFER message and send it to the gNB-CU.\n\n18\\. The gNB-CU sends the INITIAL CONTEXT SETUP RESPONSE message to the\nAMF.\n\n8.2 Intra-gNB-CU Mobility\n-------------------------\n\n### 8.2.1 Intra-NR Mobility\n\n#### 8.2.1.1 Inter-gNB-DU Mobility\n\nThis procedure is used for the case when the UE moves from one gNB-DU to\nanother gNB-DU within the same gNB-CU during NR operation. Figure\n8.2.1.1-1 shows the inter-gNB-DU mobility procedure for intra-NR.\n\nFigure 8.2.1.1-1: Inter-gNB-DU Mobility for intra-NR\n\n1\\. The UE sends a *MeasurementReport* message to the source gNB-DU.",
+                "metadata": {
+                    "source": "docs2/mds/38401-h60.md"
+                }
+            }
+        },
+        {
+            "score": 3.7561607360839844,
+            "document": {
+                "page_content": "6.5.2\tIntra gNB-DU, Inter Cell Handover\nThe purpose of the procedure is to provide UE connected mode mobility between cells of the same gNB-DU during NR operation.\nIn alternative 1, the gNB-CU includes the Transmission Action Indicator in UE Context Modification Request (Step 3) and includes the RRCReconfiguration in DL RRC Message Transfer (Step 5) to the gNB-DU.\nIn alternative 2, the gNB-CU includes Transmission Action Indicator and RRCReconfiguration in UE Context Modification Request (Step 5) to the gNB-DU and the gNB-DU sends UE Context Modification Response in Step 7, in response to Step 5, to the gNB-CU.\nThe following parameter condition is applied for this procedure.\n\n6.5.2.1\tIntra gNB-DU, Inter Cell Handover message flow, Alternative 1\n\nFigure 6.5.2.1-1: Intra gNB-DU, Inter Cell Handover according to [7].\nNOTE:\tIt is up to gNB-CU implementation whether to start sending DL User Data to gNB-DU before or after reception of the Downlink Data Delivery Status.\n6.5.2.2\tF1-C IE handling",
+                "metadata": {
+                    "source": "/home/prgajjar/pranshav/docs_oran_new/Newer Releases - March 2025/O-RAN.WG5.C.1-R004-v13.00.docx"
+                }
+            }
+        },
+        {
+            "score": 3.7496776580810547,
+            "document": {
+                "page_content": "6.5.2\tIntra gNB-DU, Inter Cell Handover\nThe purpose of the procedure is to provide UE connected mode mobility between cells of the same gNB-DU during NR operation.\nIn alternative 1, the gNB-CU includes the Transmission Action Indicator in UE Context Modification Request (Step 3) and includes the RRCReconfiguration in DL RRC Message Transfer (Step 5) to the gNB-DU.\nIn alternative 2, the gNB-CU includes Transmission Action Indicator and RRCReconfiguration in UE Context Modification Request (Step 5) to the gNB-DU and the gNB-DU sends UE Context Modification Response in Step 7, in response to Step 5, to the gNB-CU.\nThe following parameter condition is applied for this procedure.\n\n6.5.2.1\tIntra gNB-DU, Inter Cell Handover message flow, Alternative 1\n\nFigure 6.5.2.1-1: Intra gNB-DU, Inter Cell Handover according to [7].\nNOTE:\tIt is up to gNB-CU implementation whether to start sending DL User Data to gNB-DU before or after reception of the Downlink Data Delivery Status\n6.5.2.2\tF1-C IE handling",
+                "metadata": {
+                    "source": "/home/prgajjar/pranshav/docs_oran_new/Newer Releases - March 2025/O-RAN.WG5.TS.C.1-R004-v14.00.docx"
+                }
+            }
+        },
+        {
+            "score": 3.6788201332092285,
+            "document": {
+                "page_content": "#### 8.2.1.3 Inter-gNB-DU Conditional Handover or Conditional PSCell Change\n\nThis procedure is used for the case when the UE moves from one gNB-DU to\nanother gNB-DU within the same gNB-CU during NR operation for\nconditional handover or conditional PSCell change. Figure 8.2.1.3-1\nshows the inter-gNB-DU conditional mobility procedure for intra-NR.\n\nFigure 8.2.1.3-1: Inter-gNB-DU Conditional Handover or Conditional\nPSCell Change for intra-NR\n\n1-2. The steps 1-2 are as defined in clause 8.2.1.1.\n\n3\\. The gNB-CU sends an UE CONTEXT SETUP REQUEST message to the\ncandidate gNB-DU to create an UE context and setup one or more data\nbearers. The UE CONTEXT SETUP REQUEST message is sent for each candidate\ncell and includes a HandoverPreparationInformation (conditional\nhandover) or a CG-ConfigInfo (conditional PSCell change).",
+                "metadata": {
+                    "source": "docs2/mds/38401-gb0.md"
+                }
+            }
+        },
+        {
+            "score": 3.6788201332092285,
+            "document": {
+                "page_content": "#### 8.2.1.3 Inter-gNB-DU Conditional Handover or Conditional PSCell Change\n\nThis procedure is used for the case when the UE moves from one gNB-DU to\nanother gNB-DU within the same gNB-CU during NR operation for\nconditional handover or conditional PSCell change. Figure 8.2.1.3-1\nshows the inter-gNB-DU conditional mobility procedure for intra-NR.\n\nFigure 8.2.1.3-1: Inter-gNB-DU Conditional Handover or Conditional\nPSCell Change for intra-NR\n\n1-2. The steps 1-2 are as defined in clause 8.2.1.1.\n\n3\\. The gNB-CU sends an UE CONTEXT SETUP REQUEST message to the\ncandidate gNB-DU to create an UE context and setup one or more data\nbearers. The UE CONTEXT SETUP REQUEST message is sent for each candidate\ncell and includes a HandoverPreparationInformation (conditional\nhandover) or a CG-ConfigInfo (conditional PSCell change).",
+                "metadata": {
+                    "source": "docs2/mds/38401-h60.md"
+                }
+            }
+        },
+        {
+            "score": 3.5819804668426514,
+            "document": {
+                "page_content": "#### 8.2.1.2 Intra-gNB-DU handover\n\nThis procedure is used for the case that the UE moves from one cell to\nanother cell within the same gNB-DU or for the case that intra-cell\nhandover is performed during NR operation, and supported by the UE\nContext Modification (gNB-CU initiated) procedure as specified in TS\n38.473 \\[4\\]. When the intra-gNB-DU handover is performed (either\ninter-cell or intra-cell), the gNB-CU provides new UL GTP TEID to the\ngNB-DU and the gNB-DU provides new DL GTP TEID to the gNB-CU. The gNB-DU\nshall continue sending UL PDCP PDUs to the gNB-CU using the previous UL\nGTP TEID until it re-establishes the RLC, and after then start sending\nusing the new UL GTP TEID. The gNB-CU shall continue sending DL PDCP\nPDUs to the gNB-DU using the previous DL GTP TEID until it performs PDCP\nre-establishment or PDCP data recovery, and after then start sending\nusing the new DL GTP TEID.\n\n### 8.2.2 EN-DC Mobility\n\n#### 8.2.2.1 Inter-gNB-DU Mobility using MCG SRB",
+                "metadata": {
+                    "source": "docs2/mds/38401-fa0.md"
+                }
+            }
+        },
+        {
+            "score": 3.549375534057617,
+            "document": {
+                "page_content": "16\\. The UE sends *RRCReconfigurationComplete* message to the gNB-DU.\n\n17\\. The gNB-DU encapsulates the RRC message in the UL RRC MESSAGE\nTRANSFER message and send it to the gNB-CU.\n\n18\\. The gNB-CU sends the INITIAL CONTEXT SETUP RESPONSE message to the\nAMF.\n\n8.2 Intra-gNB-CU Mobility\n-------------------------\n\n### 8.2.1 Intra-NR Mobility\n\n#### 8.2.1.1 Inter-gNB-DU Mobility\n\nThis procedure is used for the case when the UE moves from one gNB-DU to\nanother gNB-DU within the same gNB-CU during NR operation. Figure\n8.2.1.1-1 shows the inter-gNB-DU mobility procedure for intra-NR.\n\nFigure 8.2.1.1-1: Inter-gNB-DU Mobility for intra-NR\n\n1\\. The UE sends a *MeasurementReport* message to the source gNB-DU.\n\n2\\. The source gNB-DU sends an UL RRC MESSAGE TRANSFER message to the\ngNB-CU to convey the received *MeasurementReport* message.\n\n> 2a. The gNB-CU may send an UE CONTEXT MODIFICATION REQUEST message to\n> the source gNB-DU to query the latest configuration.",
+                "metadata": {
+                    "source": "docs2/mds/38401-gb0.md"
+                }
+            }
+        },
+        {
+            "score": 3.289384126663208,
+            "document": {
+                "page_content": "Figure 8.2.1.1-1: Inter-gNB-DU Mobility for intra-NR\n\n1\\. The UE sends a *MeasurementReport* message to the source gNB-DU.\n\n2\\. The source gNB-DU sends an UL RRC MESSAGE TRANSFER message to the\ngNB-CU to convey the received *MeasurementReport* message.\n\n> 2a. The gNB-CU may send an UE CONTEXT MODIFICATION REQUEST message to\n> the source gNB-DU to query the latest configuration.\n\n2b. The source gNB-DU responds with an UE CONTEXT MODIFICATION RESPONSE\nmessage that includes full configuration information.\n\n3\\. The gNB-CU sends an UE CONTEXT SETUP REQUEST message to the target\ngNB-DU to create an UE context and setup one or more data bearers. The\nUE CONTEXT SETUP REQUEST message includes a\nHandoverPreparationInformation. In case of NG-RAN sharing, the gNB-CU\nincludes the serving PLMN ID (for SNPNs the serving SNPN ID).\n\n4\\. The target gNB-DU responds to the gNB-CU with an UE CONTEXT SETUP\nRESPONSE message.",
+                "metadata": {
+                    "source": "docs2/mds/38401-h60.md"
+                }
+            }
+        },
+        {
+            "score": 2.983717679977417,
+            "document": {
+                "page_content": "16\\. The source gNB-DU releases the UE context and responds the gNB-CU\nwith an UE CONTEXT RELEASE COMPLETE message.\n\n#### 8.2.2.2 Inter-gNB-DU Mobility using SCG SRB (SRB3)\n\nThis procedure is used for the case the UE moves from one gNB-DU to\nanother gNB-DU when SCG SRB (SRB3) is available during EN-DC operation.\nThe procedure is the same as inter-gNB-DU Mobility for intra-NR as\ndefined in clause\u00a08.2.1.1 but the UE CONTEXT SETUP REQUEST message\nincludes a CG-ConfigInfo.\n\n#### 8.2.2.3 Inter-gNB-DU Conditional PSCell Change using MCG SRB without MN negotiation\n\nThis procedure is used for the case where the UE moves from one gNB-DU\nto another gNB-DU within the same gNB-CU when only MCG SRB is available\nand the MN's configuration is not changed during EN-DC operation for\nconditional PSCell change. Figure 8.2.2.3-1 shows the inter-gNB-DU\nconditional PSCell change procedure using MCG SRB in EN-DC.\n\nFigure 8.2.2.3-1: Inter-gNB-DU Conditional PSCell Change using MCG SRB\nwithout MN negotiation in EN-DC",
+                "metadata": {
+                    "source": "docs2/mds/38401-gb0.md"
+                }
+            }
+        },
+        {
+            "score": 2.983717679977417,
+            "document": {
+                "page_content": "16\\. The source gNB-DU releases the UE context and responds the gNB-CU\nwith an UE CONTEXT RELEASE COMPLETE message.\n\n#### 8.2.2.2 Inter-gNB-DU Mobility using SCG SRB (SRB3)\n\nThis procedure is used for the case the UE moves from one gNB-DU to\nanother gNB-DU when SCG SRB (SRB3) is available during EN-DC operation.\nThe procedure is the same as inter-gNB-DU Mobility for intra-NR as\ndefined in clause\u00a08.2.1.1 but the UE CONTEXT SETUP REQUEST message\nincludes a CG-ConfigInfo.\n\n#### 8.2.2.3 Inter-gNB-DU Conditional PSCell Change using MCG SRB without MN negotiation\n\nThis procedure is used for the case where the UE moves from one gNB-DU\nto another gNB-DU within the same gNB-CU when only MCG SRB is available\nand the MN's configuration is not changed during EN-DC operation for\nconditional PSCell change. Figure 8.2.2.3-1 shows the inter-gNB-DU\nconditional PSCell change procedure using MCG SRB in EN-DC.\n\nFigure 8.2.2.3-1: Inter-gNB-DU Conditional PSCell Change using MCG SRB\nwithout MN negotiation in EN-DC",
+                "metadata": {
+                    "source": "docs2/mds/38401-h60.md"
+                }
+            }
+        },
+        {
+            "score": 2.483217239379883,
+            "document": {
+                "page_content": "#### 8.2.1.2 Intra-gNB-DU handover\n\nThis procedure is used for the case that the UE moves from one cell to\nanother cell within the same gNB-DU or for the case that intra-cell\nhandover is performed during NR operation, and supported by the UE\nContext Modification (gNB-CU initiated) procedure as specified in TS\n38.473 \\[4\\]. When the intra-gNB-DU handover is performed (either\ninter-cell or intra-cell), the gNB-CU provides new UL GTP TEID to the\ngNB-DU and the gNB-DU provides new DL GTP TEID to the gNB-CU. The gNB-DU\nshall continue sending UL PDCP PDUs to the gNB-CU using the previous UL\nGTP TEID until it re-establishes the RLC, and after then start sending\nusing the new UL GTP TEID. The gNB-CU shall continue sending DL PDCP\nPDUs to the gNB-DU using the previous DL GTP TEID until it performs PDCP\nre-establishment or PDCP data recovery, and after then start sending\nusing the new DL GTP TEID.\n\n#### 8.2.1.3 Inter-gNB-DU Conditional Handover or Conditional PSCell Change",
+                "metadata": {
+                    "source": "docs2/mds/38401-gb0.md"
+                }
+            }
+        },
+        {
+            "score": 2.483217239379883,
+            "document": {
+                "page_content": "#### 8.2.1.2 Intra-gNB-DU handover\n\nThis procedure is used for the case that the UE moves from one cell to\nanother cell within the same gNB-DU or for the case that intra-cell\nhandover is performed during NR operation, and supported by the UE\nContext Modification (gNB-CU initiated) procedure as specified in TS\n38.473 \\[4\\]. When the intra-gNB-DU handover is performed (either\ninter-cell or intra-cell), the gNB-CU provides new UL GTP TEID to the\ngNB-DU and the gNB-DU provides new DL GTP TEID to the gNB-CU. The gNB-DU\nshall continue sending UL PDCP PDUs to the gNB-CU using the previous UL\nGTP TEID until it re-establishes the RLC, and after then start sending\nusing the new UL GTP TEID. The gNB-CU shall continue sending DL PDCP\nPDUs to the gNB-DU using the previous DL GTP TEID until it performs PDCP\nre-establishment or PDCP data recovery, and after then start sending\nusing the new DL GTP TEID.\n\n#### 8.2.1.3 Inter-gNB-DU Conditional Handover or Conditional PSCell Change",
+                "metadata": {
+                    "source": "docs2/mds/38401-h60.md"
+                }
+            }
+        },
+        {
+            "score": 2.2280216217041016,
+            "document": {
+                "page_content": "NOTE: The step 13 may happen before step 12, as soon as the gNB-CU knows\nwhich cell the UE has successfully accessed.\n\nNOTE: The gNB-CU may initiate UE Context Release procedure toward the\nother signalling connections or other candidate target gNB-DUs, if any,\nto cancel conditional handover or conditional PSCell change for the UE.\n\n14\\. The source gNB-DU responds to the gNB-CU with the UE CONTEXT\nMODIFICATION RESPONSE message.\n\n> 15 -16. The steps 15-16 are as defined in steps 11-12 in clause\n> 8.2.1.1.\n\n### 8.2.2 EN-DC Mobility\n\n#### 8.2.2.1 Inter-gNB-DU Mobility using MCG SRB\n\nThis procedure is used for the case the UE moves from one gNB-DU to\nanother gNB-DU within the same gNB-CU when only MCG SRB is available\nduring EN-DC operation. Figure 8.2.2.1-1 shows the inter-gNB-DU mobility\nprocedure using MCG SRB in EN-DC.\n\nFigure 8.2.2.1-1: Inter-gNB-DU Mobility using MCG SRB in EN-DC",
+                "metadata": {
+                    "source": "docs2/mds/38401-gb0.md"
+                }
+            }
+        },
+        {
+            "score": 2.2280216217041016,
+            "document": {
+                "page_content": "NOTE: The step 13 may happen before step 12, as soon as the gNB-CU knows\nwhich cell the UE has successfully accessed.\n\nNOTE: The gNB-CU may initiate UE Context Release procedure toward the\nother signalling connections or other candidate target gNB-DUs, if any,\nto cancel conditional handover or conditional PSCell change for the UE.\n\n14\\. The source gNB-DU responds to the gNB-CU with the UE CONTEXT\nMODIFICATION RESPONSE message.\n\n> 15 -16. The steps 15-16 are as defined in steps 11-12 in clause\n> 8.2.1.1.\n\n### 8.2.2 EN-DC Mobility\n\n#### 8.2.2.1 Inter-gNB-DU Mobility using MCG SRB\n\nThis procedure is used for the case the UE moves from one gNB-DU to\nanother gNB-DU within the same gNB-CU when only MCG SRB is available\nduring EN-DC operation. Figure 8.2.2.1-1 shows the inter-gNB-DU mobility\nprocedure using MCG SRB in EN-DC.\n\nFigure 8.2.2.1-1: Inter-gNB-DU Mobility using MCG SRB in EN-DC",
+                "metadata": {
+                    "source": "docs2/mds/38401-h60.md"
+                }
+            }
+        },
+        {
+            "score": 1.8350359201431274,
+            "document": {
+                "page_content": "### 8.2.2 EN-DC Mobility\n\n#### 8.2.2.1 Inter-gNB-DU Mobility using MCG SRB\n\nThis procedure is used for the case the UE moves from one gNB-DU to\nanother gNB-DU within the same gNB-CU when only MCG SRB is available\nduring EN-DC operation. Figure 8.2.2.1-1 shows the inter-gNB-DU mobility\nprocedure using MCG SRB in EN-DC.\n\nFigure 8.2.2.1-1: Inter-gNB-DU Mobility using MCG SRB in EN-DC",
+                "metadata": {
+                    "source": "docs2/mds/38401-fa0.md"
+                }
+            }
+        },
+        {
+            "score": 1.6045994758605957,
+            "document": {
+                "page_content": "Figure 6.4.1.5-1: Inter gNB Handover message flow for Xn according to [8]\nNote:\tNG messages replacing the Xn messages in 6.4.1.1 and 6.4.1.3 are presented with same numbers in steps 1, 2, and 4.\n6.4.1.6\tF1-C IE handling\nSee section 6.4.1.4 .\n6.5\tIntra gNB-Handover\n6.5.1\tIntra gNB-DU, Intra Cell Handover\nThe purpose of the procedure is to provide Intra Cell HO e.g., in case of Security Key Change, DRBid change (PDCP Count wrap around) or Full Reconfiguration (PDCP Count wrap around) during NR operation.\nIn alternative 1, the gNB-CU sends the Transmission Action Indicator in UE Context Modification Request (Step 1) and the RRCReconfiguration in DL RRC Message Transfer (Step 3) to the gNB-DU.\nIn alternative 2, the gNB-CU sends the Transmission Action Indicator and RRCReconfiguration in UE Context Modification Request (Step 3) to the gNB-CU and the gNB-DU sends UE Context Modification Response in Step 5, in response to Step 3, to the gNB-CU.\nThe following parameter condition is applied for this procedure.",
+                "metadata": {
+                    "source": "/home/prgajjar/pranshav/docs_oran_new/Newer Releases - March 2025/O-RAN.WG5.C.1-R004-v13.00.docx"
+                }
+            }
+        },
+        {
+            "score": 1.6015197038650513,
+            "document": {
+                "page_content": "Figure 6.4.1.5-1: Inter gNB Handover message flow for Xn according to [8]\nNote:\tNG messages replacing the Xn messages in 6.4.1.1 and 6.4.1.3 are presented with same numbers in steps 1, 2, and 4.\n6.4.1.6\tF1-C IE handling\nSee section 6.4.1.4 .\n6.5\tIntra gNB-Handover\n6.5.1\tIntra gNB-DU, Intra Cell Handover\nThe purpose of the procedure is to provide Intra Cell HO e.g., in case of Security Key Change, DRBid change (PDCP Count wrap around) or Full Reconfiguration (PDCP Count wrap around) during NR operation.\nIn alternative 1, the gNB-CU sends the Transmission Action Indicator in UE Context Modification Request (Step 1) and the RRCReconfiguration in DL RRC Message Transfer (Step 3) to the gNB-DU.\nIn alternative 2, the gNB-CU sends the Transmission Action Indicator and RRCReconfiguration in UE Context Modification Request (Step 3) to the gNB-DU and the gNB-DU sends UE Context Modification Response in Step 5, in response to Step 3, to the gNB-CU.\nThe following parameter condition is applied for this procedure.",
+                "metadata": {
+                    "source": "/home/prgajjar/pranshav/docs_oran_new/Newer Releases - March 2025/O-RAN.WG5.TS.C.1-R004-v14.00.docx"
+                }
+            }
+        },
+        {
+            "score": 1.5576649904251099,
+            "document": {
+                "page_content": "|                  | duplication avoidance at handover can be         |\n|                  | guaranteed between target gNB and source gNB.*   |\n|                  |                                                  |\n|                  | *2) Inter-RAT handover: Intra 5GC inter RAT      |\n|                  | mobility is supported between NR and E-UTRA.     |\n|                  | Inter RAT measurements in NR are limited to      |\n|                  | E-UTRA and the source RAT should be able to      |\n|                  | support and configure Target RAT measurement and |\n|                  | reporting. The in-sequence and lossless handover |\n|                  | is supported for the handover between gNB and    |\n|                  | ng-eNB. Both Xn and NG based inter-RAT handover  |\n|                  | between NG-RAN nodes is supported. Whether the   |\n|                  | handover is over Xn or CN is transparent to the  |\n|                  | UE. The target RAT receives the UE NG-C context  |",
+                "metadata": {
+                    "source": "docs2/mds/Characteristics template for 3GPP 5G SRIT.md"
+                }
+            }
+        },
+        {
+            "score": 1.4464538097381592,
+            "document": {
+                "page_content": "Initial Access 8.2 Intra-gNB-CU Mobility 8.2.1 Intra-NR Mobility 8.2.1.1\nInter-gNB-DU Mobility 8.2.1.2 Intra-gNB-DU handover 8.2.1.3 Inter-gNB-DU\nConditional Handover or Conditional PSCell Change 8.2.2 EN-DC Mobility\n8.2.2.1 Inter-gNB-DU Mobility using MCG SRB 8.2.2.2 Inter-gNB-DU\nMobility using SCG SRB (SRB3) 8.2.2.3 Inter-gNB-DU Conditional PSCell\nChange using MCG SRB without MN negotiation 8.2.3 Intra-CU topology\nadaptation procedure 8.2.3.1 Intra-CU topology adaptation procedure in\nSA 8.2.3.2 Intra-CU topology adaptation procedure in NSA using MCG SRB\n8.2.3.3 Intra-CU topology adaptation procedure in NSA using SCG SRB\n(SRB3) 8.2.4 Intra-CU topological redundancy procedure 8.2.5 Intra-CU\nBackhaul RLF recovery for IAB-nodes in SA mode 8.3 Mechanism of\ncentralized retransmission of lost PDUs 8.3.1 Centralized Retransmission\nin Intra gNB-CU Cases 8.4 Multi-Connectivity operation 8.4.1 Secondary\nNode Addition 8.4.1.1 EN-DC 8.4.2 Secondary Node Release (MN/SN",
+                "metadata": {
+                    "source": "docs2/mds/38401-gb0.md"
+                }
+            }
+        },
+        {
+            "score": 1.0342942476272583,
+            "document": {
+                "page_content": "[16](#inter-gnb-du-mobility)\n\n[18](#intra-gnb-du-handover)\n\n[18](#en-dc-mobility)\n\n[18](#inter-gnb-du-mobility-using-mcg-srb)\n\n[20](#inter-gnb-du-mobility-using-scg-srb-srb3)\n\n[20](#mechanism-of-centralized-retransmission-of-lost-pdus)\n\n[20](#centralized-retransmission-in-intra-gnb-cu-cases)\n\n[22](#multi-connectivity-operation)\n\n[22](#secondary-node-addition)\n\n[22](#en-dc)\n\n[22](#secondary-node-release-mnsn-initiated)\n\n[22](#en-dc-1)\n\n[24](#f1-startup-and-cells-activation)\n\n[25](#rrc-state-transition)\n\n[25](#rrc-connected-to-rrc-inactive)\n\n[26](#rrc-inactive-to-other-states)\n\n[27](#rrc-connection-reestablishment)\n\n[29](#multiple-tnlas-for-f1-c)\n\n[30](#overall-procedures-involving-e1-and-f1)\n\n[30](#ue-initial-access-1)\n\n[31](#bearer-context-setup-over-f1-u)\n\n[32](#bearer-context-release-over-f1-u)\n\n[32](#gnb-cu-cp-initiated-bearer-context-release)\n\n[33](#gnb-cu-up-initiated-bearer-context-release)\n\n[34](#inter-gnb-handover-involving-gnb-cu-up-change)\n\n[35](#change-of-gnb-cu-up)\n\n[37](#rrc-state-transition-1)",
+                "metadata": {
+                    "source": "docs2/mds/38401-fa0.md"
+                }
+            }
+        },
+        {
+            "score": 0.8575574159622192,
+            "document": {
+                "page_content": "|                |                |                | in TS 38.401)  |\n+----------------+----------------+----------------+----------------+\n| Inter          | Inter-gNB      | inter gNB      | Intra-gNB-CU   |\n| satellite      | handover       | hand-over      | Mobility/      |\n| hand-over      | procedure or   | procedure (See | Inter-gNB-DU   |\n|                | Intra-gNB      | clause 9.2.3   | Mobility or    |\n|                | handover       | in TR 38.300)  | Inter-gNB-CU   |\n|                | procedure (See |                | handover (See  |\n|                | clause 9.2.3   |                | clause 8.2.1.1 |\n|                | in TR 38.300)  |                | in TS 38.401)  |\n+----------------+----------------+----------------+----------------+\n| Inter access   |                | Inter AMF/UPF  | Intra-gNB      |\n| hand-over      |                | hand-over      | handover       |\n|                |                | procedure or   | procedure      |",
+                "metadata": {
+                    "source": "docs2/mds/38821-g20.md"
+                }
+            }
+        },
+        {
+            "score": 0.7429421544075012,
+            "document": {
+                "page_content": "|                  | *Data forwarding, in-sequence delivery and       |\n|                  | duplication avoidance at handover can be         |\n|                  | guaranteed between target gNB and source gNB.*   |\n|                  |                                                  |\n|                  | *2) Inter-RAT handover: Intra 5GC inter RAT      |\n|                  | mobility is supported between NR and E-UTRA.     |\n|                  | Inter RAT measurements in NR are limited to      |\n|                  | E-UTRA and the source RAT should be able to      |\n|                  | support and configure Target RAT measurement and |\n|                  | reporting. The in-sequence and lossless handover |\n|                  | is supported for the handover between gNB and    |\n|                  | ng-eNB. Both Xn and NG based inter-RAT handover  |\n|                  | between NG-RAN nodes is supported. Whether the   |\n|                  | handover is over Xn or CN is transparent to the  |",
+                "metadata": {
+                    "source": "docs2/mds/Characteristics template for 3GPP 5G NR RIT.md"
+                }
+            }
+        },
+        {
+            "score": 0.6449222564697266,
+            "document": {
+                "page_content": "+----------------+----------------+----------------+----------------+\n| NTN Hand-over  | Transparent    | Regenerative   | Regenerative   |\n| scenarios      | satellite      | satellite (gNB | satellite      |\n|                |                | on board)      | (gNB-DU on     |\n|                |                |                | board)         |\n+----------------+----------------+----------------+----------------+\n| Intra          | Intra-gNB      | intra gNB      | Intra-gNB-CU   |\n| satellite      | handover       | hand-over      | Mobilit        |\n| hand-over      | procedure      | procedure      | y/Intra-gNB-DU |\n|                |                |                | handover or    |\n|                | or Inter-gNB   |                | Inter-gNB-CU   |\n|                | handover       |                | handover (See  |\n|                | procedure      |                | clause 8.2.1.2 |\n|                |                |                | in TS 38.401)  |",
+                "metadata": {
+                    "source": "docs2/mds/38821-g20.md"
+                }
+            }
+        },
+        {
+            "score": -0.770173192024231,
+            "document": {
+                "page_content": "If the *InterFrequencyConfig-NoGap* IE is included in the *DU to CU RRC\nInformation* IE contained in the UE CONTEXT SETUP RESPONSE message, the\ngNB-CU shall, if supported, use it as described in TS 38.331 \\[8\\].\n\nIf the *ul-GapFR2-Config* IE is contained in the *DU to CU RRC\nInformation* IE that is included in the UE CONTEXT SETUP RESPONSE\nmessage, the gNB-CU shall, if supported, use it as described in TS\n38.331 \\[8\\].\n\nIf the\u00a0*TwoPHRModeMCG* IE or the *TwoPHRModeSCG* IE is contained in the\n*DU to CU RRC Information* IE that is included in the UE CONTEXT SETUP\nRESPONSE message, the gNB-CU shall, if supported, use this value as\ndescribed in TS 38.331 \\[8\\].\n\nIf the *MBSInterestIndication* IE is included in the *CU to DU RRC\nInformation* IE in the UE CONTEXT SETUP REQUEST message, the gNB-DU\nshall, if supported, take it into account when configuring resources for\nthe UE.",
+                "metadata": {
+                    "source": "docs2/mds/38473-h60.md"
+                }
+            }
+        },
+        {
+            "score": -0.8679222464561462,
+            "document": {
+                "page_content": "Direction: gNB-CU \u2192 gNB-DU.\n\n  --------------------------- ---------- ------- ----------------------- ----------------------- ------------- ----------------------\n  IE/Group Name               Presence   Range   IE type and reference   Semantics description   Criticality   Assigned Criticality\n  Message Type                M                  9.3.1.1                                         YES           ignore\n  gNB-CU UE F1AP ID           M                  9.3.1.4                                         YES           reject\n  gNB-DU UE F1AP ID           M                  9.3.1.5                                         YES           reject\n  RAN UE PDC Measurement ID   M                  INTEGER (1..16, ...)                            YES           ignore\n  --------------------------- ---------- ------- ----------------------- ----------------------- ------------- ----------------------\n\n#### 9.2.15.6 PDC MEASUREMENT FAILURE INDICATION",
+                "metadata": {
+                    "source": "docs2/mds/38473-h60.md"
+                }
+            }
+        },
+        {
+            "score": -0.9077354073524475,
+            "document": {
+                "page_content": "Direction: gNB-CU \u2192 gNB-DU.\n\n  ----------------------- ---------- ------- ------------------------ ----------------------- ------------- ----------------------\n  IE/Group Name           Presence   Range   IE type and reference    Semantics description   Criticality   Assigned Criticality\n  Message Type            M                  9.3.1.1                                          YES           ignore\n  gNB-CU UE F1AP ID       M                  9.3.1.4                                          YES           reject\n  gNB-DU UE F1AP ID       M                  9.3.1.5                                          YES           reject\n  LMF UE Measurement ID   M                  INTEGER (1.. 256, ...)                           YES           reject\n  RAN UE Measurement ID   M                  INTEGER (1.. 256, ...)                           YES           reject\n  ----------------------- ---------- ------- ------------------------ ----------------------- ------------- ----------------------",
+                "metadata": {
+                    "source": "docs2/mds/38473-gf0.md"
+                }
+            }
+        },
+        {
+            "score": -0.9077354073524475,
+            "document": {
+                "page_content": "Direction: gNB-CU \u2192 gNB-DU.\n\n  ----------------------- ---------- ------- ------------------------ ----------------------- ------------- ----------------------\n  IE/Group Name           Presence   Range   IE type and reference    Semantics description   Criticality   Assigned Criticality\n  Message Type            M                  9.3.1.1                                          YES           ignore\n  gNB-CU UE F1AP ID       M                  9.3.1.4                                          YES           reject\n  gNB-DU UE F1AP ID       M                  9.3.1.5                                          YES           reject\n  LMF UE Measurement ID   M                  INTEGER (1.. 256, ...)                           YES           reject\n  RAN UE Measurement ID   M                  INTEGER (1.. 256, ...)                           YES           reject\n  ----------------------- ---------- ------- ------------------------ ----------------------- ------------- ----------------------",
+                "metadata": {
+                    "source": "docs2/mds/38473-h60.md"
+                }
+            }
+        },
+        {
+            "score": -1.3080580234527588,
+            "document": {
+                "page_content": "NOTE 3: Inter-system HO from E-UTRA with EN-DC configuration to NR or to\nE-UTRA connected to 5GC is also supported.\n\n### 10.8.2 MR-DC with 5GC\n\nThe MN to ng-eNB/gNB Change procedure is used to transfer UE context\ndata from a source MN/SN to a target ng-eNB/gNB. Both the cases where\nthe source MN and the target node belong to the same RAT (i.e. they are\nboth ng-eNBs or both gNBs) and the cases where the source MN and the\ntarget node belong to different RATs are supported.\n\nNOTE 0: Inter-system HO from ng-eNB/gNB MN to eNB is also supported.\n\nFigure 10.8.2-1: MN to ng-eNB/gNB Change procedure\n\nFigure 10.8.2-1 shows an example signalling flow for the MN to\nng-eNB/gNB Change procedure:\n\n1\\. The source MN starts the MN to ng-eNB/gNB Change procedure by\ninitiating the Xn Handover Preparation procedure, including both MCG and\nSCG configuration.",
+                "metadata": {
+                    "source": "docs2/mds/37340-fg0.md"
+                }
+            }
+        },
+        {
+            "score": -1.4516279697418213,
+            "document": {
+                "page_content": "\\- At step 3, **The UPGW sends an End Marker packet to gNB1. Receiving\nthe End Marker packet in gNB1 including TNL ID in the tunnel header\nautomatically releases the tunnel between** the gNB1 and the UPGW for\nthis (UE, PDU session).\n\n\\- At step 4 the gNB may send a gNB Change Request message to inform NG\nCP of the new gNB ID.\n\n**This above described procedure is applicable to both eLTE eNB and\ngNB.**\n\n#### 10.2.1.3 Intra-system Inter-RAT handover with E-UTRA\n\nThere are two intra-system inter-RAT handover with E-UTRA scenarios as\nshown in Figure 10.2.1.3-1.\n\nFigure 10.2.1.3-1: Scenarios for Intra-system inter-RAT handover with\nE-UTRA\n\nNOTE 1: Intra 5G system inter-RAT handover with NGC relocation is\npending on SA2.\n\nNOTE 2: The Intra 5G inter RAT handover is normally based on Xn-based\nhandover. However NG-based handover may be used if Xn interface is not\navailable and in some cases where Xn is available.\n\n#### 10.2.1.4 Cell Reselection, Release and Redirection",
+                "metadata": {
+                    "source": "docs2/mds/38801-e00.md"
+                }
+            }
+        },
+        {
+            "score": -1.6389027833938599,
+            "document": {
+                "page_content": "If the received *CU to DU RRC Information* IE does not include source\ncell group configuration, the gNB-DU shall generate the cell group\nconfiguration using full configuration. Otherwise, delta configuration\nis allowed.\n\nIf the gNB-CU includes the SMTC information of the measured\nfrequency(ies) in the *MeasurementTimingConfiguration* IE of the *CU to\nDU RRC Information* IE that is included in the UE CONTEXT SETUP REQUEST\nmessage, the gNB-DU shall generate the measurement gaps based on the\nreceived SMTC information. Then the gNB-DU shall send the measurement\ngaps information to the gNB-CU in the *MeasGapConfig* IE of the *DU to\nCU RRC Information* IE that is included in the UE CONTEXT SETUP RESPONSE\nmessage.",
+                "metadata": {
+                    "source": "docs2/mds/38473-fh0.md"
+                }
+            }
+        },
+        {
+            "score": -1.675865650177002,
+            "document": {
+                "page_content": "\\- T~measure,NR\\_Intra~ and T~evaluate,NR\\_Intra,~ defined in section\n4.2.2.3 for intra-frequency measurements on NR cells,\n\n\\- T~measure,NR\\_Inter~ and T~evaluate,NR\\_Inter~ defined in section\n4.2.2.4 for inter-frequency measurements on NR cells and\n\n\\- T~measure,EUTRAN~ and T~evaluate,EUTRAN~ defined in sections 4.2.2.5\nfor inter-RAT E-UTRAN measurements.\n\nWhen switching from low mobility scenario or not-at-cell-edge scenario\nor low mobility and not-at-cell-edge scenario to normal mode during\ncell-reselection period, the UE shall fulfill the requirements\ncorresponding to normal mode upon fulfilling the switching criteria.\n\nNo requirement is defined for multiple transitions of scenarios within\none measurement period.\n\n#### 4.2.2.9 Measurements of intra-frequency NR cells for UE configured with relaxed measurement criterion\n\n##### 4.2.2.9.1 Introduction",
+                "metadata": {
+                    "source": "docs2/mds/38133-gh0_s0-13.md"
+                }
+            }
+        },
+        {
+            "score": -2.083951473236084,
+            "document": {
+                "page_content": "\\- T~measure,NR\\_Intra~ and T~evaluate,NR\\_Intra,~ defined in section\n4.2.2.9 for intra-frequency measurements on NR cells,\n\n\\- T~measure,NR\\_Inter~ and T~evaluate,NR\\_Inter~ defined in section\n4.2.2.10 for inter-frequency measurements on NR cells and\n\n\\- T~measure,EUTRAN~ and T~evaluate,EUTRAN~ defined in sections 4.2.2.11\nfor inter-RAT E-UTRAN measurements.\n\nWhen switching from low mobility and not-at-cell-edge scenario to low\nmobility scenario or not-at-cell-edge scenario during cell-reselection\nperiod, the UE shall fulfill the requirements corresponding to low\nmobility scenario or not-at-cell-edge scenario upon fulfilling the\nswitching criteria.",
+                "metadata": {
+                    "source": "docs2/mds/38133-i30_s0-7.md"
+                }
+            }
+        },
+        {
+            "score": -2.2927889823913574,
+            "document": {
+                "page_content": "|         |         |       |         | gNB-DU  |         |         |\n|         |         |       |         | to      |         |         |\n|         |         |       |         | g       |         |         |\n|         |         |       |         | enerate |         |         |\n|         |         |       |         | gaps.   |         |         |\n|         |         |       |         |         |         |         |\n|         |         |       |         | For     |         |         |\n|         |         |       |         | NG-RA   |         |         |\n|         |         |       |         | N,NE-DC |         |         |\n|         |         |       |         | and MN  |         |         |\n|         |         |       |         | for     |         |         |\n|         |         |       |         | NR-NR   |         |         |\n|         |         |       |         | DC,     |         |         |\n|         |         |       |         | i       |         |         |",
+                "metadata": {
+                    "source": "docs2/mds/38473-fh0.md"
+                }
+            }
+        },
+        {
+            "score": -2.30399227142334,
+            "document": {
+                "page_content": "|         |         |       |         | gNB-DU  |         |         |\n|         |         |       |         | to      |         |         |\n|         |         |       |         | g       |         |         |\n|         |         |       |         | enerate |         |         |\n|         |         |       |         | gaps.   |         |         |\n|         |         |       |         |         |         |         |\n|         |         |       |         | For     |         |         |\n|         |         |       |         | NG-RAN, |         |         |\n|         |         |       |         | NE-DC   |         |         |\n|         |         |       |         | and MN  |         |         |\n|         |         |       |         | for     |         |         |\n|         |         |       |         | NR-NR   |         |         |\n|         |         |       |         | DC,     |         |         |\n|         |         |       |         | i       |         |         |",
+                "metadata": {
+                    "source": "docs2/mds/38473-gf0.md"
+                }
+            }
+        },
+        {
+            "score": -2.332913875579834,
+            "document": {
+                "page_content": "|                      |          |           |           |           |\n| ***Indicates for an  |          |           |           |           |\n| inter-band           |          |           |           |           |\n| (NG)EN-DC/NE-DC      |          |           |           |           |\n| combination, where   |          |           |           |           |\n| the frequency range  |          |           |           |           |\n| of the E-UTRA band   |          |           |           |           |\n| is a subset of the   |          |           |           |           |\n| frequency range of   |          |           |           |           |\n| the NR band (as      |          |           |           |           |\n| specified in Table   |          |           |           |           |\n| 5.5B.4.1-1 of TS     |          |           |           |           |\n| 38.101-3 \\[4\\]),     |          |           |           |           |\n| that the UE supports |          |           |           |           |",
+                "metadata": {
+                    "source": "docs2/mds/38306-fm0.md"
+                }
+            }
+        },
+        {
+            "score": -2.3862972259521484,
+            "document": {
+                "page_content": "| inter-band     |          |           |           |                |\n| (              |          |           |           |                |\n| NG)EN-DC/NE-DC |          |           |           |                |\n| combination,   |          |           |           |                |\n| the UE         |          |           |           |                |\n| supports       |          |           |           |                |\n| intra-band     |          |           |           |                |\n| non-contiguous |          |           |           |                |\n| (              |          |           |           |                |\n| NG)EN-DC/NE-DC |          |           |           |                |\n| re             |          |           |           |                |\n| quirements.*** |          |           |           |                |\n+----------------+----------+-----------+-----------+----------------+\n| *              | BC       | No        | ***N/A*** | ***FR1 only*** |",
+                "metadata": {
+                    "source": "docs2/mds/38306-h60.md"
+                }
+            }
+        },
+        {
+            "score": -2.5612220764160156,
+            "document": {
+                "page_content": "| intra-band               |          |          |         |          |\n| (NG)EN-DC/NE-DC parts    |          |          |         |          |\n| with additional          |          |          |         |          |\n| inter-band NR/LTE CA     |          |          |         |          |\n| component\\\", this        |          |          |         |          |\n| capability applies to    |          |          |         |          |\n| the intra-band           |          |          |         |          |\n| (NG)EN-DC/NE-DC BC part. |          |          |         |          |\n+--------------------------+----------+----------+---------+----------+\n| ***pusch-ProcessingType  | FS       | No       | N/A     | N/A      |\n| 1-DifferentTB-PerSlot*** |          |          |         |          |\n|                          |          |          |         |          |\n| Indicates whether the UE |          |          |         |          |\n| capable of processing    |          |          |         |          |",
+                "metadata": {
+                    "source": "docs2/mds/38306-fm0.md"
+                }
+            }
+        },
+        {
+            "score": -2.614699602127075,
+            "document": {
+                "page_content": "| across MCG    |          |          |               |               |\n| and SCG in    |          |          |               |               |\n| TDD-TDD and   |          |          |               |               |\n| TDD-FDD       |          |          |               |               |\n| inter-band    |          |          |               |               |\n| NR-DC.***     |          |          |               |               |\n|               |          |          |               |               |\n| ***The UE     |          |          |               |               |\n| does not      |          |          |               |               |\n| include this  |          |          |               |               |\n| field if the  |          |          |               |               |\n| UE supports   |          |          |               |               |\n| simultaneous  |          |          |               |               |\n| transmission  |          |          |               |               |",
+                "metadata": {
+                    "source": "docs2/mds/38306-ge0.md"
+                }
+            }
+        },
+        {
+            "score": -2.6914753913879395,
+            "document": {
+                "page_content": "+-------+-------+-------+-------+-------+-------+-------+-------+\n| (N    |       |       |       |       |       |       |       |\n| G-RAN |       |       |       |       |       |       |       |\n| node) |       |       |       |       |       |       |       |\n| ng-   |       |       |       |       |       |       |       |\n| eNB/g |       |       |       |       |       |       |       |\n| NB-CU |       |       |       |       |       |       |       |\n| -CP/g |       |       |       |       |       |       |       |\n| NB-CU |       |       |       |       |       |       |       |\n| -UP/g |       |       |       |       |       |       |       |\n| NB-DU |       |       |       |       |       |       |       |\n| (     |       |       |       |       |       |       |       |\n| Manag |       |       |       |       |       |       |       |\n| ement |       |       |       |       |       |       |       |\n| Based |       |       |       |       |       |       |       |",
+                "metadata": {
+                    "source": "docs2/mds/32422-i00.md"
+                }
+            }
+        },
+        {
+            "score": -2.6914753913879395,
+            "document": {
+                "page_content": "+-------+-------+-------+-------+-------+-------+-------+-------+\n| (N    |       |       |       |       |       |       |       |\n| G-RAN |       |       |       |       |       |       |       |\n| node) |       |       |       |       |       |       |       |\n| ng-   |       |       |       |       |       |       |       |\n| eNB/g |       |       |       |       |       |       |       |\n| NB-CU |       |       |       |       |       |       |       |\n| -CP/g |       |       |       |       |       |       |       |\n| NB-CU |       |       |       |       |       |       |       |\n| -UP/g |       |       |       |       |       |       |       |\n| NB-DU |       |       |       |       |       |       |       |\n| (     |       |       |       |       |       |       |       |\n| Manag |       |       |       |       |       |       |       |\n| ement |       |       |       |       |       |       |       |\n| Based |       |       |       |       |       |       |       |",
+                "metadata": {
+                    "source": "docs2/mds/32422-ha0.md"
+                }
+            }
+        },
+        {
+            "score": -2.6914753913879395,
+            "document": {
+                "page_content": "+-------+-------+-------+-------+-------+-------+-------+-------+\n| (N    |       |       |       |       |       |       |       |\n| G-RAN |       |       |       |       |       |       |       |\n| node) |       |       |       |       |       |       |       |\n| ng-   |       |       |       |       |       |       |       |\n| eNB/g |       |       |       |       |       |       |       |\n| NB-CU |       |       |       |       |       |       |       |\n| -CP/g |       |       |       |       |       |       |       |\n| NB-CU |       |       |       |       |       |       |       |\n| -UP/g |       |       |       |       |       |       |       |\n| NB-DU |       |       |       |       |       |       |       |\n| (     |       |       |       |       |       |       |       |\n| Manag |       |       |       |       |       |       |       |\n| ement |       |       |       |       |       |       |       |\n| Based |       |       |       |       |       |       |       |",
+                "metadata": {
+                    "source": "docs2/mds/32422-f60_clean.md"
+                }
+            }
+        },
+        {
+            "score": -2.6914753913879395,
+            "document": {
+                "page_content": "+-------+-------+-------+-------+-------+-------+-------+-------+\n| (N    |       |       |       |       |       |       |       |\n| G-RAN |       |       |       |       |       |       |       |\n| node) |       |       |       |       |       |       |       |\n| ng-   |       |       |       |       |       |       |       |\n| eNB/g |       |       |       |       |       |       |       |\n| NB-CU |       |       |       |       |       |       |       |\n| -CP/g |       |       |       |       |       |       |       |\n| NB-CU |       |       |       |       |       |       |       |\n| -UP/g |       |       |       |       |       |       |       |\n| NB-DU |       |       |       |       |       |       |       |\n| (     |       |       |       |       |       |       |       |\n| Manag |       |       |       |       |       |       |       |\n| ement |       |       |       |       |       |       |       |\n| Based |       |       |       |       |       |       |       |",
+                "metadata": {
+                    "source": "docs2/mds/32422-gc0.md"
+                }
+            }
+        },
+        {
+            "score": -2.7608587741851807,
+            "document": {
+                "page_content": "|                  |    |     mobility     |                  |      |\n|                  |    |     procedure    |                  |      |\n|                  |    |     for          |                  |      |\n|                  |    |                  |                  |      |\n|                  |    |    E-UTRAN/UTRAN |                  |      |\n|                  |    |     if both the  |                  |      |\n|                  |    |     SGW and the  |                  |      |\n|                  |    |     MME/SGSN     |                  |      |\n|                  |    |     support      |                  |      |\n|                  |    |     NBIFOM.\\     |                  |      |\n|                  |    |     See NOTE\u00a019. |                  |      |\n|                  |    |                  |                  |      |\n|                  |    | -   eNB Change   |                  |      |\n|                  |    |     Reporting    |                  |      |",
+                "metadata": {
+                    "source": "docs2/mds/29274-e80.md"
+                }
+            }
+        },
+        {
+            "score": -2.7704081535339355,
+            "document": {
+                "page_content": "| intra-band***  |          |           |           |                |\n| (NG)***EN-DC   |          |           |           |                |\n| combination as |          |           |           |                |\n| specified in   |          |           |           |                |\n| TS 38.101-3    |          |           |           |                |\n| \\[4\\]. The UE  |          |           |           |                |\n| includes this  |          |           |           |                |\n| field only if  |          |           |           |                |\n| the UE         |          |           |           |                |\n| supports       |          |           |           |                |\n| different UL   |          |           |           |                |\n| and DL         |          |           |           |                |\n| capabilities   |          |           |           |                |\n| for the        |          |           |           |                |",
+                "metadata": {
+                    "source": "docs2/mds/38306-ge0.md"
+                }
+            }
+        },
+        {
+            "score": -2.7842159271240234,
+            "document": {
+                "page_content": "| \\- Intra-band        |          |           |           |           |\n| (NG)EN-DC/NE-DC      |          |           |           |           |\n| combination          |          |           |           |           |\n| supporting both UL   |          |           |           |           |\n| and DL intra-band    |          |           |           |           |\n| (NG)EN-DC/NE-DC      |          |           |           |           |\n| parts with           |          |           |           |           |\n| additional           |          |           |           |           |\n| inter-band NR/LTE CA |          |           |           |           |\n| component;           |          |           |           |           |\n|                      |          |           |           |           |\n| \\- Inter-band        |          |           |           |           |\n| (NG)EN-DC/NE-DC      |          |           |           |           |\n| combination, where   |          |           |           |           |",
+                "metadata": {
+                    "source": "docs2/mds/38306-fm0.md"
+                }
+            }
+        },
+        {
+            "score": -2.787529945373535,
+            "document": {
+                "page_content": "| given time in NR CA and   |          |          |         |         |\n| (NG)EN-DC/NE-DC is        |          |          |         |         |\n| supported by the UE.      |          |          |         |         |\n+---------------------------+----------+----------+---------+---------+\n| ***diffNumerologyWith     | BC       | No       | N/A     | N/A     |\n| inPUCCH-GroupLargerSCS*** |          |          |         |         |\n|                           |          |          |         |         |\n| Indicates whether UE      |          |          |         |         |\n| supports different        |          |          |         |         |\n| numerology across         |          |          |         |         |\n| carriers within a PUCCH   |          |          |         |         |\n| group and a same          |          |          |         |         |\n| numerology between DL and |          |          |         |         |\n| UL per carrier for        |          |          |         |         |",
+                "metadata": {
+                    "source": "docs2/mds/38306-fm0.md"
+                }
+            }
+        },
+        {
+            "score": -2.812948703765869,
+            "document": {
+                "page_content": "| the UE         |          |           |           |                |\n| supports       |          |           |           |                |\n| intra-band     |          |           |           |                |\n| contiguous     |          |           |           |                |\n| (              |          |           |           |                |\n| NG)EN-DC/NE-DC |          |           |           |                |\n| requirements   |          |           |           |                |\n| (see TS        |          |           |           |                |\n| 38.101-3       |          |           |           |                |\n| \\[4\\]). If the |          |           |           |                |\n| field is       |          |           |           |                |\n| absent for     |          |           |           |                |\n| such an        |          |           |           |                |\n| inter-band     |          |           |           |                |",
+                "metadata": {
+                    "source": "docs2/mds/38306-h60.md"
+                }
+            }
+        },
+        {
+            "score": -2.85683536529541,
+            "document": {
+                "page_content": "| absent for     |          |           |           |                |\n| such an        |          |           |           |                |\n| inter-band     |          |           |           |                |\n| (              |          |           |           |                |\n| NG)EN-DC/NE-DC |          |           |           |                |\n| combination,   |          |           |           |                |\n| the UE         |          |           |           |                |\n| supports       |          |           |           |                |\n| intra-band     |          |           |           |                |\n| non-contiguous |          |           |           |                |\n| (              |          |           |           |                |\n| NG)EN-DC/NE-DC |          |           |           |                |\n| re             |          |           |           |                |\n| quirements.*** |          |           |           |                |",
+                "metadata": {
+                    "source": "docs2/mds/38306-ge0.md"
+                }
+            }
+        },
+        {
+            "score": -2.953558921813965,
+            "document": {
+                "page_content": "|                |          |           |           |                |\n| \\-             |          |           |           |                |\n| ***Inter-band  |          |           |           |                |\n| (NG)EN-DC      |          |           |           |                |\n| combination,   |          |           |           |                |\n| where the      |          |           |           |                |\n| frequency      |          |           |           |                |\n| range of the   |          |           |           |                |\n| E-UTRA band is |          |           |           |                |\n| a subset of    |          |           |           |                |\n| the frequency  |          |           |           |                |\n| range of the   |          |           |           |                |\n| NR band (as    |          |           |           |                |\n| specified in   |          |           |           |                |",
+                "metadata": {
+                    "source": "docs2/mds/38306-h60.md"
+                }
+            }
+        },
+        {
+            "score": -3.01653790473938,
+            "document": {
+                "page_content": "| UL and DL            |          |           |           |           |\n| capabilities for the |          |           |           |           |\n| intra-band (NG)EN-DC |          |           |           |           |\n| band combination.*** |          |           |           |           |\n|                      |          |           |           |           |\n| When \\'both\\' is     |          |           |           |           |\n| indicated in         |          |           |           |           |\n| *in                  |          |           |           |           |\n| trabandENDC-Support* |          |           |           |           |\n| and in               |          |           |           |           |\n| *intraB              |          |           |           |           |\n| andENDC-Support-UL*, |          |           |           |           |\n| the UE supports the  |          |           |           |           |\n| following three      |          |           |           |           |",
+                "metadata": {
+                    "source": "docs2/mds/38306-fm0.md"
+                }
+            }
+        },
+        {
+            "score": -3.0357415676116943,
+            "document": {
+                "page_content": "[15](#overview-3)\n\n[18](#mobility-procedure-3)\n\n[20](#ealt.2-3-alt.2-with-relay-gw-and-pgwsgw-separated-from-initial-denb)\n\n[20](#overview-4)\n\n[21](#mobility-procedure-4)\n\n[21](#alt.4)\n\n[21](#overview-5)\n\n[22](#mobility-procedure-5)\n\n[23](#comparison)\n\n[34](#conclusions)",
+                "metadata": {
+                    "source": "docs2/mds/TR36.836v200.md"
+                }
+            }
+        },
+        {
+            "score": -3.052882194519043,
+            "document": {
+                "page_content": "| intra-band     |          |           |           |                |\n| (NG)EN-DC with |          |           |           |                |\n| MRTD and MTTD  |          |           |           |                |\n| as specified   |          |           |           |                |\n| in clause 7.5  |          |           |           |                |\n| and 7.6 of TS  |          |           |           |                |\n| 38.133 \\[5\\].  |          |           |           |                |\n| If             |          |           |           |                |\n| asynchronous   |          |           |           |                |\n| FDD-FDD        |          |           |           |                |\n| intra-band     |          |           |           |                |\n| (NG)EN-DC is   |          |           |           |                |\n| not supported, |          |           |           |                |\n| the UE         |          |           |           |                |",
+                "metadata": {
+                    "source": "docs2/mds/38306-h60.md"
+                }
+            }
+        },
+        {
+            "score": -3.052882194519043,
+            "document": {
+                "page_content": "| intra-band     |          |           |           |                |\n| (NG)EN-DC with |          |           |           |                |\n| MRTD and MTTD  |          |           |           |                |\n| as specified   |          |           |           |                |\n| in clause 7.5  |          |           |           |                |\n| and 7.6 of TS  |          |           |           |                |\n| 38.133 \\[5\\].  |          |           |           |                |\n| If             |          |           |           |                |\n| asynchronous   |          |           |           |                |\n| FDD-FDD        |          |           |           |                |\n| intra-band     |          |           |           |                |\n| (NG)EN-DC is   |          |           |           |                |\n| not supported, |          |           |           |                |\n| the UE         |          |           |           |                |",
+                "metadata": {
+                    "source": "docs2/mds/38306-ge0.md"
+                }
+            }
+        },
+        {
+            "score": -3.1571156978607178,
+            "document": {
+                "page_content": "|                      |          |           |           |           |\n| \\- Inter-band        |          |           |           |           |\n| (NG)EN-DC            |          |           |           |           |\n| combination, where   |          |           |           |           |\n| the frequency range  |          |           |           |           |\n| of the E-UTRA band   |          |           |           |           |\n| is a subset of the   |          |           |           |           |\n| frequency range of   |          |           |           |           |\n| the NR band (as      |          |           |           |           |\n| specified in Table   |          |           |           |           |\n| 5.5B.4.1-1 of TS     |          |           |           |           |\n| 38.101-3 \\[4\\]).     |          |           |           |           |\n|                      |          |           |           |           |\n| If this capability   |          |           |           |           |",
+                "metadata": {
+                    "source": "docs2/mds/38306-fm0.md"
+                }
+            }
+        },
+        {
+            "score": -3.2065227031707764,
+            "document": {
+                "page_content": "| (NG)EN-DC/NE-DC      |          |           |           |           |\n| combination          |          |           |           |           |\n| supporting both UL   |          |           |           |           |\n| and DL intra-band    |          |           |           |           |\n| (NG)EN-DC/NE-DC      |          |           |           |           |\n| parts with           |          |           |           |           |\n| additional           |          |           |           |           |\n| inter-band NR/LTE CA |          |           |           |           |\n| component\\\", this    |          |           |           |           |\n| capability applies   |          |           |           |           |\n| to the intra-band    |          |           |           |           |\n| (NG)EN-DC/NE-DC BC   |          |           |           |           |\n| part.                |          |           |           |           |\n+----------------------+----------+-----------+-----------+-----------+",
+                "metadata": {
+                    "source": "docs2/mds/38306-fm0.md"
+                }
+            }
+        },
+        {
+            "score": -3.261631488800049,
+            "document": {
+                "page_content": "| **supporting both UL  |          |          |           |           |\n| and DL intra-band     |          |          |           |           |\n| (NG)EN-DC/NE-DC parts |          |          |           |           |\n| with additional       |          |          |           |           |\n| inter-band NR/LTE CA  |          |          |           |           |\n| component**;          |          |          |           |           |\n|                       |          |          |           |           |\n| \\- Inter-band         |          |          |           |           |\n| (NG)EN-DC/NE-DC       |          |          |           |           |\n| combination, where    |          |          |           |           |\n| the frequency range   |          |          |           |           |\n| of the E-UTRA band is |          |          |           |           |\n| a subset of the       |          |          |           |           |\n| frequency range of    |          |          |           |           |",
+                "metadata": {
+                    "source": "docs2/mds/38306-ge0.md"
+                }
+            }
+        },
+        {
+            "score": -3.26312255859375,
+            "document": {
+                "page_content": "| the NR band (as      |          |           |           |           |\n| specified in Table   |          |           |           |           |\n| 5.5B.4.1-1 of TS     |          |           |           |           |\n| 38.101-3 \\[4\\]).     |          |           |           |           |\n|                      |          |           |           |           |\n| If this capability   |          |           |           |           |\n| is included in an    |          |           |           |           |\n| \\\"Intra-band         |          |           |           |           |\n| contiguous (NG)EN-DC |          |           |           |           |\n| combination          |          |           |           |           |\n| supporting both UL   |          |           |           |           |\n| and DL intra-band    |          |           |           |           |\n| (NG)EN-DC parts with |          |           |           |           |\n| additional           |          |           |           |           |",
+                "metadata": {
+                    "source": "docs2/mds/38306-fm0.md"
+                }
+            }
+        },
+        {
+            "score": -3.3063101768493652,
+            "document": {
+                "page_content": "| In case of    |          |          |               |               |\n| NR-DC, it     |          |          |               |               |\n| indicates     |          |          |               |               |\n| whether the   |          |          |               |               |\n| UE supports   |          |          |               |               |\n| different     |          |          |               |               |\n| numerologies  |          |          |               |               |\n| across NR     |          |          |               |               |\n| carriers      |          |          |               |               |\n| within the    |          |          |               |               |\n| same NR PUCCH |          |          |               |               |\n| group in MCG  |          |          |               |               |\n| (in FR1) up   |          |          |               |               |\n| to two        |          |          |               |               |",
+                "metadata": {
+                    "source": "docs2/mds/38306-h60.md"
+                }
+            }
+        },
+        {
+            "score": -3.3531126976013184,
+            "document": {
+                "page_content": "<p>Note 8: Intra-band non-contiguous + Intra-band contiguous: If in the CA Configuration UE supports multiple CC Combinations with the same N<sub>RB_agg</sub> , choose the Combination with N<sub>RB_CC1</sub> = N<sub>RB_CC2</sub> for testing. If no such combination is supported, choose Combination with maximum N<sub>RB_CC1</sub> for testing.</p></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n</tbody>\n</table>",
+                "metadata": {
+                    "source": "docs2/mds/36521-1-i20_s07e-s07j.md"
+                }
+            }
+        },
+        {
+            "score": -3.3531126976013184,
+            "document": {
+                "page_content": "<p>Note 8: Intra-band non-contiguous + Intra-band contiguous: If in the CA Configuration UE supports multiple CC Combinations with the same N<sub>RB_agg</sub> , choose the Combination with N<sub>RB_CC1</sub> = N<sub>RB_CC2</sub> for testing. If no such combination is supported, choose Combination with maximum N<sub>RB_CC1</sub> for testing.</p></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n</tbody>\n</table>",
+                "metadata": {
+                    "source": "docs2/mds/36521-1-i20_s07e-s07j.md"
+                }
+            }
+        },
+        {
+            "score": -3.3531126976013184,
+            "document": {
+                "page_content": "<p>Note 8: Intra-band non-contiguous + Intra-band contiguous: If in the CA Configuration UE supports multiple CC Combinations with the same N<sub>RB_agg</sub> , choose the Combination with N<sub>RB_CC1</sub> = N<sub>RB_CC2</sub> for testing. If no such combination is supported, choose Combination with maximum N<sub>RB_CC1</sub> for testing.</p></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n</tbody>\n</table>",
+                "metadata": {
+                    "source": "docs2/mds/36521-1-i20_s07e-s07j.md"
+                }
+            }
+        },
+        {
+            "score": -3.3720617294311523,
+            "document": {
+                "page_content": "| combination    |          |           |           |                |\n| supports       |          |           |           |                |\n| intra-band     |          |           |           |                |\n| (NG)EN-DC in   |          |           |           |                |\n| DL and UL,     |          |           |           |                |\n| this field     |          |           |           |                |\n| indicates the  |          |           |           |                |\n| common         |          |           |           |                |\n| capability for |          |           |           |                |\n| both DL and    |          |           |           |                |\n| UL. If         |          |           |           |                |\n| *intrabandEN   |          |           |           |                |\n| DC-Support-UL* |          |           |           |                |\n| is included,   |          |           |           |                |",
+                "metadata": {
+                    "source": "docs2/mds/38306-h60.md"
+                }
+            }
+        },
+        {
+            "score": -3.420517921447754,
+            "document": {
+                "page_content": "| \\\"Intra-band   |          |           |           |                |\n| (NG)EN-DC      |          |           |           |                |\n| combination    |          |           |           |                |\n| supporting     |          |           |           |                |\n| both UL and DL |          |           |           |                |\n| intra-band     |          |           |           |                |\n| (NG)EN-DC      |          |           |           |                |\n| parts with     |          |           |           |                |\n| additional     |          |           |           |                |\n| inter-band     |          |           |           |                |\n| NR/LTE CA      |          |           |           |                |\n| component\\\" or |          |           |           |                |\n| in an          |          |           |           |                |\n| \\\"Intra-band   |          |           |           |                |",
+                "metadata": {
+                    "source": "docs2/mds/38306-h60.md"
+                }
+            }
+        },
+        {
+            "score": -3.420517921447754,
+            "document": {
+                "page_content": "| \\\"Intra-band   |          |           |           |                |\n| (NG)EN-DC      |          |           |           |                |\n| combination    |          |           |           |                |\n| supporting     |          |           |           |                |\n| both UL and DL |          |           |           |                |\n| intra-band     |          |           |           |                |\n| (NG)EN-DC      |          |           |           |                |\n| parts with     |          |           |           |                |\n| additional     |          |           |           |                |\n| inter-band     |          |           |           |                |\n| NR/LTE CA      |          |           |           |                |\n| component\\\" or |          |           |           |                |\n| in an          |          |           |           |                |\n| \\\"Intra-band   |          |           |           |                |",
+                "metadata": {
+                    "source": "docs2/mds/38306-ge0.md"
+                }
+            }
+        },
+        {
+            "score": -3.4568395614624023,
+            "document": {
+                "page_content": "| *interBa                         |                                  |\n| ndMRDC-WithOverlapDL-Bands-r16*, |                                  |\n| when UE capability               |                                  |\n| *interBandContiguousMRDC* is     |                                  |\n| indicated, the minimum           |                                  |\n| requirements for                 |                                  |\n| intra-band-contiguous EN-DC also |                                  |\n| should be met in addtion to      |                                  |\n| intra-band non-contiguous        |                                  |\n| EN-DC*.*                         |                                  |\n|                                  |                                  |\n| NOTE 7: For UEs not indicating   |                                  |\n| *interBa                         |                                  |\n| ndMRDC-WithOverlapDL-Bands-r16*, |                                  |",
+                "metadata": {
+                    "source": "docs2/mds/38521-3-i00.md"
+                }
+            }
+        },
+        {
+            "score": -3.4568395614624023,
+            "document": {
+                "page_content": "| *interBa                         |                                  |\n| ndMRDC-WithOverlapDL-Bands-r16*, |                                  |\n| when UE capability               |                                  |\n| *interBandContiguousMRDC* is     |                                  |\n| indicated, the minimum           |                                  |\n| requirements for                 |                                  |\n| intra-band-contiguous EN-DC also |                                  |\n| should be met in addtion to      |                                  |\n| intra-band non-contiguous        |                                  |\n| EN-DC*.*                         |                                  |\n|                                  |                                  |\n| NOTE 7: For UEs not indicating   |                                  |\n| *interBa                         |                                  |\n| ndMRDC-WithOverlapDL-Bands-r16*, |                                  |",
+                "metadata": {
+                    "source": "docs2/mds/38521-3-ha0.md"
+                }
+            }
+        },
+        {
+            "score": -3.4787018299102783,
+            "document": {
+                "page_content": "\\- In NR-DC, for UEs configured with E-UTRAN measurements as described\nin table 9.1.2-3 in TS 38.133 \\[8\\];\n\n\\- In MR-DC, for UEs that support either per-UE or per-FR gaps, when the\nconditions to measure SSB based inter-frequency measurement or SSB based\nintra-frequency measurement as described in clause 9.2.4 in TS 38.300\n\\[3\\] are met;\n\nIf per-UE gap is used, the MN decides the gap pattern and the related\ngap sharing configuration. If per-FR gap is used, in EN-DC and NGEN-DC,\nthe MN decides the FR1 gap pattern and the related gap sharing\nconfiguration for FR1, while the SN decides the FR2 gap pattern and the\nrelated gap sharing configuration for FR2; in NE-DC and NR-DC, the MN\ndecides both the FR1 and FR2 gap patterns and the related gap sharing\nconfigurations.",
+                "metadata": {
+                    "source": "docs2/mds/37340-fg0.md"
+                }
+            }
+        },
+        {
+            "score": -3.482513666152954,
+            "document": {
+                "page_content": "| *interBa                         |                                  |\n| ndMRDC-WithOverlapDL-Bands-r16*, |                                  |\n| when UE capability               |                                  |\n| *interBandContiguousMRDC* is     |                                  |\n| indicated, the minimum           |                                  |\n| requirements for                 |                                  |\n| intra-band-contiguous EN-DC also |                                  |\n| should be met in addtion to      |                                  |\n| intra-band non-contiguous        |                                  |\n| EN-DC*.*                         |                                  |\n|                                  |                                  |\n| NOTE 11: For UEs not indicating  |                                  |\n| *interBa                         |                                  |\n| ndMRDC-WithOverlapDL-Bands-r16*, |                                  |",
+                "metadata": {
+                    "source": "docs2/mds/38521-3-i00.md"
+                }
+            }
+        },
+        {
+            "score": -3.482513666152954,
+            "document": {
+                "page_content": "| *interBa                         |                                  |\n| ndMRDC-WithOverlapDL-Bands-r16*, |                                  |\n| when UE capability               |                                  |\n| *interBandContiguousMRDC* is     |                                  |\n| indicated, the minimum           |                                  |\n| requirements for                 |                                  |\n| intra-band-contiguous EN-DC also |                                  |\n| should be met in addtion to      |                                  |\n| intra-band non-contiguous        |                                  |\n| EN-DC*.*                         |                                  |\n|                                  |                                  |\n| NOTE 11: For UEs not indicating  |                                  |\n| *interBa                         |                                  |\n| ndMRDC-WithOverlapDL-Bands-r16*, |                                  |",
+                "metadata": {
+                    "source": "docs2/mds/38521-3-ha0.md"
+                }
+            }
+        },
+        {
+            "score": -3.4833335876464844,
+            "document": {
+                "page_content": "<p>3-2) For EN-DC/NE-DC UE with two NR PUCCH groups, different numerologies across NR carriers up to two different numerologies within an NR PUCCH group in FR1 wherein NR PUCCH is sent on the carrier with larger SCS, and same numerology across NR carriers within another NR PUCCH group in FR2 for data/control channel at a given time</p>\n<p>4) For NR DC UE, different numerologies across NR carriers within the same NR PUCCH group in MCG (in FR1) and up to two different numerologies within the same NR PUCCH group wherein NR PUCCH is sent on the carrier with larger SCS for data/control channel at a given time; and same numerology across NR carriers in SCG (in FR2).</p></td>\n<td>6-5</td>\n<td><em>diffNumerologyWithinPUCCH-GroupLargerSCS</em></td>\n<td><em>CA-ParametersNR-v1560</em></td>\n<td>n/a</td>\n<td>n/a</td>\n<td><p>The terminologies 'UL' and 'carrier' in this FG do not refer to 'SUL'.</p>\n<p>NR PUCCH is sent on a carrier with SCS not smaller than SCS of any DL carriers corresponding to the NR PUCCH group.</p>",
+                "metadata": {
+                    "source": "docs2/mds/38822-h10.md"
+                }
+            }
+        },
+        {
+            "score": -3.4833335876464844,
+            "document": {
+                "page_content": "<p>3-2) For EN-DC/NE-DC UE with two NR PUCCH groups, different numerologies across NR carriers up to two different numerologies within an NR PUCCH group in FR1 wherein NR PUCCH is sent on the carrier with larger SCS, and same numerology across NR carriers within another NR PUCCH group in FR2 for data/control channel at a given time</p>\n<p>4) For NR DC UE, different numerologies across NR carriers within the same NR PUCCH group in MCG (in FR1) and up to two different numerologies within the same NR PUCCH group wherein NR PUCCH is sent on the carrier with larger SCS for data/control channel at a given time; and same numerology across NR carriers in SCG (in FR2).</p></td>\n<td>6-5</td>\n<td><em>diffNumerologyWithinPUCCH-GroupLargerSCS</em></td>\n<td><em>CA-ParametersNR-v1560</em></td>\n<td>n/a</td>\n<td>n/a</td>\n<td><p>The terminologies 'UL' and 'carrier' in this FG do not refer to 'SUL'.</p>\n<p>NR PUCCH is sent on a carrier with SCS not smaller than SCS of any DL carriers corresponding to the NR PUCCH group.</p>",
+                "metadata": {
+                    "source": "docs2/mds/38822-f01.md"
+                }
+            }
+        },
+        {
+            "score": -3.4833335876464844,
+            "document": {
+                "page_content": "<p>3-2) For EN-DC/NE-DC UE with two NR PUCCH groups, different numerologies across NR carriers up to two different numerologies within an NR PUCCH group in FR1 wherein NR PUCCH is sent on the carrier with larger SCS, and same numerology across NR carriers within another NR PUCCH group in FR2 for data/control channel at a given time</p>\n<p>4) For NR DC UE, different numerologies across NR carriers within the same NR PUCCH group in MCG (in FR1) and up to two different numerologies within the same NR PUCCH group wherein NR PUCCH is sent on the carrier with larger SCS for data/control channel at a given time; and same numerology across NR carriers in SCG (in FR2).</p></td>\n<td>6-5</td>\n<td><em>diffNumerologyWithinPUCCH-GroupLargerSCS</em></td>\n<td><em>CA-ParametersNR-v1560</em></td>\n<td>n/a</td>\n<td>n/a</td>\n<td><p>The terminologies 'UL' and 'carrier' in this FG do not refer to 'SUL'.</p>\n<p>NR PUCCH is sent on a carrier with SCS not smaller than SCS of any DL carriers corresponding to the NR PUCCH group.</p>",
+                "metadata": {
+                    "source": "docs2/mds/38822-g40.md"
+                }
+            }
+        },
+        {
+            "score": -3.5607147216796875,
+            "document": {
+                "page_content": "| (NG)EN-DC band |          |           |           |                |\n| c              |          |           |           |                |\n| ombination.*** |          |           |           |                |\n|                |          |           |           |                |\n| When \\'both\\'  |          |           |           |                |\n| is indicated   |          |           |           |                |\n| in             |          |           |           |                |\n| *intraban      |          |           |           |                |\n| dENDC-Support* |          |           |           |                |\n| and in         |          |           |           |                |\n| *intraBandEND  |          |           |           |                |\n| C-Support-UL*, |          |           |           |                |\n| the UE         |          |           |           |                |\n| supports the   |          |           |           |                |",
+                "metadata": {
+                    "source": "docs2/mds/38306-h60.md"
+                }
+            }
+        },
+        {
+            "score": -3.577019214630127,
+            "document": {
+                "page_content": "| (              |          |           |           |                |\n| NG)EN-DC/NE-DC |          |           |           |                |\n| parts with     |          |           |           |                |\n| additional     |          |           |           |                |\n| inter-band     |          |           |           |                |\n| NR/LTE CA      |          |           |           |                |\n| component;     |          |           |           |                |\n|                |          |           |           |                |\n| \\-             |          |           |           |                |\n| ***Inter-band  |          |           |           |                |\n| (              |          |           |           |                |\n| NG)EN-DC/NE-DC |          |           |           |                |\n| combination,   |          |           |           |                |\n| where the      |          |           |           |                |",
+                "metadata": {
+                    "source": "docs2/mds/38306-ge0.md"
+                }
+            }
+        },
+        {
+            "score": -3.6217169761657715,
+            "document": {
+                "page_content": "| UE supports simultaneous        |      |    |           |           |\n| transmission with same or       |      |    |           |           |\n| different numerologies in CA,   |      |    |           |           |\n| or indicating the UE supports   |      |    |           |           |\n| different numerologies on NR UL |      |    |           |           |\n| and SUL within one cell.        |      |    |           |           |\n| Support of simultaneous         |      |    |           |           |\n| transmissions with same         |      |    |           |           |\n| numerology for intra-band NR CA |      |    |           |           |\n| including both contiguous and   |      |    |           |           |\n| non-contiguous is mandatory     |      |    |           |           |\n| with capability in both FR1 and |      |    |           |           |\n| FR2. Support of simultaneous    |      |    |           |           |\n| transmission with two different |      |    |           |           |",
+                "metadata": {
+                    "source": "docs2/mds/38306-h60.md"
+                }
+            }
+        },
+        {
+            "score": -3.6217169761657715,
+            "document": {
+                "page_content": "| UE supports simultaneous        |      |    |           |           |\n| transmission with same or       |      |    |           |           |\n| different numerologies in CA,   |      |    |           |           |\n| or indicating the UE supports   |      |    |           |           |\n| different numerologies on NR UL |      |    |           |           |\n| and SUL within one cell.        |      |    |           |           |\n| Support of simultaneous         |      |    |           |           |\n| transmissions with same         |      |    |           |           |\n| numerology for intra-band NR CA |      |    |           |           |\n| including both contiguous and   |      |    |           |           |\n| non-contiguous is mandatory     |      |    |           |           |\n| with capability in both FR1 and |      |    |           |           |\n| FR2. Support of simultaneous    |      |    |           |           |\n| transmission with two different |      |    |           |           |",
+                "metadata": {
+                    "source": "docs2/mds/38306-ge0.md"
+                }
+            }
+        },
+        {
+            "score": -3.632964849472046,
+            "document": {
+                "page_content": "| UE supports  |          |           |              |              |\n| HO between   |          |           |              |              |\n| FR1 and      |          |           |              |              |\n| FR2-2. This  |          |           |              |              |\n| field only   |          |           |              |              |\n| applies to   |          |           |              |              |\n| NR           |          |           |              |              |\n| SA           |          |           |              |              |\n| /NR-DC/NE-DC |          |           |              |              |\n| (e.g. PCell  |          |           |              |              |\n| handover)    |          |           |              |              |\n| and PSCell   |          |           |              |              |\n| change when  |          |           |              |              |\n| (NG          |          |           |              |              |",
+                "metadata": {
+                    "source": "docs2/mds/38306-h60.md"
+                }
+            }
+        },
+        {
+            "score": -3.656703472137451,
+            "document": {
+                "page_content": "|                |                |                |                |\n|                |                |                | **MS:**        |\n|                |                |                | Proceed per Iu |\n|                |                |                | or A/Gb mode   |\n|                |                |                | GAN            |\n|                |                |                | procedures.    |\n+----------------+----------------+----------------+----------------+\n| NOTE: The      |                |                |                |\n| GANC\\'s choice |                |                |                |\n| of Iu-mode     |                |                |                |\n| versus         |                |                |                |\n| A/Gb-mode may  |                |                |                |\n| be based on    |                |                |                |\n| other          |                |                |                |",
+                "metadata": {
+                    "source": "docs2/mds/43902-b00.md"
+                }
+            }
+        },
+        {
+            "score": -3.656703472137451,
+            "document": {
+                "page_content": "|                |                |                |                |\n|                |                |                | **MS:**        |\n|                |                |                | Proceed per Iu |\n|                |                |                | or A/Gb mode   |\n|                |                |                | GAN            |\n|                |                |                | procedures.    |\n+----------------+----------------+----------------+----------------+\n| NOTE: The      |                |                |                |\n| GANC\\'s choice |                |                |                |\n| of Iu-mode     |                |                |                |\n| versus         |                |                |                |\n| A/Gb-mode may  |                |                |                |\n| be based on    |                |                |                |\n| other          |                |                |                |",
+                "metadata": {
+                    "source": "docs2/mds/43902-f00.md"
+                }
+            }
+        },
+        {
+            "score": -3.6567037105560303,
+            "document": {
+                "page_content": "|                |                |                |                |\n|                |                |                | **MS:**        |\n|                |                |                | Proceed per Iu |\n|                |                |                | or A/Gb mode   |\n|                |                |                | GAN            |\n|                |                |                | procedures.    |\n+----------------+----------------+----------------+----------------+\n| NOTE: The      |                |                |                |\n| GANC\\'s choice |                |                |                |\n| of Iu-mode     |                |                |                |\n| versus         |                |                |                |\n| A/Gb-mode may  |                |                |                |\n| be based on    |                |                |                |\n| other          |                |                |                |",
+                "metadata": {
+                    "source": "docs2/mds/43902-c10.md"
+                }
+            }
+        },
+        {
+            "score": -3.6567037105560303,
+            "document": {
+                "page_content": "|                |                |                |                |\n|                |                |                | **MS:**        |\n|                |                |                | Proceed per Iu |\n|                |                |                | or A/Gb mode   |\n|                |                |                | GAN            |\n|                |                |                | procedures.    |\n+----------------+----------------+----------------+----------------+\n| NOTE: The      |                |                |                |\n| GANC\\'s choice |                |                |                |\n| of Iu-mode     |                |                |                |\n| versus         |                |                |                |\n| A/Gb-mode may  |                |                |                |\n| be based on    |                |                |                |\n| other          |                |                |                |",
+                "metadata": {
+                    "source": "docs2/mds/43902-g00.md"
+                }
+            }
+        },
+        {
+            "score": -3.6654858589172363,
+            "document": {
+                "page_content": "| inter-band (NG)EN-DC   |          |          |           |          |\n| without intra-band     |          |          |           |          |\n| (NG)EN-DC component,   |          |          |           |          |\n| inter-band NE-DC       |          |          |           |          |\n| without intra-band     |          |          |           |          |\n| NE-DC component and    |          |          |           |          |\n| intra-band             |          |          |           |          |\n| (NG)EN-DC/NE-DC with   |          |          |           |          |\n| additional inter-band  |          |          |           |          |\n| NR CA component, the   |          |          |           |          |\n| field defines the      |          |          |           |          |\n| bandwidth combinations |          |          |           |          |\n| for the NR part of the |          |          |           |          |\n| band combination. For  |          |          |           |          |",
+                "metadata": {
+                    "source": "docs2/mds/38306-ge0.md"
+                }
+            }
+        },
+        {
+            "score": -3.7901039123535156,
+            "document": {
+                "page_content": "| for the        |          |           |           |                |\n| intra-band     |          |           |           |                |\n| (NG)EN-DC band |          |           |           |                |\n| c              |          |           |           |                |\n| ombination.*** |          |           |           |                |\n|                |          |           |           |                |\n| When \\'both\\'  |          |           |           |                |\n| is indicated   |          |           |           |                |\n| in             |          |           |           |                |\n| *intraban      |          |           |           |                |\n| dENDC-Support* |          |           |           |                |\n| and in         |          |           |           |                |\n| *intraBandEND  |          |           |           |                |\n| C-Support-UL*, |          |           |           |                |",
+                "metadata": {
+                    "source": "docs2/mds/38306-ge0.md"
+                }
+            }
+        },
+        {
+            "score": -3.8836135864257812,
+            "document": {
+                "page_content": "| (               |          |          |           |                |\n| NG)EN-DC/NE-DC, |          |          |           |                |\n| intra-band CA   |          |          |           |                |\n| and FDM based   |          |          |           |                |\n| ULSUP.          |          |          |           |                |\n|                 |          |          |           |                |\n| This capability |          |          |           |                |\n| applies to:     |          |          |           |                |\n|                 |          |          |           |                |\n| \\- Intra-band   |          |          |           |                |\n| (NG)EN-DC/NE-DC |          |          |           |                |\n| combination     |          |          |           |                |\n| without         |          |          |           |                |\n| additional      |          |          |           |                |",
+                "metadata": {
+                    "source": "docs2/mds/38306-h60.md"
+                }
+            }
+        },
+        {
+            "score": -3.9640071392059326,
+            "document": {
+                "page_content": "| *in                  |          |           |           |           |\n| traBandENDC-Support* |          |           |           |           |\n| indicates the DL     |          |           |           |           |\n| capability.          |          |           |           |           |\n+----------------------+----------+-----------+-----------+-----------+\n| ***intraba           | BC       | No        | ***N/A*** | ***N/A*** |\n| ndENDC-Support-UL*** |          |           |           |           |\n|                      |          |           |           |           |\n| ***Indicates whether |          |           |           |           |\n| the UE supports      |          |           |           |           |\n| intra-band***        |          |           |           |           |\n| (NG)***EN-DC in UL   |          |           |           |           |\n| with only            |          |           |           |           |\n| non-contiguous       |          |           |           |           |",
+                "metadata": {
+                    "source": "docs2/mds/38306-fm0.md"
+                }
+            }
+        },
+        {
+            "score": -4.092750549316406,
+            "document": {
+                "page_content": "| \\\"Intra-band   |          |           |           |                |\n| (NG)EN-DC      |          |           |           |                |\n| combination    |          |           |           |                |\n| without        |          |           |           |                |\n| supporting UL  |          |           |           |                |\n| in both the    |          |           |           |                |\n| bands of the   |          |           |           |                |\n| intra-band     |          |           |           |                |\n| (NG)EN-DC UL   |          |           |           |                |\n| part\\\", this   |          |           |           |                |\n| capability     |          |           |           |                |\n| applies to the |          |           |           |                |\n| intra-band     |          |           |           |                |\n| (NG)EN-DC BC   |          |           |           |                |",
+                "metadata": {
+                    "source": "docs2/mds/38306-h60.md"
+                }
+            }
+        },
+        {
+            "score": -4.092750549316406,
+            "document": {
+                "page_content": "| \\\"Intra-band   |          |           |           |                |\n| (NG)EN-DC      |          |           |           |                |\n| combination    |          |           |           |                |\n| without        |          |           |           |                |\n| supporting UL  |          |           |           |                |\n| in both the    |          |           |           |                |\n| bands of the   |          |           |           |                |\n| intra-band     |          |           |           |                |\n| (NG)EN-DC UL   |          |           |           |                |\n| part\\\", this   |          |           |           |                |\n| capability     |          |           |           |                |\n| applies to the |          |           |           |                |\n| intra-band     |          |           |           |                |\n| (NG)EN-DC BC   |          |           |           |                |",
+                "metadata": {
+                    "source": "docs2/mds/38306-ge0.md"
+                }
+            }
+        },
+        {
+            "score": -4.103292465209961,
+            "document": {
+                "page_content": "|       |       |       |       | and   |       |       |       |\n|       |       |       |       | Inter |       |       |       |\n|       |       |       |       | -band |       |       |       |\n|       |       |       |       | CA or |       |       |       |\n|       |       |       |       | 5DL   |       |       |       |\n|       |       |       |       | with  |       |       |       |\n|       |       |       |       | Intra |       |       |       |\n|       |       |       |       | -band |       |       |       |\n|       |       |       |       | non-  |       |       |       |\n|       |       |       |       | conti |       |       |       |\n|       |       |       |       | guous |       |       |       |\n|       |       |       |       | and   |       |       |       |\n|       |       |       |       | Intra |       |       |       |\n|       |       |       |       | -band |       |       |       |\n|       |       |       |       | conti |       |       |       |",
+                "metadata": {
+                    "source": "docs2/mds/36521-2-i20.md"
+                }
+            }
+        },
+        {
+            "score": -4.183666229248047,
+            "document": {
+                "page_content": "| is absent and  |          |           |           |                |\n| the band       |          |           |           |                |\n| combination    |          |           |           |                |\n| supports       |          |           |           |                |\n| intra-band     |          |           |           |                |\n| (NG)EN-DC in   |          |           |           |                |\n| DL and UL,     |          |           |           |                |\n| this field     |          |           |           |                |\n| indicates the  |          |           |           |                |\n| common         |          |           |           |                |\n| capability for |          |           |           |                |\n| both DL and    |          |           |           |                |\n| UL. If         |          |           |           |                |\n| *intrabandEN   |          |           |           |                |",
+                "metadata": {
+                    "source": "docs2/mds/38306-ge0.md"
+                }
+            }
+        },
+        {
+            "score": -4.197546005249023,
+            "document": {
+                "page_content": "| given (NG)EN-DC/NE-DC |          |          |           |           |\n| and/or NR CA band     |          |          |           |           |\n| combination.          |          |          |           |           |\n+-----------------------+----------+----------+-----------+-----------+\n| **                    | BC       | No       | N/A       | N/A       |\n| *ca-ParametersNRDC*** |          |          |           |           |\n|                       |          |          |           |           |\n| Indicates whether the |          |          |           |           |\n| UE supports NR-DC for |          |          |           |           |\n| the band combination. |          |          |           |           |\n| It contains the NR    |          |          |           |           |\n| band combination      |          |          |           |           |\n| parameters applicable |          |          |           |           |\n| across MCG and SCG.   |          |          |           |           |",
+                "metadata": {
+                    "source": "docs2/mds/38306-h60.md"
+                }
+            }
+        },
+        {
+            "score": -4.250850677490234,
+            "document": {
+                "page_content": "|                |          |           |           |                |\n| If this        |          |           |           |                |\n| capability is  |          |           |           |                |\n| included in an |          |           |           |                |\n| \\\"Intra-band   |          |           |           |                |\n| (              |          |           |           |                |\n| NG)EN-DC/NE-DC |          |           |           |                |\n| combination    |          |           |           |                |\n| supporting     |          |           |           |                |\n| both UL and DL |          |           |           |                |\n| intra-band     |          |           |           |                |\n| (              |          |           |           |                |\n| NG)EN-DC/NE-DC |          |           |           |                |\n| parts with     |          |           |           |                |",
+                "metadata": {
+                    "source": "docs2/mds/38306-ge0.md"
+                }
+            }
+        },
+        {
+            "score": -4.324193477630615,
+            "document": {
+                "page_content": "| intra-band***  |          |           |           |                |\n| (NG)***EN-DC   |          |           |           |                |\n| in UL with     |          |           |           |                |\n| only           |          |           |           |                |\n| non-contiguous |          |           |           |                |\n| spectrum, or   |          |           |           |                |\n| with both      |          |           |           |                |\n| contiguous and |          |           |           |                |\n| non-contiguous |          |           |           |                |\n| spectrum for   |          |           |           |                |\n| the            |          |           |           |                |\n| intra-band***  |          |           |           |                |\n| (NG)***EN-DC   |          |           |           |                |\n| combination as |          |           |           |                |",
+                "metadata": {
+                    "source": "docs2/mds/38306-h60.md"
+                }
+            }
+        },
+        {
+            "score": -4.4695940017700195,
+            "document": {
+                "page_content": "+----------------------+----------------------+----------------------+\n| **Inter-band EN-DC   | **E-UTRA or NR       | **\u0394R~IB,c~ (dB)**    |\n| configuration**      | Band**               |                      |\n+======================+======================+======================+\n| DC\\_1-3\\_n28         | n28                  | 0.2                  |\n+----------------------+----------------------+----------------------+\n| DC\\_1\\_n3-n28        | n28                  | 0.2                  |\n+----------------------+----------------------+----------------------+\n| DC\\_1-3\\_n41         | n41 or 41            | 0^3^                 |\n|                      |                      |                      |\n| DC\\_1-41\\_n3         |                      |                      |\n|                      |                      |                      |\n| DC\\_1\\_n3-n41        |                      |                      |\n+----------------------+----------------------+----------------------+",
+                "metadata": {
+                    "source": "docs2/mds/38101-3-hb2_s06-XX.md"
+                }
+            }
+        },
+        {
+            "score": -4.495275497436523,
+            "document": {
+                "page_content": "| \\- Intra-band  |          |           |           |                |\n| (              |          |           |           |                |\n| NG)EN-DC/NE-DC |          |           |           |                |\n| component      |          |           |           |                |\n|                |          |           |           |                |\n| \\- Inter-band  |          |           |           |                |\n| (              |          |           |           |                |\n| NG)EN-DC/NE-DC |          |           |           |                |\n| component      |          |           |           |                |\n| where the      |          |           |           |                |\n| frequency      |          |           |           |                |\n| range of the   |          |           |           |                |\n| E-UTRA band is |          |           |           |                |\n| a subset of    |          |           |           |                |",
+                "metadata": {
+                    "source": "docs2/mds/38306-ge0.md"
+                }
+            }
+        },
+        {
+            "score": -4.771171569824219,
+            "document": {
+                "page_content": "| (NG)***EN-DC         |          |           |           |           |\n| combination.***      |          |           |           |           |\n|                      |          |           |           |           |\n| If                   |          |           |           |           |\n| *intra               |          |           |           |           |\n| bandENDC-Support-UL* |          |           |           |           |\n| is absent and the    |          |           |           |           |\n| band combination     |          |           |           |           |\n| supports intra-band  |          |           |           |           |\n| (NG)EN-DC only in    |          |           |           |           |\n| DL, this field       |          |           |           |           |\n| indicates the DL     |          |           |           |           |\n| capability. If       |          |           |           |           |\n| *intra               |          |           |           |           |",
+                "metadata": {
+                    "source": "docs2/mds/38306-fm0.md"
+                }
+            }
+        },
+        {
+            "score": -5.587114334106445,
+            "document": {
+                "page_content": "Table 6.5B.3.1.2.3-1a: Requirements for intra band contiguous EN-DC in\nRel-18",
+                "metadata": {
+                    "source": "docs2/mds/38521-3-i00.md"
+                }
+            }
+        },
+        {
+            "score": -5.608957767486572,
+            "document": {
+                "page_content": "Table 6.5B.3.2.2.3-1a: Requirements for intra-band non-contiguous EN-DC\nin Rel-18",
+                "metadata": {
+                    "source": "docs2/mds/38521-3-i00.md"
+                }
+            }
+        },
+        {
+            "score": -6.113499641418457,
+            "document": {
+                "page_content": "Table A.4.3.2A.3.1-3a: Supported configurations for NR mixed Intra-band\ncontiguous and non-contiguous CA within FR1",
+                "metadata": {
+                    "source": "docs2/mds/38508-2-ha0.md"
+                }
+            }
+        },
+        {
+            "score": -6.113499641418457,
+            "document": {
+                "page_content": "Table A.4.3.2A.3.1-3a: Supported configurations for NR mixed Intra-band\ncontiguous and non-contiguous CA within FR1",
+                "metadata": {
+                    "source": "docs2/mds/38508-2-i00.md"
+                }
+            }
+        }
+    ]
+}

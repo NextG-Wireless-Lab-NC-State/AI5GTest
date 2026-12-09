@@ -1,0 +1,1012 @@
+{
+    "title": "UE-Initiated Detach Procedure for E-UTRAN",
+    "prompt": "Give the complete procedure for UE-initiated detach procedure - UE Camping on E-UTRAN involving all the signaling messages across all components, UE, eNB, MME, SGW, PGW, etc.",
+    "final_prompt": "\nYou are an O-RAN assistant for question-answering tasks. Use the following pieces of retrieved context to answer the question in as much detail as possible. These are the relevant documents from the official O-RAN Specifications:\n\nFigure 9.1.2: Detach Procedure via HeNB- UE camping on E-UTRAN\n\n1\\. UE-initiated Detach case, the UE sends a detach request message to\nMME, which can be referred to step\u00a01 of figure 5.3.8.2-1,\nTS\u00a023.401\u00a0\\[2\\]; MME-initiated Detach case, the MME sends a detach\nrequest message to UE, which can be referred to step\u00a01 of figure\n5.3.8.3-1, TS\u00a023.401\u00a0\\[2\\]; HSS-initiated Detach case, the HSS sends a\ncancel location request message to MME, which can be referred to step\u00a01\nof figure 5.3.8.4-1, TS\u00a023.401\u00a0\\[2\\].\n\n2\\. UE-initiated Detach case, refer to steps 2-7 per TS\u00a023.401\u00a0\\[2\\],\nfigure 5.3.8.2-1; MME-initiated Detach case, refer to steps 2-7 per\nTS\u00a023.401\u00a0\\[2\\], figure 5.3.8.3-1; HSS-initiated Detach case, refer to\nsteps 1b - 5 per TS\u00a023.401\u00a0\\[2\\], figure 5.3.8.4-1.\n\n3\\. The P-GW initiates the IP-CAN session termination procedure with the\nPCRF per TS\u00a023.203\u00a0\\[4\\].\n\nDocument: \n\nFigure 5.3.1-1: UE-initiated Detach Procedure\n\n1\\) The UE initiates the detach procedure by the transmission of a\nDetach Request (parameters as specified in TS\u00a023.401\u00a0\\[2\\], Detach Type)\nmessage to the MME. Detach Type indicates which type of detach is to be\nperformed, i.e., IMSI Detach only, EPS Detach only or combined EPS and\nIMSI Detach.\n\n2\\) The UE-initiated Detach procedure for E-UTRAN is continued as\nspecified in TS\u00a023.401\u00a0\\[2\\].\n\n3a) If the detach type indicates \\\"IMSI Detach only\\\" or \\\"combined EPS\nand IMSI Detach\\\", the MME sends an IMSI Detach Indication (IMSI)\nmessage to the MSC/VLR.\n\n3b) If the detach type indicates \\\"EPS Detach only\\\", the MME sends an\nEPS Detach Indication (IMSI) message to the MSC/VLR.\n\n4\\) The MSC/VLR removes the association with the MME.\n\nDocument: \n\nFour detach procedures are provided when the UE accesses the EPS through\nE-UTRAN. The first detach procedure is UE-initiated detach procedure and\nother detach procedures are network-initiated detach procedure:\n\n\\- UE-Initiated Detach Procedure. In the ISR activated case the UE\ninitiated detach is split into two sub procedures, one for UE camping on\nE-UTRAN and one for UE camping on GERAN/UTRAN;\n\n\\- MME-Initiated Detach Procedure;\n\n\\- SGSN-Initiated Detach procedure with ISR activated;\n\n\\- HSS-Initiated Detach Procedure.\n\nNOTE\u00a01: The MME and the UE may enter EMM-DEREGISTERED state without the\nabove procedures.\n\n#### 5.3.8.2 UE-initiated Detach procedure\n\nThe Detach procedure when initiated by the UE is described in\nclauses\u00a05.3.8.2.1 and 5.3.8.2.2.\n\n##### 5.3.8.2.1 UE-initiated Detach procedure for E-UTRAN\n\nFigure\u00a05.3.8.2-1 shows the case when UE camps on E-UTRAN and Detach\nRequest is sent to MME.\n\nFigure 5.3.8.2-1: UE-Initiated Detach Procedure - UE camping on E-UTRAN\n\nDocument: \n\n\\- UE-Initiated Detach Procedure. In the ISR activated case the UE\ninitiated detach is split into two sub procedures, one for UE camping on\nE-UTRAN and one for UE camping on GERAN/UTRAN;\n\n\\- MME-Initiated Detach Procedure;\n\n\\- SGSN-Initiated Detach procedure with ISR activated;\n\n\\- HSS-Initiated Detach Procedure.\n\nNOTE\u00a01: The MME and the UE may enter EMM-DEREGISTERED state without the\nabove procedures.\n\n#### 5.3.8.2 UE-initiated Detach procedure\n\nThe Detach procedure when initiated by the UE is described in\nclauses\u00a05.3.8.2.1 and 5.3.8.2.2.\n\n##### 5.3.8.2.1 UE-initiated Detach procedure for E-UTRAN\n\nFigure\u00a05.3.8.2-1 shows the case when UE camps on E-UTRAN and Detach\nRequest is sent to MME.\n\nFigure 5.3.8.2-1: UE-Initiated Detach Procedure - UE camping on E-UTRAN\n\nNOTE\u00a01: For a PMIP-based S5/S8, procedure steps (A) are defined in\nTS\u00a023.402\u00a0\\[2\\]. Steps\u00a06, 7 and 8 concern GTP based S5/S8\n\nDocument: \n\n5.3 Detach procedure\n--------------------\n\n### 5.3.1 UE-initiated Detach procedure\n\nThe UE-initiated Detach procedure for the CS fallback and SMS over SGs\nin EPS is realized based on the MS-Initiated Detach Procedure specified\nin TS\u00a023.060\u00a0\\[3\\].\n\nFigure 5.3.1-1: UE-initiated Detach Procedure\n\n1\\) The UE initiates the detach procedure by the transmission of a\nDetach Request (parameters as specified in TS\u00a023.401\u00a0\\[2\\], Detach Type)\nmessage to the MME. Detach Type indicates which type of detach is to be\nperformed, i.e., IMSI Detach only, EPS Detach only or combined EPS and\nIMSI Detach.\n\n2\\) The UE-initiated Detach procedure for E-UTRAN is continued as\nspecified in TS\u00a023.401\u00a0\\[2\\].\n\n3a) If the detach type indicates \\\"IMSI Detach only\\\" or \\\"combined EPS\nand IMSI Detach\\\", the MME sends an IMSI Detach Indication (IMSI)\nmessage to the MSC/VLR.\n\n3b) If the detach type indicates \\\"EPS Detach only\\\", the MME sends an\nEPS Detach Indication (IMSI) message to the MSC/VLR.\n\nDocument: \n\nFour detach procedures are provided when the UE accesses the EPS through\nE-UTRAN. The first detach procedure is UE-initiated detach procedure and\nother detach procedures are network-initiated detach procedure:\n\n\\- UE-Initiated Detach Procedure. In the ISR activated case the UE\ninitiated detach is split into two sub procedures, one for UE camping on\nE-UTRAN and one for UE camping on GERAN/UTRAN;\n\n\\- MME-Initiated Detach Procedure;\n\n\\- SGSN-Initiated Detach procedure with ISR activated;\n\n\\- HSS-Initiated Detach Procedure.\n\nNOTE\u00a01: The MME and the UE may enter EMM-DEREGISTERED state without the\nabove procedures.\n\nDocument: \n\nFour detach procedures are provided when the UE accesses the EPS through\nE-UTRAN. The first detach procedure is UE-initiated detach procedure and\nother detach procedures are network-initiated detach procedure:\n\n\\- UE-Initiated Detach Procedure. In the ISR activated case the UE\ninitiated detach is split into to sub procedures, one for UE camping on\nE-UTRAN and one for UE camping on GERAN/UTRAN;\n\n\\- MME-Initiated Detach Procedure;\n\n\\- SGSN-Initiated Detach procedure with ISR activated;\n\n\\- HSS-Initiated Detach Procedure.\n\nNOTE\u00a01: The MME and the UE may enter EMM-DEREGISTERED state without the\nabove procedures.\n\nDocument: \n\n10\\. The SGSN sends Detach Acknowledge message to the MME.\n\n11\\. If Switch Off indicates that detach is not due to a switch off\nsituation, the MME sends a Detach Accept to the UE.\n\n12\\. The MME releases the S1-MME signalling connection for the UE by\nsending S1 Release Command to the eNodeB with Cause set to Detach. The\ndetails of this step are covered in the \\\"S1 Release Procedure\\\", as\ndescribed in clause 5.3.5.\n\n##### 5.3.8.2.2 UE-initiated Detach procedure for GERAN/UTRAN with ISR activated\n\nFigure\u00a05.3.8.2-2 shows the case when UE with ISR Activated camps on\nGERAN/UTRAN and Detach Request is sent to SGSN. Refer to clause\u00a06.6.1 of\nTS\u00a023.060\u00a0\\[7\\] for the UE-initiated Detach procedure when ISR is not\nactivated.\n\nFigure 5.3.8.2-2: UE-Initiated Detach Procedure - UE camping on\nGERAN/UTRAN, ISR activated\n\nDocument: \n\nThe Detach procedure allows:\n\n\\- the UE to inform the network that it does not want to access the EPS\nany longer, and\n\n\\- the network to inform the UE that it does not have access to the EPS\nany longer.\n\nThe UE is detached either explicitly or implicitly:\n\n\\- Explicit detach: The network or the UE explicitly requests detach and\nsignal with each other.\n\n\\- Implicit detach: The network detaches the UE, without notifying the\nUE. This is typically the case when the network presumes that it is not\nable to communicate with the UE, e.g. due to radio conditions.\n\nFour detach procedures are provided when the UE accesses the EPS through\nE-UTRAN. The first detach procedure is UE-initiated detach procedure and\nother detach procedures are network-initiated detach procedure:\n\n\\- UE-Initiated Detach Procedure. In the ISR activated case the UE\ninitiated detach is split into two sub procedures, one for UE camping on\nE-UTRAN and one for UE camping on GERAN/UTRAN;\n\n\\- MME-Initiated Detach Procedure;\n\nDocument: \n\nFigure 5.3.8.2-1: UE-Initiated Detach Procedure - UE camping on E-UTRAN\n\nNOTE\u00a01: For a PMIP-based S5/S8, procedure steps (A) are defined in\nTS\u00a023.402\u00a0\\[2\\]. Steps\u00a06, 7 and 8 concern GTP based S5/S8\n\n1\\. The UE sends NAS message Detach Request (GUTI, Switch Off) to the\nMME. This NAS message is used to trigger the establishment of the S1\nconnection if the UE was in ECM-IDLE mode. Switch Off indicates whether\ndetach is due to a switch off situation or not. The eNodeB forwards this\nNAS message to the MME along with the TAI+ECGI of the cell which the UE\nis using.\n\nNOTE\u00a02: Security procedures may be invoked if the NAS message is used to\nestablish the S1 connection.\n\nDocument: \n\nFigure 5.3.8.2-1: UE-Initiated Detach Procedure - UE camping on E-UTRAN\n\nNOTE\u00a01: For a PMIP-based S5/S8, procedure steps (A) are defined in\nTS\u00a023.402\u00a0\\[2\\]. Steps\u00a06, 7 and 8 concern GTP based S5/S8\n\n1\\. The UE sends NAS message Detach Request (GUTI, Switch Off) to the\nMME. This NAS message is used to trigger the establishment of the S1\nconnection if the UE was in ECM-IDLE mode. Switch Off indicates whether\ndetach is due to a switch off situation or not. The eNodeB forwards this\nNAS message to the MME along with the TAI+ECGI of the cell which the UE\nis using.\n\nIf the MME receives a Detach Request via a CSG cell with Switch Off\nparameter indicating that detach is not due to a switch off situation,\nand the CSG subscription for this CSG ID and associated PLMN is absent\nor expired, the MME shall trigger a MME-initiated Detach procedure as\nspecified in clause\u00a05.3.8.3.\n\nNOTE\u00a02: Security procedures may be invoked if the NAS message is used to\nestablish the S1 connection.\n\nDocument: \n\nFigure 5.3.8.2-1: UE-Initiated Detach Procedure - UE camping on E-UTRAN\n\nNOTE\u00a01: For a PMIP-based S5/S8, procedure steps (A) are defined in\nTS\u00a023.402\u00a0\\[2\\]. Steps\u00a06, 7 and 8 concern GTP based S5/S8\n\n1\\. The UE sends NAS message Detach Request (GUTI, Switch Off) to the\nMME. This NAS message is used to trigger the establishment of the S1\nconnection if the UE was in ECM-IDLE mode. Switch Off indicates whether\ndetach is due to a switch off situation or not. The eNodeB forwards this\nNAS message to the MME along with the TAI+ECGI of the cell which the UE\nis using.\n\nIf the MME receives a Detach Request via a CSG cell with Switch Off\nparameter indicating that detach is not due to a switch off situation,\nand the CSG subscription for this CSG ID is absent or expired, the MME\nshall trigger a MME-initiated Detach procedure as specified in\nclause\u00a05.3.8.3.\n\nNOTE\u00a02: Security procedures may be invoked if the NAS message is used to\nestablish the S1 connection.\n\nDocument: \n\n2\\) The UE-initiated Detach procedure for E-UTRAN is continued as\nspecified in TS\u00a023.401\u00a0\\[2\\].\n\n3a) If the detach type indicates \\\"IMSI Detach only\\\" or \\\"combined EPS\nand IMSI Detach\\\", the MME sends an IMSI Detach Indication (IMSI)\nmessage to the MSC/VLR.\n\n3b) If the detach type indicates \\\"EPS Detach only\\\", the MME sends an\nEPS Detach Indication (IMSI) message to the MSC/VLR.\n\n4\\) The MSC/VLR removes the association with the MME.\n\n5\\) The MME sends a Detach Accept message to the UE as specified in\nTS\u00a023.401\u00a0\\[2\\]. When the UE receives the Detach Accept message and the\nDetach Type indicated \\\"EPS Detach only\\\" in step\u00a01, the UE disables\nE-UTRAN, selects an appropriate GERAN or UTRAN cell.\n\n6\\) The UE-initiated Detach procedure for E-UTRAN is completed with\nstep\u00a012 to step\u00a014 as specified in TS\u00a023.401\u00a0\\[2\\].\n\n### 5.3.1A UE-initiated Detach procedure for GERAN/UTRAN with ISR activated\n\nDocument: \n\nprocedure 5.3.8.2.1 UE-initiated Detach procedure for E-UTRAN 5.3.8.2.2\nUE-initiated Detach procedure for GERAN/UTRAN with ISR activated 5.3.8.3\nMME-initiated Detach procedure 5.3.8.3A SGSN-initiated Detach procedure\nwith ISR activated 5.3.8.4 HSS-initiated Detach procedure 5.3.9 HSS User\nProfile management function procedure 5.3.9.1 General 5.3.9.2 Insert\nSubscriber Data procedure 5.3.9.3 Purge function 5.3.10 Security\nFunction 5.3.10.1 General 5.3.10.2 Authentication and Key Agreement\n5.3.10.3 User Identity Confidentiality 5.3.10.4 User Data and Signalling\nConfidentiality 5.3.10.4.1 AS security mode command procedure 5.3.10.4.2\nNAS Security Mode Command procedure 5.3.10.5 ME identity check procedure\n5.3.11 UE Reachability procedures 5.3.11.1 General 5.3.11.2 UE\nReachability Notification Request procedure 5.3.11.3 UE Activity\nNotification procedure 5.3.12 Update CSG Location Procedure 5.3.13 CSS\nsubscription data management function procedure 5.3.13.1 General\n\nDocument: \n\n11\\. If Switch Off indicates that detach is not due to a switch off\nsituation, the MME sends a Detach Accept to the UE.\n\n12\\. The MME releases the S1-MME signalling connection for the UE by\nsending S1 Release Command to the eNodeB with Cause set to Detach. The\ndetails of this step are covered in the \\\"S1 Release Procedure\\\", as\ndescribed in clause 5.3.5.\n\nNOTE\u00a04: In the \\\"S1 Release Procedure\\\", if Dual Connectivity was active\nat the time of the release, the eNodeB includes the PSCell ID.\n\n##### 5.3.8.2.2 UE-initiated Detach procedure for GERAN/UTRAN with ISR activated\n\nFigure\u00a05.3.8.2-2 shows the case when UE with ISR Activated camps on\nGERAN/UTRAN and Detach Request is sent to SGSN. Refer to clause\u00a06.6.1 of\nTS\u00a023.060\u00a0\\[7\\] for the UE-initiated Detach procedure when ISR is not\nactivated.\n\nFigure 5.3.8.2-2: UE-Initiated Detach Procedure - UE camping on\nGERAN/UTRAN, ISR activated\n\n\nThe current input from the user is mentioned below:\nGive the complete procedure for UE-initiated detach procedure - UE Camping on E-UTRAN involving all the signaling messages across all components, UE, eNB, MME, SGW, PGW, etc.\n\nIt can happen that some documents in the provided context have incomplete information and other documets complete that.\nIf you see some overlap in some steps combine that to obtain the final response.\nTry to generate a detailed response and clearly mention the response in a step by step manner.\nOnly mention the steps and no other information.\nThe steps should be numbered.\n",
+    "context": "Figure 9.1.2: Detach Procedure via HeNB- UE camping on E-UTRAN\n\n1\\. UE-initiated Detach case, the UE sends a detach request message to\nMME, which can be referred to step\u00a01 of figure 5.3.8.2-1,\nTS\u00a023.401\u00a0\\[2\\]; MME-initiated Detach case, the MME sends a detach\nrequest message to UE, which can be referred to step\u00a01 of figure\n5.3.8.3-1, TS\u00a023.401\u00a0\\[2\\]; HSS-initiated Detach case, the HSS sends a\ncancel location request message to MME, which can be referred to step\u00a01\nof figure 5.3.8.4-1, TS\u00a023.401\u00a0\\[2\\].\n\n2\\. UE-initiated Detach case, refer to steps 2-7 per TS\u00a023.401\u00a0\\[2\\],\nfigure 5.3.8.2-1; MME-initiated Detach case, refer to steps 2-7 per\nTS\u00a023.401\u00a0\\[2\\], figure 5.3.8.3-1; HSS-initiated Detach case, refer to\nsteps 1b - 5 per TS\u00a023.401\u00a0\\[2\\], figure 5.3.8.4-1.\n\n3\\. The P-GW initiates the IP-CAN session termination procedure with the\nPCRF per TS\u00a023.203\u00a0\\[4\\].\n\nDocument: \n\nFigure 5.3.1-1: UE-initiated Detach Procedure\n\n1\\) The UE initiates the detach procedure by the transmission of a\nDetach Request (parameters as specified in TS\u00a023.401\u00a0\\[2\\], Detach Type)\nmessage to the MME. Detach Type indicates which type of detach is to be\nperformed, i.e., IMSI Detach only, EPS Detach only or combined EPS and\nIMSI Detach.\n\n2\\) The UE-initiated Detach procedure for E-UTRAN is continued as\nspecified in TS\u00a023.401\u00a0\\[2\\].\n\n3a) If the detach type indicates \\\"IMSI Detach only\\\" or \\\"combined EPS\nand IMSI Detach\\\", the MME sends an IMSI Detach Indication (IMSI)\nmessage to the MSC/VLR.\n\n3b) If the detach type indicates \\\"EPS Detach only\\\", the MME sends an\nEPS Detach Indication (IMSI) message to the MSC/VLR.\n\n4\\) The MSC/VLR removes the association with the MME.\n\nDocument: \n\nFour detach procedures are provided when the UE accesses the EPS through\nE-UTRAN. The first detach procedure is UE-initiated detach procedure and\nother detach procedures are network-initiated detach procedure:\n\n\\- UE-Initiated Detach Procedure. In the ISR activated case the UE\ninitiated detach is split into two sub procedures, one for UE camping on\nE-UTRAN and one for UE camping on GERAN/UTRAN;\n\n\\- MME-Initiated Detach Procedure;\n\n\\- SGSN-Initiated Detach procedure with ISR activated;\n\n\\- HSS-Initiated Detach Procedure.\n\nNOTE\u00a01: The MME and the UE may enter EMM-DEREGISTERED state without the\nabove procedures.\n\n#### 5.3.8.2 UE-initiated Detach procedure\n\nThe Detach procedure when initiated by the UE is described in\nclauses\u00a05.3.8.2.1 and 5.3.8.2.2.\n\n##### 5.3.8.2.1 UE-initiated Detach procedure for E-UTRAN\n\nFigure\u00a05.3.8.2-1 shows the case when UE camps on E-UTRAN and Detach\nRequest is sent to MME.\n\nFigure 5.3.8.2-1: UE-Initiated Detach Procedure - UE camping on E-UTRAN\n\nDocument: \n\n\\- UE-Initiated Detach Procedure. In the ISR activated case the UE\ninitiated detach is split into two sub procedures, one for UE camping on\nE-UTRAN and one for UE camping on GERAN/UTRAN;\n\n\\- MME-Initiated Detach Procedure;\n\n\\- SGSN-Initiated Detach procedure with ISR activated;\n\n\\- HSS-Initiated Detach Procedure.\n\nNOTE\u00a01: The MME and the UE may enter EMM-DEREGISTERED state without the\nabove procedures.\n\n#### 5.3.8.2 UE-initiated Detach procedure\n\nThe Detach procedure when initiated by the UE is described in\nclauses\u00a05.3.8.2.1 and 5.3.8.2.2.\n\n##### 5.3.8.2.1 UE-initiated Detach procedure for E-UTRAN\n\nFigure\u00a05.3.8.2-1 shows the case when UE camps on E-UTRAN and Detach\nRequest is sent to MME.\n\nFigure 5.3.8.2-1: UE-Initiated Detach Procedure - UE camping on E-UTRAN\n\nNOTE\u00a01: For a PMIP-based S5/S8, procedure steps (A) are defined in\nTS\u00a023.402\u00a0\\[2\\]. Steps\u00a06, 7 and 8 concern GTP based S5/S8\n\nDocument: \n\n5.3 Detach procedure\n--------------------\n\n### 5.3.1 UE-initiated Detach procedure\n\nThe UE-initiated Detach procedure for the CS fallback and SMS over SGs\nin EPS is realized based on the MS-Initiated Detach Procedure specified\nin TS\u00a023.060\u00a0\\[3\\].\n\nFigure 5.3.1-1: UE-initiated Detach Procedure\n\n1\\) The UE initiates the detach procedure by the transmission of a\nDetach Request (parameters as specified in TS\u00a023.401\u00a0\\[2\\], Detach Type)\nmessage to the MME. Detach Type indicates which type of detach is to be\nperformed, i.e., IMSI Detach only, EPS Detach only or combined EPS and\nIMSI Detach.\n\n2\\) The UE-initiated Detach procedure for E-UTRAN is continued as\nspecified in TS\u00a023.401\u00a0\\[2\\].\n\n3a) If the detach type indicates \\\"IMSI Detach only\\\" or \\\"combined EPS\nand IMSI Detach\\\", the MME sends an IMSI Detach Indication (IMSI)\nmessage to the MSC/VLR.\n\n3b) If the detach type indicates \\\"EPS Detach only\\\", the MME sends an\nEPS Detach Indication (IMSI) message to the MSC/VLR.\n\nDocument: \n\nFour detach procedures are provided when the UE accesses the EPS through\nE-UTRAN. The first detach procedure is UE-initiated detach procedure and\nother detach procedures are network-initiated detach procedure:\n\n\\- UE-Initiated Detach Procedure. In the ISR activated case the UE\ninitiated detach is split into two sub procedures, one for UE camping on\nE-UTRAN and one for UE camping on GERAN/UTRAN;\n\n\\- MME-Initiated Detach Procedure;\n\n\\- SGSN-Initiated Detach procedure with ISR activated;\n\n\\- HSS-Initiated Detach Procedure.\n\nNOTE\u00a01: The MME and the UE may enter EMM-DEREGISTERED state without the\nabove procedures.\n\nDocument: \n\nFour detach procedures are provided when the UE accesses the EPS through\nE-UTRAN. The first detach procedure is UE-initiated detach procedure and\nother detach procedures are network-initiated detach procedure:\n\n\\- UE-Initiated Detach Procedure. In the ISR activated case the UE\ninitiated detach is split into to sub procedures, one for UE camping on\nE-UTRAN and one for UE camping on GERAN/UTRAN;\n\n\\- MME-Initiated Detach Procedure;\n\n\\- SGSN-Initiated Detach procedure with ISR activated;\n\n\\- HSS-Initiated Detach Procedure.\n\nNOTE\u00a01: The MME and the UE may enter EMM-DEREGISTERED state without the\nabove procedures.\n\nDocument: \n\n10\\. The SGSN sends Detach Acknowledge message to the MME.\n\n11\\. If Switch Off indicates that detach is not due to a switch off\nsituation, the MME sends a Detach Accept to the UE.\n\n12\\. The MME releases the S1-MME signalling connection for the UE by\nsending S1 Release Command to the eNodeB with Cause set to Detach. The\ndetails of this step are covered in the \\\"S1 Release Procedure\\\", as\ndescribed in clause 5.3.5.\n\n##### 5.3.8.2.2 UE-initiated Detach procedure for GERAN/UTRAN with ISR activated\n\nFigure\u00a05.3.8.2-2 shows the case when UE with ISR Activated camps on\nGERAN/UTRAN and Detach Request is sent to SGSN. Refer to clause\u00a06.6.1 of\nTS\u00a023.060\u00a0\\[7\\] for the UE-initiated Detach procedure when ISR is not\nactivated.\n\nFigure 5.3.8.2-2: UE-Initiated Detach Procedure - UE camping on\nGERAN/UTRAN, ISR activated\n\nDocument: \n\nThe Detach procedure allows:\n\n\\- the UE to inform the network that it does not want to access the EPS\nany longer, and\n\n\\- the network to inform the UE that it does not have access to the EPS\nany longer.\n\nThe UE is detached either explicitly or implicitly:\n\n\\- Explicit detach: The network or the UE explicitly requests detach and\nsignal with each other.\n\n\\- Implicit detach: The network detaches the UE, without notifying the\nUE. This is typically the case when the network presumes that it is not\nable to communicate with the UE, e.g. due to radio conditions.\n\nFour detach procedures are provided when the UE accesses the EPS through\nE-UTRAN. The first detach procedure is UE-initiated detach procedure and\nother detach procedures are network-initiated detach procedure:\n\n\\- UE-Initiated Detach Procedure. In the ISR activated case the UE\ninitiated detach is split into two sub procedures, one for UE camping on\nE-UTRAN and one for UE camping on GERAN/UTRAN;\n\n\\- MME-Initiated Detach Procedure;\n\nDocument: \n\nFigure 5.3.8.2-1: UE-Initiated Detach Procedure - UE camping on E-UTRAN\n\nNOTE\u00a01: For a PMIP-based S5/S8, procedure steps (A) are defined in\nTS\u00a023.402\u00a0\\[2\\]. Steps\u00a06, 7 and 8 concern GTP based S5/S8\n\n1\\. The UE sends NAS message Detach Request (GUTI, Switch Off) to the\nMME. This NAS message is used to trigger the establishment of the S1\nconnection if the UE was in ECM-IDLE mode. Switch Off indicates whether\ndetach is due to a switch off situation or not. The eNodeB forwards this\nNAS message to the MME along with the TAI+ECGI of the cell which the UE\nis using.\n\nNOTE\u00a02: Security procedures may be invoked if the NAS message is used to\nestablish the S1 connection.\n\nDocument: \n\nFigure 5.3.8.2-1: UE-Initiated Detach Procedure - UE camping on E-UTRAN\n\nNOTE\u00a01: For a PMIP-based S5/S8, procedure steps (A) are defined in\nTS\u00a023.402\u00a0\\[2\\]. Steps\u00a06, 7 and 8 concern GTP based S5/S8\n\n1\\. The UE sends NAS message Detach Request (GUTI, Switch Off) to the\nMME. This NAS message is used to trigger the establishment of the S1\nconnection if the UE was in ECM-IDLE mode. Switch Off indicates whether\ndetach is due to a switch off situation or not. The eNodeB forwards this\nNAS message to the MME along with the TAI+ECGI of the cell which the UE\nis using.\n\nIf the MME receives a Detach Request via a CSG cell with Switch Off\nparameter indicating that detach is not due to a switch off situation,\nand the CSG subscription for this CSG ID and associated PLMN is absent\nor expired, the MME shall trigger a MME-initiated Detach procedure as\nspecified in clause\u00a05.3.8.3.\n\nNOTE\u00a02: Security procedures may be invoked if the NAS message is used to\nestablish the S1 connection.\n\nDocument: \n\nFigure 5.3.8.2-1: UE-Initiated Detach Procedure - UE camping on E-UTRAN\n\nNOTE\u00a01: For a PMIP-based S5/S8, procedure steps (A) are defined in\nTS\u00a023.402\u00a0\\[2\\]. Steps\u00a06, 7 and 8 concern GTP based S5/S8\n\n1\\. The UE sends NAS message Detach Request (GUTI, Switch Off) to the\nMME. This NAS message is used to trigger the establishment of the S1\nconnection if the UE was in ECM-IDLE mode. Switch Off indicates whether\ndetach is due to a switch off situation or not. The eNodeB forwards this\nNAS message to the MME along with the TAI+ECGI of the cell which the UE\nis using.\n\nIf the MME receives a Detach Request via a CSG cell with Switch Off\nparameter indicating that detach is not due to a switch off situation,\nand the CSG subscription for this CSG ID is absent or expired, the MME\nshall trigger a MME-initiated Detach procedure as specified in\nclause\u00a05.3.8.3.\n\nNOTE\u00a02: Security procedures may be invoked if the NAS message is used to\nestablish the S1 connection.\n\nDocument: \n\n2\\) The UE-initiated Detach procedure for E-UTRAN is continued as\nspecified in TS\u00a023.401\u00a0\\[2\\].\n\n3a) If the detach type indicates \\\"IMSI Detach only\\\" or \\\"combined EPS\nand IMSI Detach\\\", the MME sends an IMSI Detach Indication (IMSI)\nmessage to the MSC/VLR.\n\n3b) If the detach type indicates \\\"EPS Detach only\\\", the MME sends an\nEPS Detach Indication (IMSI) message to the MSC/VLR.\n\n4\\) The MSC/VLR removes the association with the MME.\n\n5\\) The MME sends a Detach Accept message to the UE as specified in\nTS\u00a023.401\u00a0\\[2\\]. When the UE receives the Detach Accept message and the\nDetach Type indicated \\\"EPS Detach only\\\" in step\u00a01, the UE disables\nE-UTRAN, selects an appropriate GERAN or UTRAN cell.\n\n6\\) The UE-initiated Detach procedure for E-UTRAN is completed with\nstep\u00a012 to step\u00a014 as specified in TS\u00a023.401\u00a0\\[2\\].\n\n### 5.3.1A UE-initiated Detach procedure for GERAN/UTRAN with ISR activated\n\nDocument: \n\nprocedure 5.3.8.2.1 UE-initiated Detach procedure for E-UTRAN 5.3.8.2.2\nUE-initiated Detach procedure for GERAN/UTRAN with ISR activated 5.3.8.3\nMME-initiated Detach procedure 5.3.8.3A SGSN-initiated Detach procedure\nwith ISR activated 5.3.8.4 HSS-initiated Detach procedure 5.3.9 HSS User\nProfile management function procedure 5.3.9.1 General 5.3.9.2 Insert\nSubscriber Data procedure 5.3.9.3 Purge function 5.3.10 Security\nFunction 5.3.10.1 General 5.3.10.2 Authentication and Key Agreement\n5.3.10.3 User Identity Confidentiality 5.3.10.4 User Data and Signalling\nConfidentiality 5.3.10.4.1 AS security mode command procedure 5.3.10.4.2\nNAS Security Mode Command procedure 5.3.10.5 ME identity check procedure\n5.3.11 UE Reachability procedures 5.3.11.1 General 5.3.11.2 UE\nReachability Notification Request procedure 5.3.11.3 UE Activity\nNotification procedure 5.3.12 Update CSG Location Procedure 5.3.13 CSS\nsubscription data management function procedure 5.3.13.1 General\n\nDocument: \n\n11\\. If Switch Off indicates that detach is not due to a switch off\nsituation, the MME sends a Detach Accept to the UE.\n\n12\\. The MME releases the S1-MME signalling connection for the UE by\nsending S1 Release Command to the eNodeB with Cause set to Detach. The\ndetails of this step are covered in the \\\"S1 Release Procedure\\\", as\ndescribed in clause 5.3.5.\n\nNOTE\u00a04: In the \\\"S1 Release Procedure\\\", if Dual Connectivity was active\nat the time of the release, the eNodeB includes the PSCell ID.\n\n##### 5.3.8.2.2 UE-initiated Detach procedure for GERAN/UTRAN with ISR activated\n\nFigure\u00a05.3.8.2-2 shows the case when UE with ISR Activated camps on\nGERAN/UTRAN and Detach Request is sent to SGSN. Refer to clause\u00a06.6.1 of\nTS\u00a023.060\u00a0\\[7\\] for the UE-initiated Detach procedure when ISR is not\nactivated.\n\nFigure 5.3.8.2-2: UE-Initiated Detach Procedure - UE camping on\nGERAN/UTRAN, ISR activated",
+    "top_documents": [
+        {
+            "page_content": "Figure 9.1.2: Detach Procedure via HeNB- UE camping on E-UTRAN\n\n1\\. UE-initiated Detach case, the UE sends a detach request message to\nMME, which can be referred to step\u00a01 of figure 5.3.8.2-1,\nTS\u00a023.401\u00a0\\[2\\]; MME-initiated Detach case, the MME sends a detach\nrequest message to UE, which can be referred to step\u00a01 of figure\n5.3.8.3-1, TS\u00a023.401\u00a0\\[2\\]; HSS-initiated Detach case, the HSS sends a\ncancel location request message to MME, which can be referred to step\u00a01\nof figure 5.3.8.4-1, TS\u00a023.401\u00a0\\[2\\].\n\n2\\. UE-initiated Detach case, refer to steps 2-7 per TS\u00a023.401\u00a0\\[2\\],\nfigure 5.3.8.2-1; MME-initiated Detach case, refer to steps 2-7 per\nTS\u00a023.401\u00a0\\[2\\], figure 5.3.8.3-1; HSS-initiated Detach case, refer to\nsteps 1b - 5 per TS\u00a023.401\u00a0\\[2\\], figure 5.3.8.4-1.\n\n3\\. The P-GW initiates the IP-CAN session termination procedure with the\nPCRF per TS\u00a023.203\u00a0\\[4\\].",
+            "metadata": {
+                "source": "docs2/mds/23139-h00.md"
+            }
+        },
+        {
+            "page_content": "Figure 5.3.1-1: UE-initiated Detach Procedure\n\n1\\) The UE initiates the detach procedure by the transmission of a\nDetach Request (parameters as specified in TS\u00a023.401\u00a0\\[2\\], Detach Type)\nmessage to the MME. Detach Type indicates which type of detach is to be\nperformed, i.e., IMSI Detach only, EPS Detach only or combined EPS and\nIMSI Detach.\n\n2\\) The UE-initiated Detach procedure for E-UTRAN is continued as\nspecified in TS\u00a023.401\u00a0\\[2\\].\n\n3a) If the detach type indicates \\\"IMSI Detach only\\\" or \\\"combined EPS\nand IMSI Detach\\\", the MME sends an IMSI Detach Indication (IMSI)\nmessage to the MSC/VLR.\n\n3b) If the detach type indicates \\\"EPS Detach only\\\", the MME sends an\nEPS Detach Indication (IMSI) message to the MSC/VLR.\n\n4\\) The MSC/VLR removes the association with the MME.",
+            "metadata": {
+                "source": "docs2/mds/23272-c60.md"
+            }
+        },
+        {
+            "page_content": "Four detach procedures are provided when the UE accesses the EPS through\nE-UTRAN. The first detach procedure is UE-initiated detach procedure and\nother detach procedures are network-initiated detach procedure:\n\n\\- UE-Initiated Detach Procedure. In the ISR activated case the UE\ninitiated detach is split into two sub procedures, one for UE camping on\nE-UTRAN and one for UE camping on GERAN/UTRAN;\n\n\\- MME-Initiated Detach Procedure;\n\n\\- SGSN-Initiated Detach procedure with ISR activated;\n\n\\- HSS-Initiated Detach Procedure.\n\nNOTE\u00a01: The MME and the UE may enter EMM-DEREGISTERED state without the\nabove procedures.\n\n#### 5.3.8.2 UE-initiated Detach procedure\n\nThe Detach procedure when initiated by the UE is described in\nclauses\u00a05.3.8.2.1 and 5.3.8.2.2.\n\n##### 5.3.8.2.1 UE-initiated Detach procedure for E-UTRAN\n\nFigure\u00a05.3.8.2-1 shows the case when UE camps on E-UTRAN and Detach\nRequest is sent to MME.\n\nFigure 5.3.8.2-1: UE-Initiated Detach Procedure - UE camping on E-UTRAN",
+            "metadata": {
+                "source": "docs2/mds/23401-bb0.md"
+            }
+        },
+        {
+            "page_content": "\\- UE-Initiated Detach Procedure. In the ISR activated case the UE\ninitiated detach is split into two sub procedures, one for UE camping on\nE-UTRAN and one for UE camping on GERAN/UTRAN;\n\n\\- MME-Initiated Detach Procedure;\n\n\\- SGSN-Initiated Detach procedure with ISR activated;\n\n\\- HSS-Initiated Detach Procedure.\n\nNOTE\u00a01: The MME and the UE may enter EMM-DEREGISTERED state without the\nabove procedures.\n\n#### 5.3.8.2 UE-initiated Detach procedure\n\nThe Detach procedure when initiated by the UE is described in\nclauses\u00a05.3.8.2.1 and 5.3.8.2.2.\n\n##### 5.3.8.2.1 UE-initiated Detach procedure for E-UTRAN\n\nFigure\u00a05.3.8.2-1 shows the case when UE camps on E-UTRAN and Detach\nRequest is sent to MME.\n\nFigure 5.3.8.2-1: UE-Initiated Detach Procedure - UE camping on E-UTRAN\n\nNOTE\u00a01: For a PMIP-based S5/S8, procedure steps (A) are defined in\nTS\u00a023.402\u00a0\\[2\\]. Steps\u00a06, 7 and 8 concern GTP based S5/S8",
+            "metadata": {
+                "source": "docs2/mds/23401-ge0.md"
+            }
+        },
+        {
+            "page_content": "5.3 Detach procedure\n--------------------\n\n### 5.3.1 UE-initiated Detach procedure\n\nThe UE-initiated Detach procedure for the CS fallback and SMS over SGs\nin EPS is realized based on the MS-Initiated Detach Procedure specified\nin TS\u00a023.060\u00a0\\[3\\].\n\nFigure 5.3.1-1: UE-initiated Detach Procedure\n\n1\\) The UE initiates the detach procedure by the transmission of a\nDetach Request (parameters as specified in TS\u00a023.401\u00a0\\[2\\], Detach Type)\nmessage to the MME. Detach Type indicates which type of detach is to be\nperformed, i.e., IMSI Detach only, EPS Detach only or combined EPS and\nIMSI Detach.\n\n2\\) The UE-initiated Detach procedure for E-UTRAN is continued as\nspecified in TS\u00a023.401\u00a0\\[2\\].\n\n3a) If the detach type indicates \\\"IMSI Detach only\\\" or \\\"combined EPS\nand IMSI Detach\\\", the MME sends an IMSI Detach Indication (IMSI)\nmessage to the MSC/VLR.\n\n3b) If the detach type indicates \\\"EPS Detach only\\\", the MME sends an\nEPS Detach Indication (IMSI) message to the MSC/VLR.",
+            "metadata": {
+                "source": "docs2/mds/23272-8c0.md"
+            }
+        },
+        {
+            "page_content": "Four detach procedures are provided when the UE accesses the EPS through\nE-UTRAN. The first detach procedure is UE-initiated detach procedure and\nother detach procedures are network-initiated detach procedure:\n\n\\- UE-Initiated Detach Procedure. In the ISR activated case the UE\ninitiated detach is split into two sub procedures, one for UE camping on\nE-UTRAN and one for UE camping on GERAN/UTRAN;\n\n\\- MME-Initiated Detach Procedure;\n\n\\- SGSN-Initiated Detach procedure with ISR activated;\n\n\\- HSS-Initiated Detach Procedure.\n\nNOTE\u00a01: The MME and the UE may enter EMM-DEREGISTERED state without the\nabove procedures.",
+            "metadata": {
+                "source": "docs2/mds/23401-ad0.md"
+            }
+        },
+        {
+            "page_content": "Four detach procedures are provided when the UE accesses the EPS through\nE-UTRAN. The first detach procedure is UE-initiated detach procedure and\nother detach procedures are network-initiated detach procedure:\n\n\\- UE-Initiated Detach Procedure. In the ISR activated case the UE\ninitiated detach is split into to sub procedures, one for UE camping on\nE-UTRAN and one for UE camping on GERAN/UTRAN;\n\n\\- MME-Initiated Detach Procedure;\n\n\\- SGSN-Initiated Detach procedure with ISR activated;\n\n\\- HSS-Initiated Detach Procedure.\n\nNOTE\u00a01: The MME and the UE may enter EMM-DEREGISTERED state without the\nabove procedures.",
+            "metadata": {
+                "source": "docs2/mds/23401-8i0.md"
+            }
+        },
+        {
+            "page_content": "10\\. The SGSN sends Detach Acknowledge message to the MME.\n\n11\\. If Switch Off indicates that detach is not due to a switch off\nsituation, the MME sends a Detach Accept to the UE.\n\n12\\. The MME releases the S1-MME signalling connection for the UE by\nsending S1 Release Command to the eNodeB with Cause set to Detach. The\ndetails of this step are covered in the \\\"S1 Release Procedure\\\", as\ndescribed in clause 5.3.5.\n\n##### 5.3.8.2.2 UE-initiated Detach procedure for GERAN/UTRAN with ISR activated\n\nFigure\u00a05.3.8.2-2 shows the case when UE with ISR Activated camps on\nGERAN/UTRAN and Detach Request is sent to SGSN. Refer to clause\u00a06.6.1 of\nTS\u00a023.060\u00a0\\[7\\] for the UE-initiated Detach procedure when ISR is not\nactivated.\n\nFigure 5.3.8.2-2: UE-Initiated Detach Procedure - UE camping on\nGERAN/UTRAN, ISR activated",
+            "metadata": {
+                "source": "docs2/mds/23401-ad0.md"
+            }
+        },
+        {
+            "page_content": "The Detach procedure allows:\n\n\\- the UE to inform the network that it does not want to access the EPS\nany longer, and\n\n\\- the network to inform the UE that it does not have access to the EPS\nany longer.\n\nThe UE is detached either explicitly or implicitly:\n\n\\- Explicit detach: The network or the UE explicitly requests detach and\nsignal with each other.\n\n\\- Implicit detach: The network detaches the UE, without notifying the\nUE. This is typically the case when the network presumes that it is not\nable to communicate with the UE, e.g. due to radio conditions.\n\nFour detach procedures are provided when the UE accesses the EPS through\nE-UTRAN. The first detach procedure is UE-initiated detach procedure and\nother detach procedures are network-initiated detach procedure:\n\n\\- UE-Initiated Detach Procedure. In the ISR activated case the UE\ninitiated detach is split into two sub procedures, one for UE camping on\nE-UTRAN and one for UE camping on GERAN/UTRAN;\n\n\\- MME-Initiated Detach Procedure;",
+            "metadata": {
+                "source": "docs2/mds/23401-fd0.md"
+            }
+        },
+        {
+            "page_content": "Figure 5.3.8.2-1: UE-Initiated Detach Procedure - UE camping on E-UTRAN\n\nNOTE\u00a01: For a PMIP-based S5/S8, procedure steps (A) are defined in\nTS\u00a023.402\u00a0\\[2\\]. Steps\u00a06, 7 and 8 concern GTP based S5/S8\n\n1\\. The UE sends NAS message Detach Request (GUTI, Switch Off) to the\nMME. This NAS message is used to trigger the establishment of the S1\nconnection if the UE was in ECM-IDLE mode. Switch Off indicates whether\ndetach is due to a switch off situation or not. The eNodeB forwards this\nNAS message to the MME along with the TAI+ECGI of the cell which the UE\nis using.\n\nNOTE\u00a02: Security procedures may be invoked if the NAS message is used to\nestablish the S1 connection.",
+            "metadata": {
+                "source": "docs2/mds/23401-8i0.md"
+            }
+        },
+        {
+            "page_content": "Figure 5.3.8.2-1: UE-Initiated Detach Procedure - UE camping on E-UTRAN\n\nNOTE\u00a01: For a PMIP-based S5/S8, procedure steps (A) are defined in\nTS\u00a023.402\u00a0\\[2\\]. Steps\u00a06, 7 and 8 concern GTP based S5/S8\n\n1\\. The UE sends NAS message Detach Request (GUTI, Switch Off) to the\nMME. This NAS message is used to trigger the establishment of the S1\nconnection if the UE was in ECM-IDLE mode. Switch Off indicates whether\ndetach is due to a switch off situation or not. The eNodeB forwards this\nNAS message to the MME along with the TAI+ECGI of the cell which the UE\nis using.\n\nIf the MME receives a Detach Request via a CSG cell with Switch Off\nparameter indicating that detach is not due to a switch off situation,\nand the CSG subscription for this CSG ID and associated PLMN is absent\nor expired, the MME shall trigger a MME-initiated Detach procedure as\nspecified in clause\u00a05.3.8.3.\n\nNOTE\u00a02: Security procedures may be invoked if the NAS message is used to\nestablish the S1 connection.",
+            "metadata": {
+                "source": "docs2/mds/23401-bb0.md"
+            }
+        },
+        {
+            "page_content": "Figure 5.3.8.2-1: UE-Initiated Detach Procedure - UE camping on E-UTRAN\n\nNOTE\u00a01: For a PMIP-based S5/S8, procedure steps (A) are defined in\nTS\u00a023.402\u00a0\\[2\\]. Steps\u00a06, 7 and 8 concern GTP based S5/S8\n\n1\\. The UE sends NAS message Detach Request (GUTI, Switch Off) to the\nMME. This NAS message is used to trigger the establishment of the S1\nconnection if the UE was in ECM-IDLE mode. Switch Off indicates whether\ndetach is due to a switch off situation or not. The eNodeB forwards this\nNAS message to the MME along with the TAI+ECGI of the cell which the UE\nis using.\n\nIf the MME receives a Detach Request via a CSG cell with Switch Off\nparameter indicating that detach is not due to a switch off situation,\nand the CSG subscription for this CSG ID is absent or expired, the MME\nshall trigger a MME-initiated Detach procedure as specified in\nclause\u00a05.3.8.3.\n\nNOTE\u00a02: Security procedures may be invoked if the NAS message is used to\nestablish the S1 connection.",
+            "metadata": {
+                "source": "docs2/mds/23401-ad0.md"
+            }
+        },
+        {
+            "page_content": "2\\) The UE-initiated Detach procedure for E-UTRAN is continued as\nspecified in TS\u00a023.401\u00a0\\[2\\].\n\n3a) If the detach type indicates \\\"IMSI Detach only\\\" or \\\"combined EPS\nand IMSI Detach\\\", the MME sends an IMSI Detach Indication (IMSI)\nmessage to the MSC/VLR.\n\n3b) If the detach type indicates \\\"EPS Detach only\\\", the MME sends an\nEPS Detach Indication (IMSI) message to the MSC/VLR.\n\n4\\) The MSC/VLR removes the association with the MME.\n\n5\\) The MME sends a Detach Accept message to the UE as specified in\nTS\u00a023.401\u00a0\\[2\\]. When the UE receives the Detach Accept message and the\nDetach Type indicated \\\"EPS Detach only\\\" in step\u00a01, the UE disables\nE-UTRAN, selects an appropriate GERAN or UTRAN cell.\n\n6\\) The UE-initiated Detach procedure for E-UTRAN is completed with\nstep\u00a012 to step\u00a014 as specified in TS\u00a023.401\u00a0\\[2\\].\n\n### 5.3.1A UE-initiated Detach procedure for GERAN/UTRAN with ISR activated",
+            "metadata": {
+                "source": "docs2/mds/23272-af0.md"
+            }
+        },
+        {
+            "page_content": "procedure 5.3.8.2.1 UE-initiated Detach procedure for E-UTRAN 5.3.8.2.2\nUE-initiated Detach procedure for GERAN/UTRAN with ISR activated 5.3.8.3\nMME-initiated Detach procedure 5.3.8.3A SGSN-initiated Detach procedure\nwith ISR activated 5.3.8.4 HSS-initiated Detach procedure 5.3.9 HSS User\nProfile management function procedure 5.3.9.1 General 5.3.9.2 Insert\nSubscriber Data procedure 5.3.9.3 Purge function 5.3.10 Security\nFunction 5.3.10.1 General 5.3.10.2 Authentication and Key Agreement\n5.3.10.3 User Identity Confidentiality 5.3.10.4 User Data and Signalling\nConfidentiality 5.3.10.4.1 AS security mode command procedure 5.3.10.4.2\nNAS Security Mode Command procedure 5.3.10.5 ME identity check procedure\n5.3.11 UE Reachability procedures 5.3.11.1 General 5.3.11.2 UE\nReachability Notification Request procedure 5.3.11.3 UE Activity\nNotification procedure 5.3.12 Update CSG Location Procedure 5.3.13 CSS\nsubscription data management function procedure 5.3.13.1 General",
+            "metadata": {
+                "source": "docs2/mds/23401-cb0.md"
+            }
+        },
+        {
+            "page_content": "11\\. If Switch Off indicates that detach is not due to a switch off\nsituation, the MME sends a Detach Accept to the UE.\n\n12\\. The MME releases the S1-MME signalling connection for the UE by\nsending S1 Release Command to the eNodeB with Cause set to Detach. The\ndetails of this step are covered in the \\\"S1 Release Procedure\\\", as\ndescribed in clause 5.3.5.\n\nNOTE\u00a04: In the \\\"S1 Release Procedure\\\", if Dual Connectivity was active\nat the time of the release, the eNodeB includes the PSCell ID.\n\n##### 5.3.8.2.2 UE-initiated Detach procedure for GERAN/UTRAN with ISR activated\n\nFigure\u00a05.3.8.2-2 shows the case when UE with ISR Activated camps on\nGERAN/UTRAN and Detach Request is sent to SGSN. Refer to clause\u00a06.6.1 of\nTS\u00a023.060\u00a0\\[7\\] for the UE-initiated Detach procedure when ISR is not\nactivated.\n\nFigure 5.3.8.2-2: UE-Initiated Detach Procedure - UE camping on\nGERAN/UTRAN, ISR activated",
+            "metadata": {
+                "source": "docs2/mds/23401-ge0.md"
+            }
+        }
+    ],
+    "unique_sources": [
+        "docs2/mds/23139-h00.md",
+        "docs2/mds/23272-c60.md",
+        "docs2/mds/23401-bb0.md",
+        "docs2/mds/23401-ge0.md",
+        "docs2/mds/23272-8c0.md",
+        "docs2/mds/23401-ad0.md",
+        "docs2/mds/23401-8i0.md",
+        "docs2/mds/23401-fd0.md",
+        "docs2/mds/23272-af0.md",
+        "docs2/mds/23401-cb0.md"
+    ],
+    "ranked_results": [
+        {
+            "score": 3.311004638671875,
+            "document": {
+                "page_content": "Figure 9.1.2: Detach Procedure via HeNB- UE camping on E-UTRAN\n\n1\\. UE-initiated Detach case, the UE sends a detach request message to\nMME, which can be referred to step\u00a01 of figure 5.3.8.2-1,\nTS\u00a023.401\u00a0\\[2\\]; MME-initiated Detach case, the MME sends a detach\nrequest message to UE, which can be referred to step\u00a01 of figure\n5.3.8.3-1, TS\u00a023.401\u00a0\\[2\\]; HSS-initiated Detach case, the HSS sends a\ncancel location request message to MME, which can be referred to step\u00a01\nof figure 5.3.8.4-1, TS\u00a023.401\u00a0\\[2\\].\n\n2\\. UE-initiated Detach case, refer to steps 2-7 per TS\u00a023.401\u00a0\\[2\\],\nfigure 5.3.8.2-1; MME-initiated Detach case, refer to steps 2-7 per\nTS\u00a023.401\u00a0\\[2\\], figure 5.3.8.3-1; HSS-initiated Detach case, refer to\nsteps 1b - 5 per TS\u00a023.401\u00a0\\[2\\], figure 5.3.8.4-1.\n\n3\\. The P-GW initiates the IP-CAN session termination procedure with the\nPCRF per TS\u00a023.203\u00a0\\[4\\].",
+                "metadata": {
+                    "source": "docs2/mds/23139-h00.md"
+                }
+            }
+        },
+        {
+            "score": 3.311004638671875,
+            "document": {
+                "page_content": "Figure 9.1.2: Detach Procedure via HeNB- UE camping on E-UTRAN\n\n1\\. UE-initiated Detach case, the UE sends a detach request message to\nMME, which can be referred to step\u00a01 of figure 5.3.8.2-1,\nTS\u00a023.401\u00a0\\[2\\]; MME-initiated Detach case, the MME sends a detach\nrequest message to UE, which can be referred to step\u00a01 of figure\n5.3.8.3-1, TS\u00a023.401\u00a0\\[2\\]; HSS-initiated Detach case, the HSS sends a\ncancel location request message to MME, which can be referred to step\u00a01\nof figure 5.3.8.4-1, TS\u00a023.401\u00a0\\[2\\].\n\n2\\. UE-initiated Detach case, refer to steps 2-7 per TS\u00a023.401\u00a0\\[2\\],\nfigure 5.3.8.2-1; MME-initiated Detach case, refer to steps 2-7 per\nTS\u00a023.401\u00a0\\[2\\], figure 5.3.8.3-1; HSS-initiated Detach case, refer to\nsteps 1b - 5 per TS\u00a023.401\u00a0\\[2\\], figure 5.3.8.4-1.\n\n3\\. The P-GW initiates the IP-CAN session termination procedure with the\nPCRF per TS\u00a023.203\u00a0\\[4\\].",
+                "metadata": {
+                    "source": "docs2/mds/23139-d00.md"
+                }
+            }
+        },
+        {
+            "score": 3.311004638671875,
+            "document": {
+                "page_content": "Figure 9.1.2: Detach Procedure via HeNB- UE camping on E-UTRAN\n\n1\\. UE-initiated Detach case, the UE sends a detach request message to\nMME, which can be referred to step\u00a01 of figure 5.3.8.2-1,\nTS\u00a023.401\u00a0\\[2\\]; MME-initiated Detach case, the MME sends a detach\nrequest message to UE, which can be referred to step\u00a01 of figure\n5.3.8.3-1, TS\u00a023.401\u00a0\\[2\\]; HSS-initiated Detach case, the HSS sends a\ncancel location request message to MME, which can be referred to step\u00a01\nof figure 5.3.8.4-1, TS\u00a023.401\u00a0\\[2\\].\n\n2\\. UE-initiated Detach case, refer to steps 2-7 per TS\u00a023.401\u00a0\\[2\\],\nfigure 5.3.8.2-1; MME-initiated Detach case, refer to steps 2-7 per\nTS\u00a023.401\u00a0\\[2\\], figure 5.3.8.3-1; HSS-initiated Detach case, refer to\nsteps 1b - 5 per TS\u00a023.401\u00a0\\[2\\], figure 5.3.8.4-1.\n\n3\\. The P-GW initiates the IP-CAN session termination procedure with the\nPCRF per TS\u00a023.203\u00a0\\[4\\].",
+                "metadata": {
+                    "source": "docs2/mds/23139-b40.md"
+                }
+            }
+        },
+        {
+            "score": 3.311004638671875,
+            "document": {
+                "page_content": "Figure 9.1.2: Detach Procedure via HeNB- UE camping on E-UTRAN\n\n1\\. UE-initiated Detach case, the UE sends a detach request message to\nMME, which can be referred to step\u00a01 of figure 5.3.8.2-1,\nTS\u00a023.401\u00a0\\[2\\]; MME-initiated Detach case, the MME sends a detach\nrequest message to UE, which can be referred to step\u00a01 of figure\n5.3.8.3-1, TS\u00a023.401\u00a0\\[2\\]; HSS-initiated Detach case, the HSS sends a\ncancel location request message to MME, which can be referred to step\u00a01\nof figure 5.3.8.4-1, TS\u00a023.401\u00a0\\[2\\].\n\n2\\. UE-initiated Detach case, refer to steps 2-7 per TS\u00a023.401\u00a0\\[2\\],\nfigure 5.3.8.2-1; MME-initiated Detach case, refer to steps 2-7 per\nTS\u00a023.401\u00a0\\[2\\], figure 5.3.8.3-1; HSS-initiated Detach case, refer to\nsteps 1b - 5 per TS\u00a023.401\u00a0\\[2\\], figure 5.3.8.4-1.\n\n3\\. The P-GW initiates the IP-CAN session termination procedure with the\nPCRF per TS\u00a023.203\u00a0\\[4\\].",
+                "metadata": {
+                    "source": "docs2/mds/23139-c30.md"
+                }
+            }
+        },
+        {
+            "score": 3.311004638671875,
+            "document": {
+                "page_content": "Figure 9.1.2: Detach Procedure via HeNB- UE camping on E-UTRAN\n\n1\\. UE-initiated Detach case, the UE sends a detach request message to\nMME, which can be referred to step\u00a01 of figure 5.3.8.2-1,\nTS\u00a023.401\u00a0\\[2\\]; MME-initiated Detach case, the MME sends a detach\nrequest message to UE, which can be referred to step\u00a01 of figure\n5.3.8.3-1, TS\u00a023.401\u00a0\\[2\\]; HSS-initiated Detach case, the HSS sends a\ncancel location request message to MME, which can be referred to step\u00a01\nof figure 5.3.8.4-1, TS\u00a023.401\u00a0\\[2\\].\n\n2\\. UE-initiated Detach case, refer to steps 2-7 per TS\u00a023.401\u00a0\\[2\\],\nfigure 5.3.8.2-1; MME-initiated Detach case, refer to steps 2-7 per\nTS\u00a023.401\u00a0\\[2\\], figure 5.3.8.3-1; HSS-initiated Detach case, refer to\nsteps 1b - 5 per TS\u00a023.401\u00a0\\[2\\], figure 5.3.8.4-1.\n\n3\\. The P-GW initiates the IP-CAN session termination procedure with the\nPCRF per TS\u00a023.203\u00a0\\[4\\].",
+                "metadata": {
+                    "source": "docs2/mds/23139-g00.md"
+                }
+            }
+        },
+        {
+            "score": 3.311004638671875,
+            "document": {
+                "page_content": "Figure 9.1.2: Detach Procedure via HeNB- UE camping on E-UTRAN\n\n1\\. UE-initiated Detach case, the UE sends a detach request message to\nMME, which can be referred to step\u00a01 of figure 5.3.8.2-1,\nTS\u00a023.401\u00a0\\[2\\]; MME-initiated Detach case, the MME sends a detach\nrequest message to UE, which can be referred to step\u00a01 of figure\n5.3.8.3-1, TS\u00a023.401\u00a0\\[2\\]; HSS-initiated Detach case, the HSS sends a\ncancel location request message to MME, which can be referred to step\u00a01\nof figure 5.3.8.4-1, TS\u00a023.401\u00a0\\[2\\].\n\n2\\. UE-initiated Detach case, refer to steps 2-7 per TS\u00a023.401\u00a0\\[2\\],\nfigure 5.3.8.2-1; MME-initiated Detach case, refer to steps 2-7 per\nTS\u00a023.401\u00a0\\[2\\], figure 5.3.8.3-1; HSS-initiated Detach case, refer to\nsteps 1b - 5 per TS\u00a023.401\u00a0\\[2\\], figure 5.3.8.4-1.\n\n3\\. The P-GW initiates the IP-CAN session termination procedure with the\nPCRF per TS\u00a023.203\u00a0\\[4\\].",
+                "metadata": {
+                    "source": "docs2/mds/23139-e00.md"
+                }
+            }
+        },
+        {
+            "score": 3.311004638671875,
+            "document": {
+                "page_content": "Figure 9.1.2: Detach Procedure via HeNB- UE camping on E-UTRAN\n\n1\\. UE-initiated Detach case, the UE sends a detach request message to\nMME, which can be referred to step\u00a01 of figure 5.3.8.2-1,\nTS\u00a023.401\u00a0\\[2\\]; MME-initiated Detach case, the MME sends a detach\nrequest message to UE, which can be referred to step\u00a01 of figure\n5.3.8.3-1, TS\u00a023.401\u00a0\\[2\\]; HSS-initiated Detach case, the HSS sends a\ncancel location request message to MME, which can be referred to step\u00a01\nof figure 5.3.8.4-1, TS\u00a023.401\u00a0\\[2\\].\n\n2\\. UE-initiated Detach case, refer to steps 2-7 per TS\u00a023.401\u00a0\\[2\\],\nfigure 5.3.8.2-1; MME-initiated Detach case, refer to steps 2-7 per\nTS\u00a023.401\u00a0\\[2\\], figure 5.3.8.3-1; HSS-initiated Detach case, refer to\nsteps 1b - 5 per TS\u00a023.401\u00a0\\[2\\], figure 5.3.8.4-1.\n\n3\\. The P-GW initiates the IP-CAN session termination procedure with the\nPCRF per TS\u00a023.203\u00a0\\[4\\].",
+                "metadata": {
+                    "source": "docs2/mds/23139-f00.md"
+                }
+            }
+        },
+        {
+            "score": 3.080996513366699,
+            "document": {
+                "page_content": "Figure 5.3.1-1: UE-initiated Detach Procedure\n\n1\\) The UE initiates the detach procedure by the transmission of a\nDetach Request (parameters as specified in TS\u00a023.401\u00a0\\[2\\], Detach Type)\nmessage to the MME. Detach Type indicates which type of detach is to be\nperformed, i.e., IMSI Detach only, EPS Detach only or combined EPS and\nIMSI Detach.\n\n2\\) The UE-initiated Detach procedure for E-UTRAN is continued as\nspecified in TS\u00a023.401\u00a0\\[2\\].\n\n3a) If the detach type indicates \\\"IMSI Detach only\\\" or \\\"combined EPS\nand IMSI Detach\\\", the MME sends an IMSI Detach Indication (IMSI)\nmessage to the MSC/VLR.\n\n3b) If the detach type indicates \\\"EPS Detach only\\\", the MME sends an\nEPS Detach Indication (IMSI) message to the MSC/VLR.\n\n4\\) The MSC/VLR removes the association with the MME.",
+                "metadata": {
+                    "source": "docs2/mds/23272-c60.md"
+                }
+            }
+        },
+        {
+            "score": 3.080996513366699,
+            "document": {
+                "page_content": "Figure 5.3.1-1: UE-initiated Detach Procedure\n\n1\\) The UE initiates the detach procedure by the transmission of a\nDetach Request (parameters as specified in TS\u00a023.401\u00a0\\[2\\], Detach Type)\nmessage to the MME. Detach Type indicates which type of detach is to be\nperformed, i.e., IMSI Detach only, EPS Detach only or combined EPS and\nIMSI Detach.\n\n2\\) The UE-initiated Detach procedure for E-UTRAN is continued as\nspecified in TS\u00a023.401\u00a0\\[2\\].\n\n3a) If the detach type indicates \\\"IMSI Detach only\\\" or \\\"combined EPS\nand IMSI Detach\\\", the MME sends an IMSI Detach Indication (IMSI)\nmessage to the MSC/VLR.\n\n3b) If the detach type indicates \\\"EPS Detach only\\\", the MME sends an\nEPS Detach Indication (IMSI) message to the MSC/VLR.\n\n4\\) The MSC/VLR removes the association with the MME.",
+                "metadata": {
+                    "source": "docs2/mds/23272-d60.md"
+                }
+            }
+        },
+        {
+            "score": 3.080996513366699,
+            "document": {
+                "page_content": "Figure 5.3.1-1: UE-initiated Detach Procedure\n\n1\\) The UE initiates the detach procedure by the transmission of a\nDetach Request (parameters as specified in TS\u00a023.401\u00a0\\[2\\], Detach Type)\nmessage to the MME. Detach Type indicates which type of detach is to be\nperformed, i.e., IMSI Detach only, EPS Detach only or combined EPS and\nIMSI Detach.\n\n2\\) The UE-initiated Detach procedure for E-UTRAN is continued as\nspecified in TS\u00a023.401\u00a0\\[2\\].\n\n3a) If the detach type indicates \\\"IMSI Detach only\\\" or \\\"combined EPS\nand IMSI Detach\\\", the MME sends an IMSI Detach Indication (IMSI)\nmessage to the MSC/VLR.\n\n3b) If the detach type indicates \\\"EPS Detach only\\\", the MME sends an\nEPS Detach Indication (IMSI) message to the MSC/VLR.\n\n4\\) The MSC/VLR removes the association with the MME.",
+                "metadata": {
+                    "source": "docs2/mds/23272-g00.md"
+                }
+            }
+        },
+        {
+            "score": 3.080996513366699,
+            "document": {
+                "page_content": "Figure 5.3.1-1: UE-initiated Detach Procedure\n\n1\\) The UE initiates the detach procedure by the transmission of a\nDetach Request (parameters as specified in TS\u00a023.401\u00a0\\[2\\], Detach Type)\nmessage to the MME. Detach Type indicates which type of detach is to be\nperformed, i.e., IMSI Detach only, EPS Detach only or combined EPS and\nIMSI Detach.\n\n2\\) The UE-initiated Detach procedure for E-UTRAN is continued as\nspecified in TS\u00a023.401\u00a0\\[2\\].\n\n3a) If the detach type indicates \\\"IMSI Detach only\\\" or \\\"combined EPS\nand IMSI Detach\\\", the MME sends an IMSI Detach Indication (IMSI)\nmessage to the MSC/VLR.\n\n3b) If the detach type indicates \\\"EPS Detach only\\\", the MME sends an\nEPS Detach Indication (IMSI) message to the MSC/VLR.\n\n4\\) The MSC/VLR removes the association with the MME.",
+                "metadata": {
+                    "source": "docs2/mds/23272-f00.md"
+                }
+            }
+        },
+        {
+            "score": 3.080996513366699,
+            "document": {
+                "page_content": "Figure 5.3.1-1: UE-initiated Detach Procedure\n\n1\\) The UE initiates the detach procedure by the transmission of a\nDetach Request (parameters as specified in TS\u00a023.401\u00a0\\[2\\], Detach Type)\nmessage to the MME. Detach Type indicates which type of detach is to be\nperformed, i.e., IMSI Detach only, EPS Detach only or combined EPS and\nIMSI Detach.\n\n2\\) The UE-initiated Detach procedure for E-UTRAN is continued as\nspecified in TS\u00a023.401\u00a0\\[2\\].\n\n3a) If the detach type indicates \\\"IMSI Detach only\\\" or \\\"combined EPS\nand IMSI Detach\\\", the MME sends an IMSI Detach Indication (IMSI)\nmessage to the MSC/VLR.\n\n3b) If the detach type indicates \\\"EPS Detach only\\\", the MME sends an\nEPS Detach Indication (IMSI) message to the MSC/VLR.\n\n4\\) The MSC/VLR removes the association with the MME.",
+                "metadata": {
+                    "source": "docs2/mds/23272-h00.md"
+                }
+            }
+        },
+        {
+            "score": 3.080996513366699,
+            "document": {
+                "page_content": "Figure 5.3.1-1: UE-initiated Detach Procedure\n\n1\\) The UE initiates the detach procedure by the transmission of a\nDetach Request (parameters as specified in TS\u00a023.401\u00a0\\[2\\], Detach Type)\nmessage to the MME. Detach Type indicates which type of detach is to be\nperformed, i.e., IMSI Detach only, EPS Detach only or combined EPS and\nIMSI Detach.\n\n2\\) The UE-initiated Detach procedure for E-UTRAN is continued as\nspecified in TS\u00a023.401\u00a0\\[2\\].\n\n3a) If the detach type indicates \\\"IMSI Detach only\\\" or \\\"combined EPS\nand IMSI Detach\\\", the MME sends an IMSI Detach Indication (IMSI)\nmessage to the MSC/VLR.\n\n3b) If the detach type indicates \\\"EPS Detach only\\\", the MME sends an\nEPS Detach Indication (IMSI) message to the MSC/VLR.\n\n4\\) The MSC/VLR removes the association with the MME.",
+                "metadata": {
+                    "source": "docs2/mds/23272-ba0.md"
+                }
+            }
+        },
+        {
+            "score": 3.080996513366699,
+            "document": {
+                "page_content": "Figure 5.3.1-1: UE-initiated Detach Procedure\n\n1\\) The UE initiates the detach procedure by the transmission of a\nDetach Request (parameters as specified in TS\u00a023.401\u00a0\\[2\\], Detach Type)\nmessage to the MME. Detach Type indicates which type of detach is to be\nperformed, i.e., IMSI Detach only, EPS Detach only or combined EPS and\nIMSI Detach.\n\n2\\) The UE-initiated Detach procedure for E-UTRAN is continued as\nspecified in TS\u00a023.401\u00a0\\[2\\].\n\n3a) If the detach type indicates \\\"IMSI Detach only\\\" or \\\"combined EPS\nand IMSI Detach\\\", the MME sends an IMSI Detach Indication (IMSI)\nmessage to the MSC/VLR.\n\n3b) If the detach type indicates \\\"EPS Detach only\\\", the MME sends an\nEPS Detach Indication (IMSI) message to the MSC/VLR.\n\n4\\) The MSC/VLR removes the association with the MME.",
+                "metadata": {
+                    "source": "docs2/mds/23272-e20.md"
+                }
+            }
+        },
+        {
+            "score": 2.8532495498657227,
+            "document": {
+                "page_content": "Four detach procedures are provided when the UE accesses the EPS through\nE-UTRAN. The first detach procedure is UE-initiated detach procedure and\nother detach procedures are network-initiated detach procedure:\n\n\\- UE-Initiated Detach Procedure. In the ISR activated case the UE\ninitiated detach is split into two sub procedures, one for UE camping on\nE-UTRAN and one for UE camping on GERAN/UTRAN;\n\n\\- MME-Initiated Detach Procedure;\n\n\\- SGSN-Initiated Detach procedure with ISR activated;\n\n\\- HSS-Initiated Detach Procedure.\n\nNOTE\u00a01: The MME and the UE may enter EMM-DEREGISTERED state without the\nabove procedures.\n\n#### 5.3.8.2 UE-initiated Detach procedure\n\nThe Detach procedure when initiated by the UE is described in\nclauses\u00a05.3.8.2.1 and 5.3.8.2.2.\n\n##### 5.3.8.2.1 UE-initiated Detach procedure for E-UTRAN\n\nFigure\u00a05.3.8.2-1 shows the case when UE camps on E-UTRAN and Detach\nRequest is sent to MME.\n\nFigure 5.3.8.2-1: UE-Initiated Detach Procedure - UE camping on E-UTRAN",
+                "metadata": {
+                    "source": "docs2/mds/23401-bb0.md"
+                }
+            }
+        },
+        {
+            "score": 2.8532495498657227,
+            "document": {
+                "page_content": "Four detach procedures are provided when the UE accesses the EPS through\nE-UTRAN. The first detach procedure is UE-initiated detach procedure and\nother detach procedures are network-initiated detach procedure:\n\n\\- UE-Initiated Detach Procedure. In the ISR activated case the UE\ninitiated detach is split into two sub procedures, one for UE camping on\nE-UTRAN and one for UE camping on GERAN/UTRAN;\n\n\\- MME-Initiated Detach Procedure;\n\n\\- SGSN-Initiated Detach procedure with ISR activated;\n\n\\- HSS-Initiated Detach Procedure.\n\nNOTE\u00a01: The MME and the UE may enter EMM-DEREGISTERED state without the\nabove procedures.\n\n#### 5.3.8.2 UE-initiated Detach procedure\n\nThe Detach procedure when initiated by the UE is described in\nclauses\u00a05.3.8.2.1 and 5.3.8.2.2.\n\n##### 5.3.8.2.1 UE-initiated Detach procedure for E-UTRAN\n\nFigure\u00a05.3.8.2-1 shows the case when UE camps on E-UTRAN and Detach\nRequest is sent to MME.\n\nFigure 5.3.8.2-1: UE-Initiated Detach Procedure - UE camping on E-UTRAN",
+                "metadata": {
+                    "source": "docs2/mds/23401-cb0.md"
+                }
+            }
+        },
+        {
+            "score": 2.8532495498657227,
+            "document": {
+                "page_content": "Four detach procedures are provided when the UE accesses the EPS through\nE-UTRAN. The first detach procedure is UE-initiated detach procedure and\nother detach procedures are network-initiated detach procedure:\n\n\\- UE-Initiated Detach Procedure. In the ISR activated case the UE\ninitiated detach is split into two sub procedures, one for UE camping on\nE-UTRAN and one for UE camping on GERAN/UTRAN;\n\n\\- MME-Initiated Detach Procedure;\n\n\\- SGSN-Initiated Detach procedure with ISR activated;\n\n\\- HSS-Initiated Detach Procedure.\n\nNOTE\u00a01: The MME and the UE may enter EMM-DEREGISTERED state without the\nabove procedures.\n\n#### 5.3.8.2 UE-initiated Detach procedure\n\nThe Detach procedure when initiated by the UE is described in\nclauses\u00a05.3.8.2.1 and 5.3.8.2.2.\n\n##### 5.3.8.2.1 UE-initiated Detach procedure for E-UTRAN\n\nFigure\u00a05.3.8.2-1 shows the case when UE camps on E-UTRAN and Detach\nRequest is sent to MME.\n\nFigure 5.3.8.2-1: UE-Initiated Detach Procedure - UE camping on E-UTRAN",
+                "metadata": {
+                    "source": "docs2/mds/23401-de0.md"
+                }
+            }
+        },
+        {
+            "score": 2.8532495498657227,
+            "document": {
+                "page_content": "Four detach procedures are provided when the UE accesses the EPS through\nE-UTRAN. The first detach procedure is UE-initiated detach procedure and\nother detach procedures are network-initiated detach procedure:\n\n\\- UE-Initiated Detach Procedure. In the ISR activated case the UE\ninitiated detach is split into two sub procedures, one for UE camping on\nE-UTRAN and one for UE camping on GERAN/UTRAN;\n\n\\- MME-Initiated Detach Procedure;\n\n\\- SGSN-Initiated Detach procedure with ISR activated;\n\n\\- HSS-Initiated Detach Procedure.\n\nNOTE\u00a01: The MME and the UE may enter EMM-DEREGISTERED state without the\nabove procedures.\n\n#### 5.3.8.2 UE-initiated Detach procedure\n\nThe Detach procedure when initiated by the UE is described in\nclauses\u00a05.3.8.2.1 and 5.3.8.2.2.\n\n##### 5.3.8.2.1 UE-initiated Detach procedure for E-UTRAN\n\nFigure\u00a05.3.8.2-1 shows the case when UE camps on E-UTRAN and Detach\nRequest is sent to MME.\n\nFigure 5.3.8.2-1: UE-Initiated Detach Procedure - UE camping on E-UTRAN",
+                "metadata": {
+                    "source": "docs2/mds/23401-eb0.md"
+                }
+            }
+        },
+        {
+            "score": 2.6996099948883057,
+            "document": {
+                "page_content": "\\- UE-Initiated Detach Procedure. In the ISR activated case the UE\ninitiated detach is split into two sub procedures, one for UE camping on\nE-UTRAN and one for UE camping on GERAN/UTRAN;\n\n\\- MME-Initiated Detach Procedure;\n\n\\- SGSN-Initiated Detach procedure with ISR activated;\n\n\\- HSS-Initiated Detach Procedure.\n\nNOTE\u00a01: The MME and the UE may enter EMM-DEREGISTERED state without the\nabove procedures.\n\n#### 5.3.8.2 UE-initiated Detach procedure\n\nThe Detach procedure when initiated by the UE is described in\nclauses\u00a05.3.8.2.1 and 5.3.8.2.2.\n\n##### 5.3.8.2.1 UE-initiated Detach procedure for E-UTRAN\n\nFigure\u00a05.3.8.2-1 shows the case when UE camps on E-UTRAN and Detach\nRequest is sent to MME.\n\nFigure 5.3.8.2-1: UE-Initiated Detach Procedure - UE camping on E-UTRAN\n\nNOTE\u00a01: For a PMIP-based S5/S8, procedure steps (A) are defined in\nTS\u00a023.402\u00a0\\[2\\]. Steps\u00a06, 7 and 8 concern GTP based S5/S8",
+                "metadata": {
+                    "source": "docs2/mds/23401-ge0.md"
+                }
+            }
+        },
+        {
+            "score": 2.6996099948883057,
+            "document": {
+                "page_content": "\\- UE-Initiated Detach Procedure. In the ISR activated case the UE\ninitiated detach is split into two sub procedures, one for UE camping on\nE-UTRAN and one for UE camping on GERAN/UTRAN;\n\n\\- MME-Initiated Detach Procedure;\n\n\\- SGSN-Initiated Detach procedure with ISR activated;\n\n\\- HSS-Initiated Detach Procedure.\n\nNOTE\u00a01: The MME and the UE may enter EMM-DEREGISTERED state without the\nabove procedures.\n\n#### 5.3.8.2 UE-initiated Detach procedure\n\nThe Detach procedure when initiated by the UE is described in\nclauses\u00a05.3.8.2.1 and 5.3.8.2.2.\n\n##### 5.3.8.2.1 UE-initiated Detach procedure for E-UTRAN\n\nFigure\u00a05.3.8.2-1 shows the case when UE camps on E-UTRAN and Detach\nRequest is sent to MME.\n\nFigure 5.3.8.2-1: UE-Initiated Detach Procedure - UE camping on E-UTRAN\n\nNOTE\u00a01: For a PMIP-based S5/S8, procedure steps (A) are defined in\nTS\u00a023.402\u00a0\\[2\\]. Steps\u00a06, 7 and 8 concern GTP based S5/S8",
+                "metadata": {
+                    "source": "docs2/mds/23401-h90.md"
+                }
+            }
+        },
+        {
+            "score": 2.6996099948883057,
+            "document": {
+                "page_content": "\\- UE-Initiated Detach Procedure. In the ISR activated case the UE\ninitiated detach is split into two sub procedures, one for UE camping on\nE-UTRAN and one for UE camping on GERAN/UTRAN;\n\n\\- MME-Initiated Detach Procedure;\n\n\\- SGSN-Initiated Detach procedure with ISR activated;\n\n\\- HSS-Initiated Detach Procedure.\n\nNOTE\u00a01: The MME and the UE may enter EMM-DEREGISTERED state without the\nabove procedures.\n\n#### 5.3.8.2 UE-initiated Detach procedure\n\nThe Detach procedure when initiated by the UE is described in\nclauses\u00a05.3.8.2.1 and 5.3.8.2.2.\n\n##### 5.3.8.2.1 UE-initiated Detach procedure for E-UTRAN\n\nFigure\u00a05.3.8.2-1 shows the case when UE camps on E-UTRAN and Detach\nRequest is sent to MME.\n\nFigure 5.3.8.2-1: UE-Initiated Detach Procedure - UE camping on E-UTRAN\n\nNOTE\u00a01: For a PMIP-based S5/S8, procedure steps (A) are defined in\nTS\u00a023.402\u00a0\\[2\\]. Steps\u00a06, 7 and 8 concern GTP based S5/S8",
+                "metadata": {
+                    "source": "docs2/mds/23401-i30.md"
+                }
+            }
+        },
+        {
+            "score": 2.6745686531066895,
+            "document": {
+                "page_content": "5.3 Detach procedure\n--------------------\n\n### 5.3.1 UE-initiated Detach procedure\n\nThe UE-initiated Detach procedure for the CS fallback and SMS over SGs\nin EPS is realized based on the MS-Initiated Detach Procedure specified\nin TS\u00a023.060\u00a0\\[3\\].\n\nFigure 5.3.1-1: UE-initiated Detach Procedure\n\n1\\) The UE initiates the detach procedure by the transmission of a\nDetach Request (parameters as specified in TS\u00a023.401\u00a0\\[2\\], Detach Type)\nmessage to the MME. Detach Type indicates which type of detach is to be\nperformed, i.e., IMSI Detach only, EPS Detach only or combined EPS and\nIMSI Detach.\n\n2\\) The UE-initiated Detach procedure for E-UTRAN is continued as\nspecified in TS\u00a023.401\u00a0\\[2\\].\n\n3a) If the detach type indicates \\\"IMSI Detach only\\\" or \\\"combined EPS\nand IMSI Detach\\\", the MME sends an IMSI Detach Indication (IMSI)\nmessage to the MSC/VLR.\n\n3b) If the detach type indicates \\\"EPS Detach only\\\", the MME sends an\nEPS Detach Indication (IMSI) message to the MSC/VLR.",
+                "metadata": {
+                    "source": "docs2/mds/23272-8c0.md"
+                }
+            }
+        },
+        {
+            "score": 2.585632085800171,
+            "document": {
+                "page_content": "Four detach procedures are provided when the UE accesses the EPS through\nE-UTRAN. The first detach procedure is UE-initiated detach procedure and\nother detach procedures are network-initiated detach procedure:\n\n\\- UE-Initiated Detach Procedure. In the ISR activated case the UE\ninitiated detach is split into two sub procedures, one for UE camping on\nE-UTRAN and one for UE camping on GERAN/UTRAN;\n\n\\- MME-Initiated Detach Procedure;\n\n\\- SGSN-Initiated Detach procedure with ISR activated;\n\n\\- HSS-Initiated Detach Procedure.\n\nNOTE\u00a01: The MME and the UE may enter EMM-DEREGISTERED state without the\nabove procedures.",
+                "metadata": {
+                    "source": "docs2/mds/23401-ad0.md"
+                }
+            }
+        },
+        {
+            "score": 2.585632085800171,
+            "document": {
+                "page_content": "Four detach procedures are provided when the UE accesses the EPS through\nE-UTRAN. The first detach procedure is UE-initiated detach procedure and\nother detach procedures are network-initiated detach procedure:\n\n\\- UE-Initiated Detach Procedure. In the ISR activated case the UE\ninitiated detach is split into two sub procedures, one for UE camping on\nE-UTRAN and one for UE camping on GERAN/UTRAN;\n\n\\- MME-Initiated Detach Procedure;\n\n\\- SGSN-Initiated Detach procedure with ISR activated;\n\n\\- HSS-Initiated Detach Procedure.\n\nNOTE\u00a01: The MME and the UE may enter EMM-DEREGISTERED state without the\nabove procedures.",
+                "metadata": {
+                    "source": "docs2/mds/23401-9g0.md"
+                }
+            }
+        },
+        {
+            "score": 2.5516958236694336,
+            "document": {
+                "page_content": "Four detach procedures are provided when the UE accesses the EPS through\nE-UTRAN. The first detach procedure is UE-initiated detach procedure and\nother detach procedures are network-initiated detach procedure:\n\n\\- UE-Initiated Detach Procedure. In the ISR activated case the UE\ninitiated detach is split into to sub procedures, one for UE camping on\nE-UTRAN and one for UE camping on GERAN/UTRAN;\n\n\\- MME-Initiated Detach Procedure;\n\n\\- SGSN-Initiated Detach procedure with ISR activated;\n\n\\- HSS-Initiated Detach Procedure.\n\nNOTE\u00a01: The MME and the UE may enter EMM-DEREGISTERED state without the\nabove procedures.",
+                "metadata": {
+                    "source": "docs2/mds/23401-8i0.md"
+                }
+            }
+        },
+        {
+            "score": 2.458439350128174,
+            "document": {
+                "page_content": "10\\. The SGSN sends Detach Acknowledge message to the MME.\n\n11\\. If Switch Off indicates that detach is not due to a switch off\nsituation, the MME sends a Detach Accept to the UE.\n\n12\\. The MME releases the S1-MME signalling connection for the UE by\nsending S1 Release Command to the eNodeB with Cause set to Detach. The\ndetails of this step are covered in the \\\"S1 Release Procedure\\\", as\ndescribed in clause 5.3.5.\n\n##### 5.3.8.2.2 UE-initiated Detach procedure for GERAN/UTRAN with ISR activated\n\nFigure\u00a05.3.8.2-2 shows the case when UE with ISR Activated camps on\nGERAN/UTRAN and Detach Request is sent to SGSN. Refer to clause\u00a06.6.1 of\nTS\u00a023.060\u00a0\\[7\\] for the UE-initiated Detach procedure when ISR is not\nactivated.\n\nFigure 5.3.8.2-2: UE-Initiated Detach Procedure - UE camping on\nGERAN/UTRAN, ISR activated",
+                "metadata": {
+                    "source": "docs2/mds/23401-ad0.md"
+                }
+            }
+        },
+        {
+            "score": 2.458439350128174,
+            "document": {
+                "page_content": "10\\. The SGSN sends Detach Acknowledge message to the MME.\n\n11\\. If Switch Off indicates that detach is not due to a switch off\nsituation, the MME sends a Detach Accept to the UE.\n\n12\\. The MME releases the S1-MME signalling connection for the UE by\nsending S1 Release Command to the eNodeB with Cause set to Detach. The\ndetails of this step are covered in the \\\"S1 Release Procedure\\\", as\ndescribed in clause 5.3.5.\n\n##### 5.3.8.2.2 UE-initiated Detach procedure for GERAN/UTRAN with ISR activated\n\nFigure\u00a05.3.8.2-2 shows the case when UE with ISR Activated camps on\nGERAN/UTRAN and Detach Request is sent to SGSN. Refer to clause\u00a06.6.1 of\nTS\u00a023.060\u00a0\\[7\\] for the UE-initiated Detach procedure when ISR is not\nactivated.\n\nFigure 5.3.8.2-2: UE-Initiated Detach Procedure - UE camping on\nGERAN/UTRAN, ISR activated",
+                "metadata": {
+                    "source": "docs2/mds/23401-8i0.md"
+                }
+            }
+        },
+        {
+            "score": 2.458439350128174,
+            "document": {
+                "page_content": "10\\. The SGSN sends Detach Acknowledge message to the MME.\n\n11\\. If Switch Off indicates that detach is not due to a switch off\nsituation, the MME sends a Detach Accept to the UE.\n\n12\\. The MME releases the S1-MME signalling connection for the UE by\nsending S1 Release Command to the eNodeB with Cause set to Detach. The\ndetails of this step are covered in the \\\"S1 Release Procedure\\\", as\ndescribed in clause 5.3.5.\n\n##### 5.3.8.2.2 UE-initiated Detach procedure for GERAN/UTRAN with ISR activated\n\nFigure\u00a05.3.8.2-2 shows the case when UE with ISR Activated camps on\nGERAN/UTRAN and Detach Request is sent to SGSN. Refer to clause\u00a06.6.1 of\nTS\u00a023.060\u00a0\\[7\\] for the UE-initiated Detach procedure when ISR is not\nactivated.\n\nFigure 5.3.8.2-2: UE-Initiated Detach Procedure - UE camping on\nGERAN/UTRAN, ISR activated",
+                "metadata": {
+                    "source": "docs2/mds/23401-9g0.md"
+                }
+            }
+        },
+        {
+            "score": 2.4287822246551514,
+            "document": {
+                "page_content": "The Detach procedure allows:\n\n\\- the UE to inform the network that it does not want to access the EPS\nany longer, and\n\n\\- the network to inform the UE that it does not have access to the EPS\nany longer.\n\nThe UE is detached either explicitly or implicitly:\n\n\\- Explicit detach: The network or the UE explicitly requests detach and\nsignal with each other.\n\n\\- Implicit detach: The network detaches the UE, without notifying the\nUE. This is typically the case when the network presumes that it is not\nable to communicate with the UE, e.g. due to radio conditions.\n\nFour detach procedures are provided when the UE accesses the EPS through\nE-UTRAN. The first detach procedure is UE-initiated detach procedure and\nother detach procedures are network-initiated detach procedure:\n\n\\- UE-Initiated Detach Procedure. In the ISR activated case the UE\ninitiated detach is split into two sub procedures, one for UE camping on\nE-UTRAN and one for UE camping on GERAN/UTRAN;\n\n\\- MME-Initiated Detach Procedure;",
+                "metadata": {
+                    "source": "docs2/mds/23401-fd0.md"
+                }
+            }
+        },
+        {
+            "score": 2.3793084621429443,
+            "document": {
+                "page_content": "Figure 5.3.8.2-1: UE-Initiated Detach Procedure - UE camping on E-UTRAN\n\nNOTE\u00a01: For a PMIP-based S5/S8, procedure steps (A) are defined in\nTS\u00a023.402\u00a0\\[2\\]. Steps\u00a06, 7 and 8 concern GTP based S5/S8\n\n1\\. The UE sends NAS message Detach Request (GUTI, Switch Off) to the\nMME. This NAS message is used to trigger the establishment of the S1\nconnection if the UE was in ECM-IDLE mode. Switch Off indicates whether\ndetach is due to a switch off situation or not. The eNodeB forwards this\nNAS message to the MME along with the TAI+ECGI of the cell which the UE\nis using.\n\nNOTE\u00a02: Security procedures may be invoked if the NAS message is used to\nestablish the S1 connection.",
+                "metadata": {
+                    "source": "docs2/mds/23401-8i0.md"
+                }
+            }
+        },
+        {
+            "score": 2.37648868560791,
+            "document": {
+                "page_content": "Figure 5.3.8.2-1: UE-Initiated Detach Procedure - UE camping on E-UTRAN\n\nNOTE\u00a01: For a PMIP-based S5/S8, procedure steps (A) are defined in\nTS\u00a023.402\u00a0\\[2\\]. Steps\u00a06, 7 and 8 concern GTP based S5/S8\n\n1\\. The UE sends NAS message Detach Request (GUTI, Switch Off) to the\nMME. This NAS message is used to trigger the establishment of the S1\nconnection if the UE was in ECM-IDLE mode. Switch Off indicates whether\ndetach is due to a switch off situation or not. The eNodeB forwards this\nNAS message to the MME along with the TAI+ECGI of the cell which the UE\nis using.\n\nIf the MME receives a Detach Request via a CSG cell with Switch Off\nparameter indicating that detach is not due to a switch off situation,\nand the CSG subscription for this CSG ID and associated PLMN is absent\nor expired, the MME shall trigger a MME-initiated Detach procedure as\nspecified in clause\u00a05.3.8.3.\n\nNOTE\u00a02: Security procedures may be invoked if the NAS message is used to\nestablish the S1 connection.",
+                "metadata": {
+                    "source": "docs2/mds/23401-bb0.md"
+                }
+            }
+        },
+        {
+            "score": 2.37648868560791,
+            "document": {
+                "page_content": "Figure 5.3.8.2-1: UE-Initiated Detach Procedure - UE camping on E-UTRAN\n\nNOTE\u00a01: For a PMIP-based S5/S8, procedure steps (A) are defined in\nTS\u00a023.402\u00a0\\[2\\]. Steps\u00a06, 7 and 8 concern GTP based S5/S8\n\n1\\. The UE sends NAS message Detach Request (GUTI, Switch Off) to the\nMME. This NAS message is used to trigger the establishment of the S1\nconnection if the UE was in ECM-IDLE mode. Switch Off indicates whether\ndetach is due to a switch off situation or not. The eNodeB forwards this\nNAS message to the MME along with the TAI+ECGI of the cell which the UE\nis using.\n\nIf the MME receives a Detach Request via a CSG cell with Switch Off\nparameter indicating that detach is not due to a switch off situation,\nand the CSG subscription for this CSG ID and associated PLMN is absent\nor expired, the MME shall trigger a MME-initiated Detach procedure as\nspecified in clause\u00a05.3.8.3.\n\nNOTE\u00a02: Security procedures may be invoked if the NAS message is used to\nestablish the S1 connection.",
+                "metadata": {
+                    "source": "docs2/mds/23401-cb0.md"
+                }
+            }
+        },
+        {
+            "score": 2.37648868560791,
+            "document": {
+                "page_content": "Figure 5.3.8.2-1: UE-Initiated Detach Procedure - UE camping on E-UTRAN\n\nNOTE\u00a01: For a PMIP-based S5/S8, procedure steps (A) are defined in\nTS\u00a023.402\u00a0\\[2\\]. Steps\u00a06, 7 and 8 concern GTP based S5/S8\n\n1\\. The UE sends NAS message Detach Request (GUTI, Switch Off) to the\nMME. This NAS message is used to trigger the establishment of the S1\nconnection if the UE was in ECM-IDLE mode. Switch Off indicates whether\ndetach is due to a switch off situation or not. The eNodeB forwards this\nNAS message to the MME along with the TAI+ECGI of the cell which the UE\nis using.\n\nIf the MME receives a Detach Request via a CSG cell with Switch Off\nparameter indicating that detach is not due to a switch off situation,\nand the CSG subscription for this CSG ID and associated PLMN is absent\nor expired, the MME shall trigger a MME-initiated Detach procedure as\nspecified in clause\u00a05.3.8.3.\n\nNOTE\u00a02: Security procedures may be invoked if the NAS message is used to\nestablish the S1 connection.",
+                "metadata": {
+                    "source": "docs2/mds/23401-de0.md"
+                }
+            }
+        },
+        {
+            "score": 2.37648868560791,
+            "document": {
+                "page_content": "Figure 5.3.8.2-1: UE-Initiated Detach Procedure - UE camping on E-UTRAN\n\nNOTE\u00a01: For a PMIP-based S5/S8, procedure steps (A) are defined in\nTS\u00a023.402\u00a0\\[2\\]. Steps\u00a06, 7 and 8 concern GTP based S5/S8\n\n1\\. The UE sends NAS message Detach Request (GUTI, Switch Off) to the\nMME. This NAS message is used to trigger the establishment of the S1\nconnection if the UE was in ECM-IDLE mode. Switch Off indicates whether\ndetach is due to a switch off situation or not. The eNodeB forwards this\nNAS message to the MME along with the TAI+ECGI of the cell which the UE\nis using.\n\nIf the MME receives a Detach Request via a CSG cell with Switch Off\nparameter indicating that detach is not due to a switch off situation,\nand the CSG subscription for this CSG ID and associated PLMN is absent\nor expired, the MME shall trigger a MME-initiated Detach procedure as\nspecified in clause\u00a05.3.8.3.\n\nNOTE\u00a02: Security procedures may be invoked if the NAS message is used to\nestablish the S1 connection.",
+                "metadata": {
+                    "source": "docs2/mds/23401-eb0.md"
+                }
+            }
+        },
+        {
+            "score": 2.348701238632202,
+            "document": {
+                "page_content": "Figure 5.3.8.2-1: UE-Initiated Detach Procedure - UE camping on E-UTRAN\n\nNOTE\u00a01: For a PMIP-based S5/S8, procedure steps (A) are defined in\nTS\u00a023.402\u00a0\\[2\\]. Steps\u00a06, 7 and 8 concern GTP based S5/S8\n\n1\\. The UE sends NAS message Detach Request (GUTI, Switch Off) to the\nMME. This NAS message is used to trigger the establishment of the S1\nconnection if the UE was in ECM-IDLE mode. Switch Off indicates whether\ndetach is due to a switch off situation or not. The eNodeB forwards this\nNAS message to the MME along with the TAI+ECGI of the cell which the UE\nis using.\n\nIf the MME receives a Detach Request via a CSG cell with Switch Off\nparameter indicating that detach is not due to a switch off situation,\nand the CSG subscription for this CSG ID is absent or expired, the MME\nshall trigger a MME-initiated Detach procedure as specified in\nclause\u00a05.3.8.3.\n\nNOTE\u00a02: Security procedures may be invoked if the NAS message is used to\nestablish the S1 connection.",
+                "metadata": {
+                    "source": "docs2/mds/23401-ad0.md"
+                }
+            }
+        },
+        {
+            "score": 2.348701238632202,
+            "document": {
+                "page_content": "Figure 5.3.8.2-1: UE-Initiated Detach Procedure - UE camping on E-UTRAN\n\nNOTE\u00a01: For a PMIP-based S5/S8, procedure steps (A) are defined in\nTS\u00a023.402\u00a0\\[2\\]. Steps\u00a06, 7 and 8 concern GTP based S5/S8\n\n1\\. The UE sends NAS message Detach Request (GUTI, Switch Off) to the\nMME. This NAS message is used to trigger the establishment of the S1\nconnection if the UE was in ECM-IDLE mode. Switch Off indicates whether\ndetach is due to a switch off situation or not. The eNodeB forwards this\nNAS message to the MME along with the TAI+ECGI of the cell which the UE\nis using.\n\nIf the MME receives a Detach Request via a CSG cell with Switch Off\nparameter indicating that detach is not due to a switch off situation,\nand the CSG subscription for this CSG ID is absent or expired, the MME\nshall trigger a MME-initiated Detach procedure as specified in\nclause\u00a05.3.8.3.\n\nNOTE\u00a02: Security procedures may be invoked if the NAS message is used to\nestablish the S1 connection.",
+                "metadata": {
+                    "source": "docs2/mds/23401-9g0.md"
+                }
+            }
+        },
+        {
+            "score": 2.3257808685302734,
+            "document": {
+                "page_content": "2\\) The UE-initiated Detach procedure for E-UTRAN is continued as\nspecified in TS\u00a023.401\u00a0\\[2\\].\n\n3a) If the detach type indicates \\\"IMSI Detach only\\\" or \\\"combined EPS\nand IMSI Detach\\\", the MME sends an IMSI Detach Indication (IMSI)\nmessage to the MSC/VLR.\n\n3b) If the detach type indicates \\\"EPS Detach only\\\", the MME sends an\nEPS Detach Indication (IMSI) message to the MSC/VLR.\n\n4\\) The MSC/VLR removes the association with the MME.\n\n5\\) The MME sends a Detach Accept message to the UE as specified in\nTS\u00a023.401\u00a0\\[2\\]. When the UE receives the Detach Accept message and the\nDetach Type indicated \\\"EPS Detach only\\\" in step\u00a01, the UE disables\nE-UTRAN, selects an appropriate GERAN or UTRAN cell.\n\n6\\) The UE-initiated Detach procedure for E-UTRAN is completed with\nstep\u00a012 to step\u00a014 as specified in TS\u00a023.401\u00a0\\[2\\].\n\n### 5.3.1A UE-initiated Detach procedure for GERAN/UTRAN with ISR activated",
+                "metadata": {
+                    "source": "docs2/mds/23272-af0.md"
+                }
+            }
+        },
+        {
+            "score": 2.3257808685302734,
+            "document": {
+                "page_content": "2\\) The UE-initiated Detach procedure for E-UTRAN is continued as\nspecified in TS\u00a023.401\u00a0\\[2\\].\n\n3a) If the detach type indicates \\\"IMSI Detach only\\\" or \\\"combined EPS\nand IMSI Detach\\\", the MME sends an IMSI Detach Indication (IMSI)\nmessage to the MSC/VLR.\n\n3b) If the detach type indicates \\\"EPS Detach only\\\", the MME sends an\nEPS Detach Indication (IMSI) message to the MSC/VLR.\n\n4\\) The MSC/VLR removes the association with the MME.\n\n5\\) The MME sends a Detach Accept message to the UE as specified in\nTS\u00a023.401\u00a0\\[2\\]. When the UE receives the Detach Accept message and the\nDetach Type indicated \\\"EPS Detach only\\\" in step\u00a01, the UE disables\nE-UTRAN, selects an appropriate GERAN or UTRAN cell.\n\n6\\) The UE-initiated Detach procedure for E-UTRAN is completed with\nstep\u00a012 to step\u00a014 as specified in TS\u00a023.401\u00a0\\[2\\].\n\n### 5.3.1A UE-initiated Detach procedure for GERAN/UTRAN with ISR activated",
+                "metadata": {
+                    "source": "docs2/mds/23272-9f0.md"
+                }
+            }
+        },
+        {
+            "score": 2.145933151245117,
+            "document": {
+                "page_content": "procedure 5.3.8.2.1 UE-initiated Detach procedure for E-UTRAN 5.3.8.2.2\nUE-initiated Detach procedure for GERAN/UTRAN with ISR activated 5.3.8.3\nMME-initiated Detach procedure 5.3.8.3A SGSN-initiated Detach procedure\nwith ISR activated 5.3.8.4 HSS-initiated Detach procedure 5.3.9 HSS User\nProfile management function procedure 5.3.9.1 General 5.3.9.2 Insert\nSubscriber Data procedure 5.3.9.3 Purge function 5.3.10 Security\nFunction 5.3.10.1 General 5.3.10.2 Authentication and Key Agreement\n5.3.10.3 User Identity Confidentiality 5.3.10.4 User Data and Signalling\nConfidentiality 5.3.10.4.1 AS security mode command procedure 5.3.10.4.2\nNAS Security Mode Command procedure 5.3.10.5 ME identity check procedure\n5.3.11 UE Reachability procedures 5.3.11.1 General 5.3.11.2 UE\nReachability Notification Request procedure 5.3.11.3 UE Activity\nNotification procedure 5.3.12 Update CSG Location Procedure 5.3.13 CSS\nsubscription data management function procedure 5.3.13.1 General",
+                "metadata": {
+                    "source": "docs2/mds/23401-cb0.md"
+                }
+            }
+        },
+        {
+            "score": 2.125314950942993,
+            "document": {
+                "page_content": "11\\. If Switch Off indicates that detach is not due to a switch off\nsituation, the MME sends a Detach Accept to the UE.\n\n12\\. The MME releases the S1-MME signalling connection for the UE by\nsending S1 Release Command to the eNodeB with Cause set to Detach. The\ndetails of this step are covered in the \\\"S1 Release Procedure\\\", as\ndescribed in clause 5.3.5.\n\nNOTE\u00a04: In the \\\"S1 Release Procedure\\\", if Dual Connectivity was active\nat the time of the release, the eNodeB includes the PSCell ID.\n\n##### 5.3.8.2.2 UE-initiated Detach procedure for GERAN/UTRAN with ISR activated\n\nFigure\u00a05.3.8.2-2 shows the case when UE with ISR Activated camps on\nGERAN/UTRAN and Detach Request is sent to SGSN. Refer to clause\u00a06.6.1 of\nTS\u00a023.060\u00a0\\[7\\] for the UE-initiated Detach procedure when ISR is not\nactivated.\n\nFigure 5.3.8.2-2: UE-Initiated Detach Procedure - UE camping on\nGERAN/UTRAN, ISR activated",
+                "metadata": {
+                    "source": "docs2/mds/23401-ge0.md"
+                }
+            }
+        },
+        {
+            "score": 2.125314950942993,
+            "document": {
+                "page_content": "11\\. If Switch Off indicates that detach is not due to a switch off\nsituation, the MME sends a Detach Accept to the UE.\n\n12\\. The MME releases the S1-MME signalling connection for the UE by\nsending S1 Release Command to the eNodeB with Cause set to Detach. The\ndetails of this step are covered in the \\\"S1 Release Procedure\\\", as\ndescribed in clause 5.3.5.\n\nNOTE\u00a04: In the \\\"S1 Release Procedure\\\", if Dual Connectivity was active\nat the time of the release, the eNodeB includes the PSCell ID.\n\n##### 5.3.8.2.2 UE-initiated Detach procedure for GERAN/UTRAN with ISR activated\n\nFigure\u00a05.3.8.2-2 shows the case when UE with ISR Activated camps on\nGERAN/UTRAN and Detach Request is sent to SGSN. Refer to clause\u00a06.6.1 of\nTS\u00a023.060\u00a0\\[7\\] for the UE-initiated Detach procedure when ISR is not\nactivated.\n\nFigure 5.3.8.2-2: UE-Initiated Detach Procedure - UE camping on\nGERAN/UTRAN, ISR activated",
+                "metadata": {
+                    "source": "docs2/mds/23401-h90.md"
+                }
+            }
+        },
+        {
+            "score": 2.125314950942993,
+            "document": {
+                "page_content": "11\\. If Switch Off indicates that detach is not due to a switch off\nsituation, the MME sends a Detach Accept to the UE.\n\n12\\. The MME releases the S1-MME signalling connection for the UE by\nsending S1 Release Command to the eNodeB with Cause set to Detach. The\ndetails of this step are covered in the \\\"S1 Release Procedure\\\", as\ndescribed in clause 5.3.5.\n\nNOTE\u00a04: In the \\\"S1 Release Procedure\\\", if Dual Connectivity was active\nat the time of the release, the eNodeB includes the PSCell ID.\n\n##### 5.3.8.2.2 UE-initiated Detach procedure for GERAN/UTRAN with ISR activated\n\nFigure\u00a05.3.8.2-2 shows the case when UE with ISR Activated camps on\nGERAN/UTRAN and Detach Request is sent to SGSN. Refer to clause\u00a06.6.1 of\nTS\u00a023.060\u00a0\\[7\\] for the UE-initiated Detach procedure when ISR is not\nactivated.\n\nFigure 5.3.8.2-2: UE-Initiated Detach Procedure - UE camping on\nGERAN/UTRAN, ISR activated",
+                "metadata": {
+                    "source": "docs2/mds/23401-i30.md"
+                }
+            }
+        },
+        {
+            "score": 2.125314950942993,
+            "document": {
+                "page_content": "11\\. If Switch Off indicates that detach is not due to a switch off\nsituation, the MME sends a Detach Accept to the UE.\n\n12\\. The MME releases the S1-MME signalling connection for the UE by\nsending S1 Release Command to the eNodeB with Cause set to Detach. The\ndetails of this step are covered in the \\\"S1 Release Procedure\\\", as\ndescribed in clause 5.3.5.\n\nNOTE\u00a04: In the \\\"S1 Release Procedure\\\", if Dual Connectivity was active\nat the time of the release, the eNodeB includes the PSCell ID.\n\n##### 5.3.8.2.2 UE-initiated Detach procedure for GERAN/UTRAN with ISR activated\n\nFigure\u00a05.3.8.2-2 shows the case when UE with ISR Activated camps on\nGERAN/UTRAN and Detach Request is sent to SGSN. Refer to clause\u00a06.6.1 of\nTS\u00a023.060\u00a0\\[7\\] for the UE-initiated Detach procedure when ISR is not\nactivated.\n\nFigure 5.3.8.2-2: UE-Initiated Detach Procedure - UE camping on\nGERAN/UTRAN, ISR activated",
+                "metadata": {
+                    "source": "docs2/mds/23401-fd0.md"
+                }
+            }
+        },
+        {
+            "score": 2.115525245666504,
+            "document": {
+                "page_content": "2\\. The UE returns GUTI Reallocation Complete message to the MME.\n\n### 5.3.8 Detach procedure\n\n#### 5.3.8.1 General\n\nThe Detach procedure allows:\n\n\\- the UE to inform the network that it does not want to access the EPS\nany longer, and\n\n\\- the network to inform the UE that it does not have access to the EPS\nany longer.\n\nThe UE is detached either explicitly or implicitly:\n\n\\- Explicit detach: The network or the UE explicitly requests detach and\nsignal with each other.\n\n\\- Implicit detach: The network detaches the UE, without notifying the\nUE. This is typically the case when the network presumes that it is not\nable to communicate with the UE, e.g. due to radio conditions.\n\nFour detach procedures are provided when the UE accesses the EPS through\nE-UTRAN. The first detach procedure is UE-initiated detach procedure and\nother detach procedures are network-initiated detach procedure:",
+                "metadata": {
+                    "source": "docs2/mds/23401-ge0.md"
+                }
+            }
+        },
+        {
+            "score": 2.115525245666504,
+            "document": {
+                "page_content": "2\\. The UE returns GUTI Reallocation Complete message to the MME.\n\n### 5.3.8 Detach procedure\n\n#### 5.3.8.1 General\n\nThe Detach procedure allows:\n\n\\- the UE to inform the network that it does not want to access the EPS\nany longer, and\n\n\\- the network to inform the UE that it does not have access to the EPS\nany longer.\n\nThe UE is detached either explicitly or implicitly:\n\n\\- Explicit detach: The network or the UE explicitly requests detach and\nsignal with each other.\n\n\\- Implicit detach: The network detaches the UE, without notifying the\nUE. This is typically the case when the network presumes that it is not\nable to communicate with the UE, e.g. due to radio conditions.\n\nFour detach procedures are provided when the UE accesses the EPS through\nE-UTRAN. The first detach procedure is UE-initiated detach procedure and\nother detach procedures are network-initiated detach procedure:",
+                "metadata": {
+                    "source": "docs2/mds/23401-h90.md"
+                }
+            }
+        },
+        {
+            "score": 2.115525245666504,
+            "document": {
+                "page_content": "2\\. The UE returns GUTI Reallocation Complete message to the MME.\n\n### 5.3.8 Detach procedure\n\n#### 5.3.8.1 General\n\nThe Detach procedure allows:\n\n\\- the UE to inform the network that it does not want to access the EPS\nany longer, and\n\n\\- the network to inform the UE that it does not have access to the EPS\nany longer.\n\nThe UE is detached either explicitly or implicitly:\n\n\\- Explicit detach: The network or the UE explicitly requests detach and\nsignal with each other.\n\n\\- Implicit detach: The network detaches the UE, without notifying the\nUE. This is typically the case when the network presumes that it is not\nable to communicate with the UE, e.g. due to radio conditions.\n\nFour detach procedures are provided when the UE accesses the EPS through\nE-UTRAN. The first detach procedure is UE-initiated detach procedure and\nother detach procedures are network-initiated detach procedure:",
+                "metadata": {
+                    "source": "docs2/mds/23401-i30.md"
+                }
+            }
+        },
+        {
+            "score": 2.054431676864624,
+            "document": {
+                "page_content": "\\- HSS-Initiated Detach Procedure.\n\nNOTE\u00a01: The MME and the UE may enter EMM-DEREGISTERED state without the\nabove procedures.\n\nWhen the Detach procedure is initiated by the network, the MME and/or\nthe SGSN may not be in radio contact with the UE and therefore the User\nLocation Information signalled to the PDN GW may be the last known\nlocation of the UE stored by the MME or the SGSN. In this release of the\nspecification it is not possible for the MME or the SGSN to signal to\nthe PDN GW the time when the User Location Information was acquired.\n\n#### 5.3.8.2 UE-initiated Detach procedure\n\nThe Detach procedure when initiated by the UE is described in\nclauses\u00a05.3.8.2.1 and 5.3.8.2.2.\n\n##### 5.3.8.2.1 UE-initiated Detach procedure for E-UTRAN\n\nFigure\u00a05.3.8.2-1 shows the case when UE camps on E-UTRAN and Detach\nRequest is sent to MME.\n\nFigure 5.3.8.2-1: UE-Initiated Detach Procedure - UE camping on E-UTRAN",
+                "metadata": {
+                    "source": "docs2/mds/23401-ad0.md"
+                }
+            }
+        },
+        {
+            "score": 2.054431676864624,
+            "document": {
+                "page_content": "\\- HSS-Initiated Detach Procedure.\n\nNOTE\u00a01: The MME and the UE may enter EMM-DEREGISTERED state without the\nabove procedures.\n\nWhen the Detach procedure is initiated by the network, the MME and/or\nthe SGSN may not be in radio contact with the UE and therefore the User\nLocation Information signalled to the PDN GW may be the last known\nlocation of the UE stored by the MME or the SGSN. In this release of the\nspecification it is not possible for the MME or the SGSN to signal to\nthe PDN GW the time when the User Location Information was acquired.\n\n#### 5.3.8.2 UE-initiated Detach procedure\n\nThe Detach procedure when initiated by the UE is described in\nclauses\u00a05.3.8.2.1 and 5.3.8.2.2.\n\n##### 5.3.8.2.1 UE-initiated Detach procedure for E-UTRAN\n\nFigure\u00a05.3.8.2-1 shows the case when UE camps on E-UTRAN and Detach\nRequest is sent to MME.\n\nFigure 5.3.8.2-1: UE-Initiated Detach Procedure - UE camping on E-UTRAN",
+                "metadata": {
+                    "source": "docs2/mds/23401-8i0.md"
+                }
+            }
+        },
+        {
+            "score": 2.054431676864624,
+            "document": {
+                "page_content": "\\- HSS-Initiated Detach Procedure.\n\nNOTE\u00a01: The MME and the UE may enter EMM-DEREGISTERED state without the\nabove procedures.\n\nWhen the Detach procedure is initiated by the network, the MME and/or\nthe SGSN may not be in radio contact with the UE and therefore the User\nLocation Information signalled to the PDN GW may be the last known\nlocation of the UE stored by the MME or the SGSN. In this release of the\nspecification it is not possible for the MME or the SGSN to signal to\nthe PDN GW the time when the User Location Information was acquired.\n\n#### 5.3.8.2 UE-initiated Detach procedure\n\nThe Detach procedure when initiated by the UE is described in\nclauses\u00a05.3.8.2.1 and 5.3.8.2.2.\n\n##### 5.3.8.2.1 UE-initiated Detach procedure for E-UTRAN\n\nFigure\u00a05.3.8.2-1 shows the case when UE camps on E-UTRAN and Detach\nRequest is sent to MME.\n\nFigure 5.3.8.2-1: UE-Initiated Detach Procedure - UE camping on E-UTRAN",
+                "metadata": {
+                    "source": "docs2/mds/23401-9g0.md"
+                }
+            }
+        },
+        {
+            "score": 2.0253422260284424,
+            "document": {
+                "page_content": "\\- UE-initiated Detach procedure for E-UTRAN, or\n\n\\- MME-initiated Detach procedure, or\n\n\\- the HSS-initiated Detach procedure, or\n\n\\- UE or MME requested PDN disconnection procedure.\n\n#### 5.13.5.2 T6a Connection Release procedure\n\nFigure 5.13.5.2-1: T6a Connection Release procedure\n\n1\\. The UE performs step\u00a01 of the UE-initiated Detach procedure for\nE-UTRAN (see clause\u00a05.3.8.2.1 TS\u00a023.401\u00a0\\[7\\]), or the MME performs the\nMME-initiated Detach procedure (see clause\u00a05.3.8.3 of TS\u00a023.401\u00a0\\[7\\]),\nor the HSS performs step\u00a01a of the HSS-initiated Detach procedure (see\nclause\u00a05.3.8.4 of TS\u00a023.401\u00a0\\[7\\]), or the UE/MME performs steps 1a-1b\nof the UE or MME requested PDN disconnection procedure (see\nclause\u00a05.10.3 of TS\u00a023.401\u00a0\\[7\\]) for which the PDN connection to an\nSCEF exists.",
+                "metadata": {
+                    "source": "docs2/mds/23682-db0.md"
+                }
+            }
+        },
+        {
+            "score": 1.9957119226455688,
+            "document": {
+                "page_content": "### 5.3.1A UE-initiated Detach procedure for GERAN/UTRAN with ISR activated\n\nWhen ISR is activated, UE initiates detach procedure as specified in\nTS\u00a023.401\u00a0\\[2\\], clause\u00a05.3.8.2.2. The procedure is performed with the\nexception as follows:\n\n\\- In step\u00a04, the SGSN sends Detach Notification (Cause, Detach type)\nmessage to the associated MME. Cause indicates \\\"IMSI Detach only\\\" when\nUE performs IMSI Detach only procedure. Otherwise, Cause indicates\n\\\"complete detach\\\", and Detach type indicates \\\"PS detach\\\" in case of\nUE-initiated GRPS Detach only procedure, or indicates \\\"combined PS/CS\ndetach\\\" in case of UE-initiated combined GPRS/IMSI detach procedure.\n\n\\- When the MME receives the Detach Notification message, it sends an\nIMSI Detach Indication (IMSI) message to the MSC/VLR if the cause\nindicates \\\"IMSI Detach only\\\" or the detach type indicates \\\"combined\nPS/CS detach\\\", or sends an EPS Detach Indication (IMSI) message to the\nMSC/VLR if the detach type indicates \\\"PS detach\\\".",
+                "metadata": {
+                    "source": "docs2/mds/23272-af0.md"
+                }
+            }
+        },
+        {
+            "score": 1.9957119226455688,
+            "document": {
+                "page_content": "### 5.3.1A UE-initiated Detach procedure for GERAN/UTRAN with ISR activated\n\nWhen ISR is activated, UE initiates detach procedure as specified in\nTS\u00a023.401\u00a0\\[2\\], clause\u00a05.3.8.2.2. The procedure is performed with the\nexception as follows:\n\n\\- In step\u00a04, the SGSN sends Detach Notification (Cause, Detach type)\nmessage to the associated MME. Cause indicates \\\"IMSI Detach only\\\" when\nUE performs IMSI Detach only procedure. Otherwise, Cause indicates\n\\\"complete detach\\\", and Detach type indicates \\\"PS detach\\\" in case of\nUE-initiated GRPS Detach only procedure, or indicates \\\"combined PS/CS\ndetach\\\" in case of UE-initiated combined GPRS/IMSI detach procedure.\n\n\\- When the MME receives the Detach Notification message, it sends an\nIMSI Detach Indication (IMSI) message to the MSC/VLR if the cause\nindicates \\\"IMSI Detach only\\\" or the detach type indicates \\\"combined\nPS/CS detach\\\", or sends an EPS Detach Indication (IMSI) message to the\nMSC/VLR if the detach type indicates \\\"PS detach\\\".",
+                "metadata": {
+                    "source": "docs2/mds/23272-9f0.md"
+                }
+            }
+        },
+        {
+            "score": 1.7910046577453613,
+            "document": {
+                "page_content": "Figure 5.5.2.2.1.1: UE initiated detach procedure\n\n##### 5.5.2.2.2 UE initiated detach procedure completion for EPS services only\n\nWhen the DETACH REQUEST message is received by the network, the network\nshall send a DETACH ACCEPT message to the UE, if the Detach type IE does\nnot indicate \\\"switch off\\\". Otherwise, the procedure is completed when\nthe network receives the DETACH REQUEST message.\n\nThe network and the UE shall deactivate the EPS bearer context(s), if\nany, for this UE locally without peer-to-peer signalling between the UE\nand the MME.\n\nThe UE is marked as inactive in the network for EPS services. The\nnetwork shall enter the state EMM-DEREGISTERED.\n\nThe UE, when receiving the DETACH ACCEPT message, shall stop timer\nT3421. Furthermore, if the UE is operating in PS mode of operation, or\nis operating in CS/PS mode of operation and supports S1 mode only then:\n\n\\- If the detach procedure was performed due to disabling of EPS\nservices, then the UE shall enter the EMM-NULL state.",
+                "metadata": {
+                    "source": "docs2/mds/24301-ea0.md"
+                }
+            }
+        },
+        {
+            "score": 1.7910046577453613,
+            "document": {
+                "page_content": "Figure 5.5.2.2.1.1: UE initiated detach procedure\n\n##### 5.5.2.2.2 UE initiated detach procedure completion for EPS services only\n\nWhen the DETACH REQUEST message is received by the network, the network\nshall send a DETACH ACCEPT message to the UE, if the Detach type IE does\nnot indicate \\\"switch off\\\". Otherwise, the procedure is completed when\nthe network receives the DETACH REQUEST message.\n\nThe network and the UE shall deactivate the EPS bearer context(s), if\nany, for this UE locally without peer-to-peer signalling between the UE\nand the MME.\n\nThe UE is marked as inactive in the network for EPS services. The\nnetwork shall enter the state EMM-DEREGISTERED.\n\nThe UE, when receiving the DETACH ACCEPT message, shall stop timer\nT3421. Furthermore, if the UE is operating in PS mode of operation, or\nis operating in CS/PS mode of operation and supports S1 mode only then:\n\n\\- If the detach procedure was performed due to disabling of EPS\nservices, then the UE shall enter the EMM-NULL state.",
+                "metadata": {
+                    "source": "docs2/mds/24301-f80.md"
+                }
+            }
+        },
+        {
+            "score": 1.7910046577453613,
+            "document": {
+                "page_content": "Figure 5.5.2.2.1.1: UE initiated detach procedure\n\n##### 5.5.2.2.2 UE initiated detach procedure completion for EPS services only\n\nWhen the DETACH REQUEST message is received by the network, the network\nshall send a DETACH ACCEPT message to the UE, if the Detach type IE does\nnot indicate \\\"switch off\\\". Otherwise, the procedure is completed when\nthe network receives the DETACH REQUEST message.\n\nThe network and the UE shall deactivate the EPS bearer context(s), if\nany, for this UE locally without peer-to-peer signalling between the UE\nand the MME.\n\nThe UE is marked as inactive in the network for EPS services. The\nnetwork shall enter the state EMM-DEREGISTERED.\n\nThe UE, when receiving the DETACH ACCEPT message, shall stop timer\nT3421. Furthermore, if the UE is operating in PS mode of operation, or\nis operating in CS/PS mode of operation and supports S1 mode only then:\n\n\\- If the detach procedure was performed due to disabling of EPS\nservices, then the UE shall enter the EMM-NULL state.",
+                "metadata": {
+                    "source": "docs2/mds/24301-g90.md"
+                }
+            }
+        },
+        {
+            "score": 1.7849314212799072,
+            "document": {
+                "page_content": "Figure 5.5.2.3.1: Network initiated detach procedure\n\n##### 5.5.2.3.2 Network initiated detach procedure completion by the UE\n\nWhen receiving the DETACH REQUEST message and the detach type indicates\n\\\"re-attach required\\\", the UE shall deactivate the EPS bearer\ncontext(s), if any, including the default EPS bearer context locally\nwithout peer-to-peer signalling between the UE and the MME. The UE shall\nstop the timer T3346, if it is running. The UE shall also stop timer(s)\nT3396, if it is running. The UE shall send a DETACH ACCEPT message to\nthe network and enter the state EMM-DEREGISTERED. Furthermore, the UE\nshall, after the completion of the detach procedure, and the release of\nthe existing NAS signalling connection, initiate an attach or combined\nattach procedure. The UE should also re-establish any previously\nestablished PDN connection(s).",
+                "metadata": {
+                    "source": "docs2/mds/24301-ea0.md"
+                }
+            }
+        },
+        {
+            "score": 1.7849314212799072,
+            "document": {
+                "page_content": "Figure 5.5.2.3.1: Network initiated detach procedure\n\n##### 5.5.2.3.2 Network initiated detach procedure completion by the UE\n\nWhen receiving the DETACH REQUEST message and the detach type indicates\n\\\"re-attach required\\\", the UE shall deactivate the EPS bearer\ncontext(s), if any, including the default EPS bearer context locally\nwithout peer-to-peer signalling between the UE and the MME. The UE shall\nstop the timer T3346, if it is running. The UE shall also stop timer(s)\nT3396, if it is running. The UE shall send a DETACH ACCEPT message to\nthe network and enter the state EMM-DEREGISTERED. Furthermore, the UE\nshall, after the completion of the detach procedure, and the release of\nthe existing NAS signalling connection, initiate an attach or combined\nattach procedure. The UE should also re-establish any previously\nestablished PDN connection(s).",
+                "metadata": {
+                    "source": "docs2/mds/24301-dc0.md"
+                }
+            }
+        },
+        {
+            "score": 1.7849314212799072,
+            "document": {
+                "page_content": "Figure 5.5.2.3.1: Network initiated detach procedure\n\n##### 5.5.2.3.2 Network initiated detach procedure completion by the UE\n\nWhen receiving the DETACH REQUEST message and the detach type indicates\n\\\"re-attach required\\\", the UE shall deactivate the EPS bearer\ncontext(s), if any, including the default EPS bearer context locally\nwithout peer-to-peer signalling between the UE and the MME. The UE shall\nstop the timer T3346, if it is running. The UE shall also stop timer(s)\nT3396, if it is running. The UE shall send a DETACH ACCEPT message to\nthe network and enter the state EMM-DEREGISTERED. Furthermore, the UE\nshall, after the completion of the detach procedure, and the release of\nthe existing NAS signalling connection, initiate an attach or combined\nattach procedure. The UE should also re-establish any previously\nestablished PDN connection(s).",
+                "metadata": {
+                    "source": "docs2/mds/24301-f80.md"
+                }
+            }
+        },
+        {
+            "score": 1.7849314212799072,
+            "document": {
+                "page_content": "Figure 5.5.2.3.1: Network initiated detach procedure\n\n##### 5.5.2.3.2 Network initiated detach procedure completion by the UE\n\nWhen receiving the DETACH REQUEST message and the detach type indicates\n\\\"re-attach required\\\", the UE shall deactivate the EPS bearer\ncontext(s), if any, including the default EPS bearer context locally\nwithout peer-to-peer signalling between the UE and the MME. The UE shall\nstop the timer T3346, if it is running. The UE shall also stop timer(s)\nT3396, if it is running. The UE shall send a DETACH ACCEPT message to\nthe network and enter the state EMM-DEREGISTERED. Furthermore, the UE\nshall, after the completion of the detach procedure, and the release of\nthe existing NAS signalling connection, initiate an attach or combined\nattach procedure. The UE should also re-establish any previously\nestablished PDN connection(s).",
+                "metadata": {
+                    "source": "docs2/mds/24301-g90.md"
+                }
+            }
+        },
+        {
+            "score": 1.7778472900390625,
+            "document": {
+                "page_content": "Figure 5.3.8.2-2: UE-Initiated Detach Procedure - UE camping on\nGERAN/UTRAN, ISR activated\n\n1\\. The UE sends NAS message Detach Request (Detach Type, P\u2011TMSI,\nP\u2011TMSI\u2011Signature, Switch Off) to the SGSN. Detach Type indicates which\ntype of detach is to be performed, i.e. GPRS Detach only, IMSI Detach\nonly or combined GPRS and IMSI Detach. Switch Off indicates whether\ndetach is due to a switch off situation or not. The Detach Request\nmessage includes P\u2011TMSI and P\u2011TMSI Signature. P\u2011TMSI Signature is used\nto check the validity of the Detach Request message. If P\u2011TMSI Signature\nis not valid or is not included, the authentication procedure should be\nperformed.",
+                "metadata": {
+                    "source": "docs2/mds/23401-8i0.md"
+                }
+            }
+        },
+        {
+            "score": 1.7670139074325562,
+            "document": {
+                "page_content": "7\\. The Serving GW acknowledges with Delete Session Response (TEID)\nmessage.\n\n8\\. If the UE receives the Detach Request message from the MME/SGSN, the\nUE sends a Detach Accept message to the MME/SGSN any time after step 2.\nThe message is sent either in E-UTRAN or GERAN/UTRAN access depending on\nwhich access the UE received the Detach Request. For the Detach Accept\nmessage from UE to MME the eNodeB forwards this NAS message to the MME\nalong with the TAI+ECGI of the cell which the UE is using.\n\n9\\. The MME/SGSN confirms the deletion of the MM contexts and the EPS\nBearer(s) with a Cancel Location Ack (IMSI) message to the HSS.\n\n10a. After receiving the Detach Accept message, the MME releases the\nS1-MME signalling connection for the UE by sending S1 Release Command\n(Cause) message to the eNodeB with Cause set to Detach. The details of\nthis step are covered in the \\\"S1 Release Procedure\\\", as described in\nclause 5.3.5.",
+                "metadata": {
+                    "source": "docs2/mds/23401-8i0.md"
+                }
+            }
+        },
+        {
+            "score": 1.7475008964538574,
+            "document": {
+                "page_content": "4\\) The MSC/VLR removes the association with the MME.\n\n5\\) The MME sends a Detach Accept message to the UE as specified in\nTS\u00a023.401\u00a0\\[2\\]. When the UE receives the Detach Accept message and the\nDetach Type indicated \\\"EPS Detach only\\\" in step\u00a01, the UE disables\nE-UTRAN, selects an appropriate GERAN or UTRAN cell.\n\n6\\) The UE-initiated Detach procedure for E-UTRAN is completed with\nstep\u00a012 as specified in TS\u00a023.401\u00a0\\[2\\].\n\nIf no SGs association exists for the UE steps 3a-4 are not executed.\n\n### 5.3.1A UE-initiated Detach procedure for GERAN/UTRAN with ISR activated\n\nWhen ISR is activated, UE initiates detach procedure as specified in\nTS\u00a023.401\u00a0\\[2\\], clause\u00a05.3.8.2.2. The procedure is performed with the\nexception as follows:",
+                "metadata": {
+                    "source": "docs2/mds/23272-d60.md"
+                }
+            }
+        },
+        {
+            "score": 1.7475008964538574,
+            "document": {
+                "page_content": "4\\) The MSC/VLR removes the association with the MME.\n\n5\\) The MME sends a Detach Accept message to the UE as specified in\nTS\u00a023.401\u00a0\\[2\\]. When the UE receives the Detach Accept message and the\nDetach Type indicated \\\"EPS Detach only\\\" in step\u00a01, the UE disables\nE-UTRAN, selects an appropriate GERAN or UTRAN cell.\n\n6\\) The UE-initiated Detach procedure for E-UTRAN is completed with\nstep\u00a012 as specified in TS\u00a023.401\u00a0\\[2\\].\n\nIf no SGs association exists for the UE steps 3a-4 are not executed.\n\n### 5.3.1A UE-initiated Detach procedure for GERAN/UTRAN with ISR activated\n\nWhen ISR is activated, UE initiates detach procedure as specified in\nTS\u00a023.401\u00a0\\[2\\], clause\u00a05.3.8.2.2. The procedure is performed with the\nexception as follows:",
+                "metadata": {
+                    "source": "docs2/mds/23272-g00.md"
+                }
+            }
+        },
+        {
+            "score": 1.7475008964538574,
+            "document": {
+                "page_content": "4\\) The MSC/VLR removes the association with the MME.\n\n5\\) The MME sends a Detach Accept message to the UE as specified in\nTS\u00a023.401\u00a0\\[2\\]. When the UE receives the Detach Accept message and the\nDetach Type indicated \\\"EPS Detach only\\\" in step\u00a01, the UE disables\nE-UTRAN, selects an appropriate GERAN or UTRAN cell.\n\n6\\) The UE-initiated Detach procedure for E-UTRAN is completed with\nstep\u00a012 as specified in TS\u00a023.401\u00a0\\[2\\].\n\nIf no SGs association exists for the UE steps 3a-4 are not executed.\n\n### 5.3.1A UE-initiated Detach procedure for GERAN/UTRAN with ISR activated\n\nWhen ISR is activated, UE initiates detach procedure as specified in\nTS\u00a023.401\u00a0\\[2\\], clause\u00a05.3.8.2.2. The procedure is performed with the\nexception as follows:",
+                "metadata": {
+                    "source": "docs2/mds/23272-f00.md"
+                }
+            }
+        },
+        {
+            "score": 1.7475008964538574,
+            "document": {
+                "page_content": "4\\) The MSC/VLR removes the association with the MME.\n\n5\\) The MME sends a Detach Accept message to the UE as specified in\nTS\u00a023.401\u00a0\\[2\\]. When the UE receives the Detach Accept message and the\nDetach Type indicated \\\"EPS Detach only\\\" in step\u00a01, the UE disables\nE-UTRAN, selects an appropriate GERAN or UTRAN cell.\n\n6\\) The UE-initiated Detach procedure for E-UTRAN is completed with\nstep\u00a012 as specified in TS\u00a023.401\u00a0\\[2\\].\n\nIf no SGs association exists for the UE steps 3a-4 are not executed.\n\n### 5.3.1A UE-initiated Detach procedure for GERAN/UTRAN with ISR activated\n\nWhen ISR is activated, UE initiates detach procedure as specified in\nTS\u00a023.401\u00a0\\[2\\], clause\u00a05.3.8.2.2. The procedure is performed with the\nexception as follows:",
+                "metadata": {
+                    "source": "docs2/mds/23272-h00.md"
+                }
+            }
+        },
+        {
+            "score": 1.7475008964538574,
+            "document": {
+                "page_content": "4\\) The MSC/VLR removes the association with the MME.\n\n5\\) The MME sends a Detach Accept message to the UE as specified in\nTS\u00a023.401\u00a0\\[2\\]. When the UE receives the Detach Accept message and the\nDetach Type indicated \\\"EPS Detach only\\\" in step\u00a01, the UE disables\nE-UTRAN, selects an appropriate GERAN or UTRAN cell.\n\n6\\) The UE-initiated Detach procedure for E-UTRAN is completed with\nstep\u00a012 as specified in TS\u00a023.401\u00a0\\[2\\].\n\nIf no SGs association exists for the UE steps 3a-4 are not executed.\n\n### 5.3.1A UE-initiated Detach procedure for GERAN/UTRAN with ISR activated\n\nWhen ISR is activated, UE initiates detach procedure as specified in\nTS\u00a023.401\u00a0\\[2\\], clause\u00a05.3.8.2.2. The procedure is performed with the\nexception as follows:",
+                "metadata": {
+                    "source": "docs2/mds/23272-e20.md"
+                }
+            }
+        },
+        {
+            "score": 1.6769119501113892,
+            "document": {
+                "page_content": "4\\) The MSC/VLR removes the association with the MME.\n\n5\\) The MME sends a Detach Accept message to the UE as specified in\nTS\u00a023.401\u00a0\\[2\\]. When the UE receives the Detach Accept message and the\nDetach Type indicated \\\"EPS Detach only\\\" in step\u00a01, the UE disables\nE-UTRAN, selects an appropriate GERAN or UTRAN cell.\n\n6\\) The UE-initiated Detach procedure for E-UTRAN is completed with\nstep\u00a012 to step\u00a014 as specified in TS\u00a023.401\u00a0\\[2\\].\n\nIf no SGs association exists for the UE steps 3a-4 are not executed.\n\n### 5.3.1A UE-initiated Detach procedure for GERAN/UTRAN with ISR activated\n\nWhen ISR is activated, UE initiates detach procedure as specified in\nTS\u00a023.401\u00a0\\[2\\], clause\u00a05.3.8.2.2. The procedure is performed with the\nexception as follows:",
+                "metadata": {
+                    "source": "docs2/mds/23272-c60.md"
+                }
+            }
+        },
+        {
+            "score": 1.6769119501113892,
+            "document": {
+                "page_content": "4\\) The MSC/VLR removes the association with the MME.\n\n5\\) The MME sends a Detach Accept message to the UE as specified in\nTS\u00a023.401\u00a0\\[2\\]. When the UE receives the Detach Accept message and the\nDetach Type indicated \\\"EPS Detach only\\\" in step\u00a01, the UE disables\nE-UTRAN, selects an appropriate GERAN or UTRAN cell.\n\n6\\) The UE-initiated Detach procedure for E-UTRAN is completed with\nstep\u00a012 to step\u00a014 as specified in TS\u00a023.401\u00a0\\[2\\].\n\nIf no SGs association exists for the UE steps 3a-4 are not executed.\n\n### 5.3.1A UE-initiated Detach procedure for GERAN/UTRAN with ISR activated\n\nWhen ISR is activated, UE initiates detach procedure as specified in\nTS\u00a023.401\u00a0\\[2\\], clause\u00a05.3.8.2.2. The procedure is performed with the\nexception as follows:",
+                "metadata": {
+                    "source": "docs2/mds/23272-ba0.md"
+                }
+            }
+        },
+        {
+            "score": 1.651051640510559,
+            "document": {
+                "page_content": "If the detach is not due to switch off and the UE is in the state\nEMM-REGISTERED, timer T3421 shall be started in the UE after the DETACH\nREQUEST message has been sent. The UE shall then enter the state\nEMM-DEREGISTERED-INITIATED.\n\nIf the UE is to be switched off, the UE shall try for a period of 5\nseconds to send the DETACH REQUEST message. During this period, the UE\nmay be switched off as soon as the DETACH REQUEST message has been sent.\n\n###### 6.2.5.2.2.2 UE initiated detach procedure completion\n\nWhen the DETACH REQUEST message is received by the network, the network\nshall send a DETACH ACCEPT message to the UE, if the Detach type IE does\nnot indicate \\\"switch off\\\". Otherwise, the procedure is completed when\nthe network receives the DETACH REQUEST message.\n\nThe network and the UE shall deactivate the EPS bearer context(s) for\nthis UE locally without peer-to-peer signalling between the UE and the\nMME.\n\nThe UE, when receiving the DETACH ACCEPT message, shall stop timer\nT3421.",
+                "metadata": {
+                    "source": "docs2/mds/24801-810.md"
+                }
+            }
+        },
+        {
+            "score": 1.5605988502502441,
+            "document": {
+                "page_content": "\\- MME-Initiated Detach Procedure;\n\n\\- SGSN-Initiated Detach procedure with ISR activated;\n\n\\- HSS-Initiated Detach Procedure.\n\nNOTE\u00a01: The MME and the UE may enter EMM-DEREGISTERED state without the\nabove procedures.\n\n#### 5.3.8.2 UE-initiated Detach procedure\n\nThe Detach procedure when initiated by the UE is described in\nclauses\u00a05.3.8.2.1 and 5.3.8.2.2.\n\n##### 5.3.8.2.1 UE-initiated Detach procedure for E-UTRAN\n\nFigure\u00a05.3.8.2-1 shows the case when UE camps on E-UTRAN and Detach\nRequest is sent to MME.\n\nFigure 5.3.8.2-1: UE-Initiated Detach Procedure - UE camping on E-UTRAN\n\nNOTE\u00a01: For a PMIP-based S5/S8, procedure steps (A) are defined in\nTS\u00a023.402\u00a0\\[2\\]. Steps\u00a06, 7 and 8 concern GTP based S5/S8",
+                "metadata": {
+                    "source": "docs2/mds/23401-fd0.md"
+                }
+            }
+        },
+        {
+            "score": 1.3450722694396973,
+            "document": {
+                "page_content": "##### 5.3.8.2.2 UE-initiated Detach procedure for GERAN/UTRAN with ISR activated\n\nFigure\u00a05.3.8.2-2 shows the case when UE with ISR Activated camps on\nGERAN/UTRAN and Detach Request is sent to SGSN. Refer to clause\u00a06.6.1 of\nTS\u00a023.060\u00a0\\[7\\] for the UE-initiated Detach procedure when ISR is not\nactivated.\n\nFigure 5.3.8.2-2: UE-Initiated Detach Procedure - UE camping on\nGERAN/UTRAN, ISR activated\n\n1\\. The UE sends NAS message Detach Request (Detach Type, P\u2011TMSI,\nP\u2011TMSI\u2011Signature, Switch Off) to the SGSN. Detach Type indicates which\ntype of detach is to be performed, i.e. GPRS Detach only, IMSI Detach\nonly or combined GPRS and IMSI Detach. Switch Off indicates whether\ndetach is due to a switch off situation or not. The Detach Request\nmessage includes P\u2011TMSI and P\u2011TMSI Signature. P\u2011TMSI Signature is used\nto check the validity of the Detach Request message. If P\u2011TMSI Signature\nis not valid or is not included, the authentication procedure should be\nperformed.",
+                "metadata": {
+                    "source": "docs2/mds/23401-bb0.md"
+                }
+            }
+        },
+        {
+            "score": 1.3450722694396973,
+            "document": {
+                "page_content": "##### 5.3.8.2.2 UE-initiated Detach procedure for GERAN/UTRAN with ISR activated\n\nFigure\u00a05.3.8.2-2 shows the case when UE with ISR Activated camps on\nGERAN/UTRAN and Detach Request is sent to SGSN. Refer to clause\u00a06.6.1 of\nTS\u00a023.060\u00a0\\[7\\] for the UE-initiated Detach procedure when ISR is not\nactivated.\n\nFigure 5.3.8.2-2: UE-Initiated Detach Procedure - UE camping on\nGERAN/UTRAN, ISR activated\n\n1\\. The UE sends NAS message Detach Request (Detach Type, P\u2011TMSI,\nP\u2011TMSI\u2011Signature, Switch Off) to the SGSN. Detach Type indicates which\ntype of detach is to be performed, i.e. GPRS Detach only, IMSI Detach\nonly or combined GPRS and IMSI Detach. Switch Off indicates whether\ndetach is due to a switch off situation or not. The Detach Request\nmessage includes P\u2011TMSI and P\u2011TMSI Signature. P\u2011TMSI Signature is used\nto check the validity of the Detach Request message. If P\u2011TMSI Signature\nis not valid or is not included, the authentication procedure should be\nperformed.",
+                "metadata": {
+                    "source": "docs2/mds/23401-cb0.md"
+                }
+            }
+        },
+        {
+            "score": 1.3450722694396973,
+            "document": {
+                "page_content": "##### 5.3.8.2.2 UE-initiated Detach procedure for GERAN/UTRAN with ISR activated\n\nFigure\u00a05.3.8.2-2 shows the case when UE with ISR Activated camps on\nGERAN/UTRAN and Detach Request is sent to SGSN. Refer to clause\u00a06.6.1 of\nTS\u00a023.060\u00a0\\[7\\] for the UE-initiated Detach procedure when ISR is not\nactivated.\n\nFigure 5.3.8.2-2: UE-Initiated Detach Procedure - UE camping on\nGERAN/UTRAN, ISR activated\n\n1\\. The UE sends NAS message Detach Request (Detach Type, P\u2011TMSI,\nP\u2011TMSI\u2011Signature, Switch Off) to the SGSN. Detach Type indicates which\ntype of detach is to be performed, i.e. GPRS Detach only, IMSI Detach\nonly or combined GPRS and IMSI Detach. Switch Off indicates whether\ndetach is due to a switch off situation or not. The Detach Request\nmessage includes P\u2011TMSI and P\u2011TMSI Signature. P\u2011TMSI Signature is used\nto check the validity of the Detach Request message. If P\u2011TMSI Signature\nis not valid or is not included, the authentication procedure should be\nperformed.",
+                "metadata": {
+                    "source": "docs2/mds/23401-de0.md"
+                }
+            }
+        },
+        {
+            "score": 1.3450722694396973,
+            "document": {
+                "page_content": "##### 5.3.8.2.2 UE-initiated Detach procedure for GERAN/UTRAN with ISR activated\n\nFigure\u00a05.3.8.2-2 shows the case when UE with ISR Activated camps on\nGERAN/UTRAN and Detach Request is sent to SGSN. Refer to clause\u00a06.6.1 of\nTS\u00a023.060\u00a0\\[7\\] for the UE-initiated Detach procedure when ISR is not\nactivated.\n\nFigure 5.3.8.2-2: UE-Initiated Detach Procedure - UE camping on\nGERAN/UTRAN, ISR activated\n\n1\\. The UE sends NAS message Detach Request (Detach Type, P\u2011TMSI,\nP\u2011TMSI\u2011Signature, Switch Off) to the SGSN. Detach Type indicates which\ntype of detach is to be performed, i.e. GPRS Detach only, IMSI Detach\nonly or combined GPRS and IMSI Detach. Switch Off indicates whether\ndetach is due to a switch off situation or not. The Detach Request\nmessage includes P\u2011TMSI and P\u2011TMSI Signature. P\u2011TMSI Signature is used\nto check the validity of the Detach Request message. If P\u2011TMSI Signature\nis not valid or is not included, the authentication procedure should be\nperformed.",
+                "metadata": {
+                    "source": "docs2/mds/23401-eb0.md"
+                }
+            }
+        },
+        {
+            "score": 1.3333758115768433,
+            "document": {
+                "page_content": "3b) If the detach type indicates \\\"EPS Detach only\\\", the MME sends an\nEPS Detach Indication (IMSI) message to the MSC/VLR.\n\n4\\) The MSC/VLR removes the association with the MME.\n\n5\\) The MME sends a Detach Accept message to the UE as specified in\nTS\u00a023.401\u00a0\\[2\\]. When the UE receives the Detach Accept message and the\nDetach Type indicated \\\"EPS Detach only\\\" in step\u00a01, the UE disables\nE-UTRAN, selects an appropriate GERAN or UTRAN cell.\n\n6\\) The UE-initiated Detach procedure for E-UTRAN is completed with\nstep\u00a012 to step\u00a014 as specified in TS\u00a023.401\u00a0\\[2\\].\n\n### 5.3.1A UE-initiated Detach procedure for GERAN/UTRAN with ISR activated\n\nWhen ISR is activated, UE initiates detach procedure as specified in\nTS\u00a023.401\u00a0\\[2\\], clause\u00a05.3.8.2.2. The procedure is performed with the\nexception as follows:",
+                "metadata": {
+                    "source": "docs2/mds/23272-8c0.md"
+                }
+            }
+        },
+        {
+            "score": 1.3086153268814087,
+            "document": {
+                "page_content": "Figure 5.13.5.2-1: MME/SGSN Initiated T6a/T6b Connection Release\nprocedure\n\n1\\. The UE performs step\u00a01 of the UE-initiated Detach procedure for\nE-UTRAN (see clause\u00a05.3.8.2.1 TS\u00a023.401\u00a0\\[7\\]), or the MME performs the\nMME-initiated Detach procedure (see clause\u00a05.3.8.3 of TS\u00a023.401\u00a0\\[7\\]),\nor the HSS performs step\u00a01a of the HSS-initiated Detach procedure (see\nclause\u00a05.3.8.4 of TS\u00a023.401\u00a0\\[7\\]), or the UE/MME performs steps 1a-1b\nof the UE or MME requested PDN disconnection procedure (see\nclause\u00a05.10.3 of TS\u00a023.401\u00a0\\[7\\]), or a Detach Procedure specified in\nTS\u00a023.060\u00a0\\[6\\] clause\u00a06,6 is performed, or an MS or network initiated\nDeactivation Procedure specified in TS\u00a023.060\u00a0\\[6\\] clause\u00a09.2.4 is\nperformed, for which the PDN/PDP connection to an SCEF exists.",
+                "metadata": {
+                    "source": "docs2/mds/23682-e80.md"
+                }
+            }
+        },
+        {
+            "score": 1.259979248046875,
+            "document": {
+                "page_content": "##### 5.5.2.2.3 UE initiated combined detach procedure completion\n\nWhen the DETACH REQUEST message is received by the network, a DETACH\nACCEPT message shall be sent to the UE, if the Detach type IE does not\nindicate \\\"switch off\\\". Otherwise, the procedure is completed when the\nnetwork receives the DETACH REQUEST message.\n\nDepending on the value of the Detach type IE the following applies:\n\n\\- combined EPS/IMSI detach:\n\nThe network and the UE shall deactivate the EPS bearer context(s) for\nthis UE locally without peer-to-peer signalling between the UE and the\nMME. The UE is marked as inactive in the network for EPS and for non-EPS\nservices. The states EMM-DEREGISTERED and MM-NULL are entered in both\nthe UE and the network.\n\n\\- IMSI detach:\n\nThe UE is marked as inactive in the network for non-EPS services. The\nstates MM-NULL and EMM-REGISTERED are entered in both the UE and the\nnetwork.\n\nThe UE, when receiving the DETACH ACCEPT message, shall stop timer\nT3421.\n\n##### 5.5.2.2.4 Abnormal cases in the UE",
+                "metadata": {
+                    "source": "docs2/mds/24301-i40.md"
+                }
+            }
+        },
+        {
+            "score": 1.259979248046875,
+            "document": {
+                "page_content": "##### 5.5.2.2.3 UE initiated combined detach procedure completion\n\nWhen the DETACH REQUEST message is received by the network, a DETACH\nACCEPT message shall be sent to the UE, if the Detach type IE does not\nindicate \\\"switch off\\\". Otherwise, the procedure is completed when the\nnetwork receives the DETACH REQUEST message.\n\nDepending on the value of the Detach type IE the following applies:\n\n\\- combined EPS/IMSI detach:\n\nThe network and the UE shall deactivate the EPS bearer context(s) for\nthis UE locally without peer-to-peer signalling between the UE and the\nMME. The UE is marked as inactive in the network for EPS and for non-EPS\nservices. The states EMM-DEREGISTERED and MM-NULL are entered in both\nthe UE and the network.\n\n\\- IMSI detach:\n\nThe UE is marked as inactive in the network for non-EPS services. The\nstates MM-NULL and EMM-REGISTERED are entered in both the UE and the\nnetwork.\n\nThe UE, when receiving the DETACH ACCEPT message, shall stop timer\nT3421.\n\n##### 5.5.2.2.4 Abnormal cases in the UE",
+                "metadata": {
+                    "source": "docs2/mds/24301-dc0.md"
+                }
+            }
+        },
+        {
+            "score": 1.259979248046875,
+            "document": {
+                "page_content": "##### 5.5.2.2.3 UE initiated combined detach procedure completion\n\nWhen the DETACH REQUEST message is received by the network, a DETACH\nACCEPT message shall be sent to the UE, if the Detach type IE does not\nindicate \\\"switch off\\\". Otherwise, the procedure is completed when the\nnetwork receives the DETACH REQUEST message.\n\nDepending on the value of the Detach type IE the following applies:\n\n\\- combined EPS/IMSI detach:\n\nThe network and the UE shall deactivate the EPS bearer context(s) for\nthis UE locally without peer-to-peer signalling between the UE and the\nMME. The UE is marked as inactive in the network for EPS and for non-EPS\nservices. The states EMM-DEREGISTERED and MM-NULL are entered in both\nthe UE and the network.\n\n\\- IMSI detach:\n\nThe UE is marked as inactive in the network for non-EPS services. The\nstates MM-NULL and EMM-REGISTERED are entered in both the UE and the\nnetwork.\n\nThe UE, when receiving the DETACH ACCEPT message, shall stop timer\nT3421.\n\n##### 5.5.2.2.4 Abnormal cases in the UE",
+                "metadata": {
+                    "source": "docs2/mds/24301-hb0.md"
+                }
+            }
+        },
+        {
+            "score": 1.259979248046875,
+            "document": {
+                "page_content": "##### 5.5.2.2.3 UE initiated combined detach procedure completion\n\nWhen the DETACH REQUEST message is received by the network, a DETACH\nACCEPT message shall be sent to the UE, if the Detach type IE does not\nindicate \\\"switch off\\\". Otherwise, the procedure is completed when the\nnetwork receives the DETACH REQUEST message.\n\nDepending on the value of the Detach type IE the following applies:\n\n\\- combined EPS/IMSI detach:\n\nThe network and the UE shall deactivate the EPS bearer context(s) for\nthis UE locally without peer-to-peer signalling between the UE and the\nMME. The UE is marked as inactive in the network for EPS and for non-EPS\nservices. The states EMM-DEREGISTERED and MM-NULL are entered in both\nthe UE and the network.\n\n\\- IMSI detach:\n\nThe UE is marked as inactive in the network for non-EPS services. The\nstates MM-NULL and EMM-REGISTERED are entered in both the UE and the\nnetwork.\n\nThe UE, when receiving the DETACH ACCEPT message, shall stop timer\nT3421.\n\n##### 5.5.2.2.4 Abnormal cases in the UE",
+                "metadata": {
+                    "source": "docs2/mds/24301-cd0.md"
+                }
+            }
+        },
+        {
+            "score": 1.1311562061309814,
+            "document": {
+                "page_content": "##### 5.5.2.2.2 UE initiated detach procedure completion for EPS services only\n\nWhen the DETACH REQUEST message is received by the network, the network\nshall send a DETACH ACCEPT message to the UE, if the Detach type IE does\nnot indicate \\\"switch off\\\". Otherwise, the procedure is completed when\nthe network receives the DETACH REQUEST message.\n\nThe network and the UE shall deactivate the EPS bearer context(s) for\nthis UE locally without peer-to-peer signalling between the UE and the\nMME.\n\nThe UE is marked as inactive in the network for EPS services. The\nnetwork shall enter the state EMM-DEREGISTERED.\n\nThe UE, when receiving the DETACH ACCEPT message, shall stop timer\nT3421. Furthermore, if the UE is operating in PS mode of operation, or\nis operating in CS/PS mode of operation and supports S1 mode only then:\n\n\\- If the detach procedure was performed due to disabling of EPS\nservices, then the UE shall enter the EMM-NULL state.\n\n\\- Otherwise, the UE shall enter the EMM-DEREGISTERED state.",
+                "metadata": {
+                    "source": "docs2/mds/24301-be0.md"
+                }
+            }
+        },
+        {
+            "score": 1.081151008605957,
+            "document": {
+                "page_content": "##### 5.5.2.2.2 UE initiated detach procedure completion for EPS services only\n\nWhen the DETACH REQUEST message is received by the network, the network\nshall send a DETACH ACCEPT message to the UE and store the current EPS\nsecurity context, if the Detach type IE does not indicate \\\"switch\noff\\\". Otherwise, the procedure is completed when the network receives\nthe DETACH REQUEST message. On reception of a DETACH REQUEST message\nindicating \\\"switch off\\\", the MME shall delete the current EPS security\ncontext if it is a mapped EPS security context.\n\nThe network and the UE shall deactivate the EPS bearer context(s) for\nthis UE locally without peer-to-peer signalling between the UE and the\nMME.\n\nThe UE, when receiving the DETACH ACCEPT message, shall stop timer\nT3421.\n\nThe UE is marked as inactive in the network for EPS services. State\nEMM-DEREGISTERED is entered in the network.\n\nThe UE in PS mode of operation shall enter the EMM-DEREGISTERED state.",
+                "metadata": {
+                    "source": "docs2/mds/24301-af0.md"
+                }
+            }
+        },
+        {
+            "score": 1.081151008605957,
+            "document": {
+                "page_content": "##### 5.5.2.2.2 UE initiated detach procedure completion for EPS services only\n\nWhen the DETACH REQUEST message is received by the network, the network\nshall send a DETACH ACCEPT message to the UE and store the current EPS\nsecurity context, if the Detach type IE does not indicate \\\"switch\noff\\\". Otherwise, the procedure is completed when the network receives\nthe DETACH REQUEST message. On reception of a DETACH REQUEST message\nindicating \\\"switch off\\\", the MME shall delete the current EPS security\ncontext if it is a mapped EPS security context.\n\nThe network and the UE shall deactivate the EPS bearer context(s) for\nthis UE locally without peer-to-peer signalling between the UE and the\nMME.\n\nThe UE, when receiving the DETACH ACCEPT message, shall stop timer\nT3421.\n\nThe UE is marked as inactive in the network for EPS services. State\nEMM-DEREGISTERED is entered in the network.\n\nThe UE in PS mode of operation shall enter the EMM-DEREGISTERED state.",
+                "metadata": {
+                    "source": "docs2/mds/24301-9b0.md"
+                }
+            }
+        },
+        {
+            "score": 1.081151008605957,
+            "document": {
+                "page_content": "##### 5.5.2.2.2 UE initiated detach procedure completion for EPS services only\n\nWhen the DETACH REQUEST message is received by the network, the network\nshall send a DETACH ACCEPT message to the UE and store the current EPS\nsecurity context, if the Detach type IE does not indicate \\\"switch\noff\\\". Otherwise, the procedure is completed when the network receives\nthe DETACH REQUEST message. On reception of a DETACH REQUEST message\nindicating \\\"switch off\\\", the MME shall delete the current EPS security\ncontext if it is a mapped EPS security context.\n\nThe network and the UE shall deactivate the EPS bearer context(s) for\nthis UE locally without peer-to-peer signalling between the UE and the\nMME.\n\nThe UE, when receiving the DETACH ACCEPT message, shall stop timer\nT3421.\n\nThe UE is marked as inactive in the network for EPS services. State\nEMM-DEREGISTERED is entered in the network.\n\nThe UE in PS mode of operation shall enter the EMM-DEREGISTERED state.",
+                "metadata": {
+                    "source": "docs2/mds/24301-8a0.md"
+                }
+            }
+        },
+        {
+            "score": 1.0010168552398682,
+            "document": {
+                "page_content": "\\- by the network to inform the UE that it is detached for EPS services\nor non-EPS services or both;\n\n\\- by the network to disconnect the UE from the last remaining PDN to\nwhich it is connected; and\n\n\\- by the network to inform the UE to re-attach to the network and\nre-establish all PDN connections.\n\nNOTE: After a successful completion of an inter-system change of the UE\nfrom S1 mode to non-3GPP access, if the non-3GPP network provides PDN\nconnectivity to the same EPC, the MME performs a local detach of the UE.\n\nThe detach procedure also applies to the UE which is IMSI attached for\n\\\"SMS only\\\".\n\nThe detach procedure with appropriate detach type shall be invoked by\nthe UE if the UE is switched off, the USIM card is removed from the UE\nor the UE wishes to detach for EPS services or the UE wishes to detach\nfor non-EPS services.",
+                "metadata": {
+                    "source": "docs2/mds/24301-cd0.md"
+                }
+            }
+        },
+        {
+            "score": 0.9030359983444214,
+            "document": {
+                "page_content": "g\\) Switch off\n\nIf the UE is in state EMM-SERVICE-REQUEST-INITIATED at switch off, the\ndetach procedure shall be performed.\n\nh\\) Detach procedure collision\n\nEPS detach containing detach type \\\"re-attach required\\\":\n\nIf the UE receives a DETACH REQUEST message from the network in state\nEMM-SERVICE-REQUEST-INITIATED, the UE shall take the following actions:\n\n\\- If the service request was initiated for CS fallback, the UE shall\nattempt to select GERAN or UTRAN radio access technology. If the UE\nfinds a suitable GERAN or UTRAN cell, it then proceeds with the\nappropriate MM, CC and GMM specific procedures and the EMM sublayer\nshall not indicate the abort of the service request procedure to the MM\nsublayer. Otherwise the EMM sublayer shall indicate the abort of the\nservice request procedure to the MM sublayer;\n\n\\- If the service request was initiated for 1xCS fallback, the UE shall\nattempt to select cdma2000\u00ae 1x radio access technology. The UE then\nproceeds with appropriate cdma2000\u00ae 1x CS procedures; or",
+                "metadata": {
+                    "source": "docs2/mds/24301-i40.md"
+                }
+            }
+        },
+        {
+            "score": 0.9030359983444214,
+            "document": {
+                "page_content": "g\\) Switch off\n\nIf the UE is in state EMM-SERVICE-REQUEST-INITIATED at switch off, the\ndetach procedure shall be performed.\n\nh\\) Detach procedure collision\n\nEPS detach containing detach type \\\"re-attach required\\\":\n\nIf the UE receives a DETACH REQUEST message from the network in state\nEMM-SERVICE-REQUEST-INITIATED, the UE shall take the following actions:\n\n\\- If the service request was initiated for CS fallback, the UE shall\nattempt to select GERAN or UTRAN radio access technology. If the UE\nfinds a suitable GERAN or UTRAN cell, it then proceeds with the\nappropriate MM, CC and GMM specific procedures and the EMM sublayer\nshall not indicate the abort of the service request procedure to the MM\nsublayer. Otherwise the EMM sublayer shall indicate the abort of the\nservice request procedure to the MM sublayer;\n\n\\- If the service request was initiated for 1xCS fallback, the UE shall\nattempt to select cdma2000\u00ae 1x radio access technology. The UE then\nproceeds with appropriate cdma2000\u00ae 1x CS procedures; or",
+                "metadata": {
+                    "source": "docs2/mds/24301-hb0.md"
+                }
+            }
+        },
+        {
+            "score": 0.897923469543457,
+            "document": {
+                "page_content": "\\- Otherwise, the UE shall enter the EMM-DEREGISTERED state.\n\nThe UE operating in CS/PS mode 1 or CS/PS mode 2 of operation, and\nsupporting A/Gb mode or Iu mode, shall further set the update status to\nU2 NOT UPDATED, disable E\u2011UTRAN (see subclause\u00a04.5) and attempt to\nselect GERAN or UTRAN access technology.\n\n##### 5.5.2.2.3 UE initiated combined detach procedure completion\n\nWhen the DETACH REQUEST message is received by the network, a DETACH\nACCEPT message shall be sent to the UE, if the Detach type IE does not\nindicate \\\"switch off\\\". Otherwise, the procedure is completed when the\nnetwork receives the DETACH REQUEST message.\n\nDepending on the value of the Detach type IE the following applies:\n\n\\- combined EPS/IMSI detach:",
+                "metadata": {
+                    "source": "docs2/mds/24301-be0.md"
+                }
+            }
+        },
+        {
+            "score": 0.8538548946380615,
+            "document": {
+                "page_content": "\\- If the detach procedure was performed due to disabling of EPS\nservices, then the UE shall enter the EMM-NULL state.\n\n\\- Otherwise, the UE shall enter the EMM-DEREGISTERED state.\n\nThe UE operating in CS/PS mode 1 or CS/PS mode 2 of operation, and\nsupporting A/Gb mode or Iu mode, shall further set the update status to\nU2 NOT UPDATED, disable the E\u2011UTRA capability (see subclause\u00a04.5) and\nattempt to select GERAN or UTRAN access technology.\n\n##### 5.5.2.2.3 UE initiated combined detach procedure completion\n\nWhen the DETACH REQUEST message is received by the network, a DETACH\nACCEPT message shall be sent to the UE, if the Detach type IE does not\nindicate \\\"switch off\\\". Otherwise, the procedure is completed when the\nnetwork receives the DETACH REQUEST message.\n\nDepending on the value of the Detach type IE the following applies:\n\n\\- combined EPS/IMSI detach:",
+                "metadata": {
+                    "source": "docs2/mds/24301-ea0.md"
+                }
+            }
+        },
+        {
+            "score": 0.8538548946380615,
+            "document": {
+                "page_content": "\\- If the detach procedure was performed due to disabling of EPS\nservices, then the UE shall enter the EMM-NULL state.\n\n\\- Otherwise, the UE shall enter the EMM-DEREGISTERED state.\n\nThe UE operating in CS/PS mode 1 or CS/PS mode 2 of operation, and\nsupporting A/Gb mode or Iu mode, shall further set the update status to\nU2 NOT UPDATED, disable the E\u2011UTRA capability (see subclause\u00a04.5) and\nattempt to select GERAN or UTRAN access technology.\n\n##### 5.5.2.2.3 UE initiated combined detach procedure completion\n\nWhen the DETACH REQUEST message is received by the network, a DETACH\nACCEPT message shall be sent to the UE, if the Detach type IE does not\nindicate \\\"switch off\\\". Otherwise, the procedure is completed when the\nnetwork receives the DETACH REQUEST message.\n\nDepending on the value of the Detach type IE the following applies:\n\n\\- combined EPS/IMSI detach:",
+                "metadata": {
+                    "source": "docs2/mds/24301-f80.md"
+                }
+            }
+        },
+        {
+            "score": 0.8538548946380615,
+            "document": {
+                "page_content": "\\- If the detach procedure was performed due to disabling of EPS\nservices, then the UE shall enter the EMM-NULL state.\n\n\\- Otherwise, the UE shall enter the EMM-DEREGISTERED state.\n\nThe UE operating in CS/PS mode 1 or CS/PS mode 2 of operation, and\nsupporting A/Gb mode or Iu mode, shall further set the update status to\nU2 NOT UPDATED, disable the E\u2011UTRA capability (see subclause\u00a04.5) and\nattempt to select GERAN or UTRAN access technology.\n\n##### 5.5.2.2.3 UE initiated combined detach procedure completion\n\nWhen the DETACH REQUEST message is received by the network, a DETACH\nACCEPT message shall be sent to the UE, if the Detach type IE does not\nindicate \\\"switch off\\\". Otherwise, the procedure is completed when the\nnetwork receives the DETACH REQUEST message.\n\nDepending on the value of the Detach type IE the following applies:\n\n\\- combined EPS/IMSI detach:",
+                "metadata": {
+                    "source": "docs2/mds/24301-g90.md"
+                }
+            }
+        },
+        {
+            "score": 0.7836496233940125,
+            "document": {
+                "page_content": "**ensure that** {\n\n**when** { UE receives a valid NAS signalling message with integrity\nprotection which require a response from the UE }\n\n**then** { UE sends the response as a security protected NAS message }\n\n}\n\n##### (14) {#section-287 .H6}\n\n**with** { UE in EMM-REGISTERED }\n\n**ensure that** {\n\n**when** { the USIM is removed from the UE }\n\n**then** { the UE sends DETACH REQUEST message and indicates that detach\nis for EPS services depending on the EPS attach type used }\n\n}\n\n##### (15) {#section-288 .H6}\n\n**with** { UE in EMM-REGISTERED-INITIATED state a valid USIM }\n\n**ensure that** {\n\n**when** { UE receives a DETACH REQUEST message and detach type\nindicates \"re-attach not required\" }\n\n**then** { the UE sends DETACH ACCEPT }\n\n}\n\n##### (16) {#section-289 .H6}\n\n**with** { UE in EMM-REGISTERED-INITIATED state }\n\n**ensure that** {\n\n**when** { UE receives a DETACH REQUEST message and detach type\nindicates \"re-attach required\" }\n\n**then** { the UE continues with ATTACH procedure }\n\n}",
+                "metadata": {
+                    "source": "docs2/mds/36523-1-i20_s22-s24.md"
+                }
+            }
+        },
+        {
+            "score": 0.6737056970596313,
+            "document": {
+                "page_content": "### 9.2.2 Detach procedure\n\n#### 9.2.2.1 UE initiated detach procedure\n\n##### 9.2.2.1.1 UE initiated detach / UE switched off\n\n##### 9.2.2.1.1.1 Test Purpose (TP) {#test-purpose-tp-55 .H6}\n\n##### (1) {#section-177 .H6}\n\n**with** { UE in EMM-REGISTERED state }\n\n**ensure that** {\n\n**when** { the UE is switched off }\n\n**then** { the UE establishes the RRC connection with the RRC\n*establishmentCause* set to 'mo-Signalling' and sends DETACH REQUEST\nmessage, keeps the native security context, and deactivates the EPS\nbearer context(s) locally }\n\n}\n\n##### 9.2.2.1.1.2 Conformance requirements {#conformance-requirements-55 .H6}\n\nReferences: The conformance requirements covered in the present TC are\nspecified in: 3GPP TS 24.301 clauses 5.3.1.1, 5.5.2.2.1, 5.5.2.2.2 and\nAnnex D and TS 36.331 clause 5.3.3.3.\n\n\\[TS 24.301 clause 5.3.1.1\\]",
+                "metadata": {
+                    "source": "docs2/mds/36523-1-i20_s09.md"
+                }
+            }
+        },
+        {
+            "score": 0.6589688062667847,
+            "document": {
+                "page_content": "\\- by the network to inform the UE to re-attach to the network and\nre-establish all PDN connections.\n\nNOTE\u00a01: After a successful completion of an inter-system change of the\nUE from S1 mode to non-3GPP access, if the non-3GPP network provides PDN\nconnectivity to the same EPC, the MME performs a local detach of the UE.\n\nNOTE\u00a02: If EMM-REGISTERED without PDN connection is supported by the UE\nand the MME, the detach procedure is not triggered when disconnecting\nthe UE from the last remaining PDN to which it is connected.\n\nThe detach procedure also applies to the UE which is IMSI attached for\n\\\"SMS only\\\".\n\nThe detach procedure with appropriate detach type shall be invoked by\nthe UE if the UE is switched off, the USIM card is removed from the UE\nor the UE wishes to detach for EPS services or the UE wishes to detach\nfor non-EPS services.",
+                "metadata": {
+                    "source": "docs2/mds/24301-dc0.md"
+                }
+            }
+        },
+        {
+            "score": 0.649361252784729,
+            "document": {
+                "page_content": "[124](#general-18)\n\n[124](#ue-initiated-detach-procedure)\n\n[124](#ue-initiated-detach-procedure-for-e-utran)\n\n[126](#ue-initiated-detach-procedure-for-geranutran-with-isr-activated)\n\n[127](#mme-initiated-detach-procedure)\n\n[129](#a-sgsn-initiated-detach-procedure-with-isr-activated)\n\n[131](#hss-initiated-detach-procedure)\n\n[132](#hss-user-profile-management-function-procedure)\n\n[132](#general-19)\n\n[133](#insert-subscriber-data-procedure)\n\n[133](#purge-function)\n\n[134](#security-function)\n\n[134](#general-20)\n\n[134](#authentication-and-key-agreement)\n\n[134](#user-identity-confidentiality)\n\n[134](#user-data-and-signalling-confidentiality)\n\n[134](#as-security-mode-command-procedure)\n\n[134](#nas-security-mode-command-procedure)\n\n[135](#me-identity-check-procedure)\n\n[136](#ue-reachability-procedures)\n\n[136](#general-21)\n\n[136](#ue-reachability-notification-request-procedure)\n\n[136](#ue-activity-notification-procedure)\n\n[137](#session-management-qos-and-interaction-with-pcc-functionality)",
+                "metadata": {
+                    "source": "docs2/mds/23401-ad0.md"
+                }
+            }
+        },
+        {
+            "score": 0.5972394347190857,
+            "document": {
+                "page_content": "\\- by the network to inform the UE to re-attach to the network and\nre-establish all PDN connections.\n\nNOTE\u00a01: After a successful completion of an inter-system change of the\nUE from S1 mode to non-3GPP access, if the non-3GPP network provides PDN\nconnectivity to the same EPC and EMM-REGISTERED without PDN connection\nis not supported by the UE or the MME, the MME performs a local detach\nof the UE.\n\nNOTE\u00a02: If EMM-REGISTERED without PDN connection is supported by the UE\nand the MME, the detach procedure is not triggered when disconnecting\nthe UE from the last remaining PDN to which it is connected.\n\nThe detach procedure also applies to the UE which is IMSI attached for\n\\\"SMS only\\\".\n\nThe detach procedure with appropriate detach type shall be invoked by\nthe UE if the UE is switched off, the USIM card is removed from the UE,\nthe UE wishes to detach for EPS services, the UE wishes to detach for\nnon-EPS services or as part of the eCall inactivity procedure defined in\nsubclause\u00a05.5.4.",
+                "metadata": {
+                    "source": "docs2/mds/24301-ea0.md"
+                }
+            }
+        },
+        {
+            "score": 0.5972394347190857,
+            "document": {
+                "page_content": "\\- by the network to inform the UE to re-attach to the network and\nre-establish all PDN connections.\n\nNOTE\u00a01: After a successful completion of an inter-system change of the\nUE from S1 mode to non-3GPP access, if the non-3GPP network provides PDN\nconnectivity to the same EPC and EMM-REGISTERED without PDN connection\nis not supported by the UE or the MME, the MME performs a local detach\nof the UE.\n\nNOTE\u00a02: If EMM-REGISTERED without PDN connection is supported by the UE\nand the MME, the detach procedure is not triggered when disconnecting\nthe UE from the last remaining PDN to which it is connected.\n\nThe detach procedure also applies to the UE which is IMSI attached for\n\\\"SMS only\\\".\n\nThe detach procedure with appropriate detach type shall be invoked by\nthe UE if the UE is switched off, the USIM card is removed from the UE,\nthe UE wishes to detach for EPS services, the UE wishes to detach for\nnon-EPS services or as part of the eCall inactivity procedure defined in\nsubclause\u00a05.5.4.",
+                "metadata": {
+                    "source": "docs2/mds/24301-f80.md"
+                }
+            }
+        },
+        {
+            "score": 0.5972394347190857,
+            "document": {
+                "page_content": "\\- by the network to inform the UE to re-attach to the network and\nre-establish all PDN connections.\n\nNOTE\u00a01: After a successful completion of an inter-system change of the\nUE from S1 mode to non-3GPP access, if the non-3GPP network provides PDN\nconnectivity to the same EPC and EMM-REGISTERED without PDN connection\nis not supported by the UE or the MME, the MME performs a local detach\nof the UE.\n\nNOTE\u00a02: If EMM-REGISTERED without PDN connection is supported by the UE\nand the MME, the detach procedure is not triggered when disconnecting\nthe UE from the last remaining PDN to which it is connected.\n\nThe detach procedure also applies to the UE which is IMSI attached for\n\\\"SMS only\\\".\n\nThe detach procedure with appropriate detach type shall be invoked by\nthe UE if the UE is switched off, the USIM card is removed from the UE,\nthe UE wishes to detach for EPS services, the UE wishes to detach for\nnon-EPS services or as part of the eCall inactivity procedure defined in\nsubclause\u00a05.5.4.",
+                "metadata": {
+                    "source": "docs2/mds/24301-g90.md"
+                }
+            }
+        },
+        {
+            "score": 0.4105367958545685,
+            "document": {
+                "page_content": "\\- if the attach attempt counter is equal to 5, then the UE shall delete\nany LAI, TMSI, ciphering key sequence number and list of equivalent\nPLMNs and set the update status to U2 NOT UPDATED. The UE shall attempt\nto select GERAN or UTRAN radio access technology and proceed with\nappropriate MM or GMM specific procedures. Additionally, the UE may\ndisable the E-UTRA capability as specified in subclause\u00a04.5.\n\n##### 5.5.1.3.7 Abnormal cases on the network side\n\nThe abnormal cases specified in subclause\u00a05.5.1.2.7 apply.\n\n### 5.5.2 Detach procedure\n\n#### 5.5.2.1 General\n\nThe detach procedure is used:\n\n\\- by the UE to detach for EPS services only;\n\n\\- by the UE to disconnect from the last remaining PDN it is connected\nto;\n\n\\- by the UE in CS/PS mode 1 or CS/PS mode 2 of operation to detach for\nboth EPS services and non-EPS services or for non-EPS services only via\na combined detach procedure;\n\n\\- by the network to inform the UE that it is detached for EPS services\nor non-EPS services or both;",
+                "metadata": {
+                    "source": "docs2/mds/24301-cd0.md"
+                }
+            }
+        },
+        {
+            "score": 0.3754521310329437,
+            "document": {
+                "page_content": "}\n\n##### (3) {#section-260 .H6}\n\n**with** { UE in EMM-DEREGISTERED-INITIATED state due to normal detach }\n\n**ensure that** {\n\n**when** { the UE receives GUTI REALLOCATION COMMAND from the network }\n\n**then** { the UE ignores the message and continues the detach procedure\n}\n\n}\n\n##### (4) {#section-261 .H6}\n\n**with** { UE in EMM-DEREGISTERED-INITIATED state due to normal detach }\n\n**ensure that** {\n\n**when** { the UE receives no response to the UE initiated DETACH\nREQUEST }\n\n**then** { the UE re-transmits the DETACH REQUEST up to 4 times on the\nexpiry of timer T3421 }\n\n}\n\n##### (5) {#section-262 .H6}\n\n**with** { UE in EMM-DEREGISTERED-INITIATED state due to normal detach }\n\n**ensure that** {\n\n**when** { the UE receives no response to the UE initiated DETACH\nREQUEST }\n\n**then** { the UE aborts the detach procedure and perform local detach\non the 5th expiry of timer T3421 }\n\n}\n\n#### 22.5.3.2 Conformance requirements",
+                "metadata": {
+                    "source": "docs2/mds/36523-1-i20_s22-s24.md"
+                }
+            }
+        }
+    ]
+}
