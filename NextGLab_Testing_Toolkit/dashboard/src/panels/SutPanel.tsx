@@ -1,7 +1,10 @@
-import { useCallback, useEffect, useState } from 'react'
-import { Loader2, RefreshCw, Save } from 'lucide-react'
+import { useCallback, useEffect, useState, type DragEvent } from 'react'
+import { GripVertical, Loader2, RefreshCw, Save } from 'lucide-react'
 import { api } from '../api'
 import { useStore } from '../store'
+
+/** Drag payload for SUT captures → Agent chat (must match Conversation drop handler). */
+export const SUT_CAPTURE_DRAG_TYPE = 'application/x-nextglab-sut-capture'
 
 function isNoiseFile(path: string): boolean {
   const base = path.split(/[/\\]/).pop()?.toLowerCase() || ''
@@ -10,7 +13,7 @@ function isNoiseFile(path: string): boolean {
 
 /**
  * SUT = the lab stack you are testing (CU/DU/gNB configs + packet dumps).
- * Connect by pointing at that directory; captures feed Experiment validate.
+ * Captures are listed here only — drag one onto Agent chat to ask / validate.
  */
 export function SutPanel() {
   const { anomalies, stepsText, pushActivity, set, experimentOpen, activeCaseId } = useStore()
@@ -23,6 +26,7 @@ export function SutPanel() {
   const [proposals, setProposals] = useState<Record<string, unknown>[]>([])
   const [busy, setBusy] = useState<string | null>(null)
   const [error, setError] = useState('')
+  const [dragHint, setDragHint] = useState('')
 
   const refresh = useCallback(async () => {
     setBusy('refresh')
@@ -98,7 +102,12 @@ export function SutPanel() {
     }
   }
 
-  async function importCapture(rel: string) {
+  /** Optional: attach to an already-open experiment (does not invent a case). */
+  async function importCaptureToExperiment(rel: string) {
+    if (!experimentOpen || !activeCaseId) {
+      setError('Open a library case (or ask the Agent) before importing a capture into Experiment')
+      return
+    }
     setBusy('capture')
     setError('')
     try {
@@ -112,13 +121,28 @@ export function SutPanel() {
         experimentOpen: true,
       })
       pushActivity(
-        `Packet capture attached · ${res.log_name || ''} · ${res.windows || 0} windows — open Experiment to validate`,
+        `Packet capture attached to experiment · ${res.log_name || ''} · ${res.windows || 0} windows`,
       )
     } catch (e: any) {
       setError(e?.message || String(e))
     } finally {
       setBusy(null)
     }
+  }
+
+  function onCaptureDragStart(
+    e: DragEvent,
+    c: { path: string; size: number; name: string },
+  ) {
+    const payload = JSON.stringify({ path: c.path, name: c.name, size: c.size })
+    e.dataTransfer.setData(SUT_CAPTURE_DRAG_TYPE, payload)
+    e.dataTransfer.setData('text/plain', c.name)
+    e.dataTransfer.effectAllowed = 'copy'
+    setDragHint(`Dragging ${c.name} — drop on Agent chat`)
+  }
+
+  function onCaptureDragEnd() {
+    setDragHint('')
   }
 
   async function proposeFromAnomalies() {
@@ -221,22 +245,41 @@ export function SutPanel() {
           <div className="border-b border-console-border px-3 py-2 space-y-2">
             <div className="text-xs font-semibold text-slate-300">Packet captures</div>
             <p className="text-[11px] text-slate-500">
-              After you run the procedure on the stack, import a capture to attach it to the open experiment
-              {activeCaseId || experimentOpen ? '' : ' (open a library case first)'}.
+              Listed from the connected stack. <span className="text-slate-300">Drag</span> a capture onto
+              the Agent chat to ask questions or run a test case — clicking does not pick a case.
             </p>
+            {dragHint ? (
+              <p className="text-[11px] text-sky-400/90 font-mono">{dragHint}</p>
+            ) : null}
             {captures.length > 0 ? (
-              <div className="flex flex-wrap gap-1.5">
+              <div className="flex flex-col gap-1">
                 {captures.map((c) => (
-                  <button
+                  <div
                     key={c.path}
-                    className="btn-ghost text-[10px] font-mono"
-                    disabled={!!busy}
-                    onClick={() => importCapture(c.path)}
-                    title={c.path}
+                    draggable={!busy}
+                    onDragStart={(e) => onCaptureDragStart(e, c)}
+                    onDragEnd={onCaptureDragEnd}
+                    className="flex items-center gap-1 rounded border border-console-border/60 bg-console-bg px-1.5 py-1 text-[10px] font-mono text-slate-300 cursor-grab active:cursor-grabbing hover:border-sky-700/50"
+                    title={`${c.path}\nDrag to Agent chat`}
                   >
-                    {busy === 'capture' ? <Loader2 className="h-3 w-3 animate-spin" /> : null}
-                    {c.name}
-                  </button>
+                    <GripVertical className="h-3 w-3 shrink-0 text-slate-600" aria-hidden />
+                    <span className="min-w-0 flex-1 truncate">{c.name}</span>
+                    {experimentOpen && activeCaseId ? (
+                      <button
+                        type="button"
+                        className="btn-ghost shrink-0 px-1.5 py-0.5 text-[9px] text-slate-500 hover:text-sky-300"
+                        disabled={!!busy}
+                        onClick={() => importCaptureToExperiment(c.path)}
+                        title="Attach to the open experiment only"
+                      >
+                        {busy === 'capture' ? (
+                          <Loader2 className="h-3 w-3 animate-spin" />
+                        ) : (
+                          'to exp'
+                        )}
+                      </button>
+                    ) : null}
+                  </div>
                 ))}
               </div>
             ) : (

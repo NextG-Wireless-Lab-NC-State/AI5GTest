@@ -1,7 +1,8 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState, type DragEvent } from 'react'
 import { Paperclip, Square, Send, X } from 'lucide-react'
 import { api } from '../api'
 import { ChatMarkdown } from '../components/ChatMarkdown'
+import { SUT_CAPTURE_DRAG_TYPE } from './SutPanel'
 import { uid, useStore } from '../store'
 
 type PendingCapture = {
@@ -34,6 +35,7 @@ export function Conversation() {
   const [forceNew, setForceNew] = useState(false)
   const [pending, setPending] = useState<PendingCapture[]>([])
   const [uploading, setUploading] = useState(false)
+  const [dropActive, setDropActive] = useState(false)
   const bottomRef = useRef<HTMLDivElement>(null)
   const abortRef = useRef<AbortController | null>(null)
   const fileRef = useRef<HTMLInputElement>(null)
@@ -197,6 +199,37 @@ export function Conversation() {
     void openExperimentFromArtifacts(artifacts)
   }
 
+  async function attachSutCapture(relPath: string, displayName?: string) {
+    const res = await api.importSutCapture({ path: relPath })
+    const art = (res.artifact || {}) as Record<string, unknown>
+    const id = String(res.log_artifact_id || art.id || '')
+    if (!id) throw new Error(`Import failed for ${displayName || relPath}`)
+    const windows =
+      typeof res.windows === 'number'
+        ? res.windows
+        : typeof (art.meta as any)?.windows === 'number'
+          ? Number((art.meta as any).windows)
+          : undefined
+    const fileName = String(res.log_name || art.name || displayName || relPath)
+    setPending((prev) => {
+      if (prev.some((p) => p.logArtifactId === id)) return prev
+      return [
+        ...prev,
+        {
+          id: uid(),
+          fileName,
+          logArtifactId: id,
+          windows,
+          path: String(res.log_file || art.path || relPath),
+          convertedFromPcap: false,
+        },
+      ]
+    })
+    pushActivity(
+      `Attached SUT capture ${fileName}` + (windows != null ? ` · ${windows} windows` : ''),
+    )
+  }
+
   async function onPickFiles(files: FileList | null) {
     if (!files?.length || streaming) return
     setUploading(true)
@@ -244,6 +277,49 @@ export function Conversation() {
     } finally {
       setUploading(false)
       if (fileRef.current) fileRef.current.value = ''
+    }
+  }
+
+  function onComposerDragOver(e: DragEvent) {
+    if (
+      e.dataTransfer.types.includes(SUT_CAPTURE_DRAG_TYPE) ||
+      e.dataTransfer.types.includes('Files')
+    ) {
+      e.preventDefault()
+      e.dataTransfer.dropEffect = 'copy'
+      setDropActive(true)
+    }
+  }
+
+  function onComposerDragLeave(e: DragEvent) {
+    // Only clear when leaving the composer region (not entering a child).
+    const related = e.relatedTarget as Node | null
+    if (related && (e.currentTarget as HTMLElement).contains(related)) return
+    setDropActive(false)
+  }
+
+  async function onComposerDrop(e: DragEvent) {
+    e.preventDefault()
+    setDropActive(false)
+    if (streaming || uploading) return
+
+    const sutRaw = e.dataTransfer.getData(SUT_CAPTURE_DRAG_TYPE)
+    if (sutRaw) {
+      setUploading(true)
+      try {
+        const payload = JSON.parse(sutRaw) as { path?: string; name?: string }
+        if (!payload.path) throw new Error('Missing capture path')
+        await attachSutCapture(payload.path, payload.name)
+      } catch (err: any) {
+        pushActivity(`SUT drop failed: ${err?.message || err}`)
+      } finally {
+        setUploading(false)
+      }
+      return
+    }
+
+    if (e.dataTransfer.files?.length) {
+      await onPickFiles(e.dataTransfer.files)
     }
   }
 
@@ -404,8 +480,8 @@ export function Conversation() {
         {messages.length === 0 && (
           <div className="flex flex-col gap-2">
             <p className="text-[11px] text-slate-500">
-              Attach a PCAP or JSON capture, then send — the agent picks a library case, runs
-              validation, and opens the Experiment when done.
+              Drag a capture from the SUT tab onto this chat (or attach a file), then ask — the agent
+              can pick a library case, validate, and open Experiment when done.
             </p>
             {starters.map((s) => (
               <button
@@ -444,7 +520,18 @@ export function Conversation() {
         )}
         <div ref={bottomRef} />
       </div>
-      <div className="border-t border-console-border p-2 space-y-2">
+      <div
+        className={`border-t border-console-border p-2 space-y-2 transition-colors ${
+          dropActive ? 'bg-sky-950/40 ring-1 ring-inset ring-sky-600/50' : ''
+        }`}
+        onDragOver={onComposerDragOver}
+        onDragEnter={onComposerDragOver}
+        onDragLeave={onComposerDragLeave}
+        onDrop={onComposerDrop}
+      >
+        {dropActive ? (
+          <p className="text-[11px] text-sky-300">Drop capture here to attach to this chat</p>
+        ) : null}
         {pending.length > 0 && (
           <div className="flex flex-wrap gap-1.5">
             {pending.map((p) => (
@@ -488,8 +575,8 @@ export function Conversation() {
             className="input min-h-[44px] max-h-28 resize-y"
             placeholder={
               pending.length
-                ? 'Optional note — send to validate with attachment…'
-                : 'Message… or attach a PCAP / JSON capture'
+                ? 'Ask a question or name a test case — send with attachment…'
+                : 'Message… drag a SUT capture here, or attach a file'
             }
             value={draft}
             onChange={(e) => setDraft(e.target.value)}
