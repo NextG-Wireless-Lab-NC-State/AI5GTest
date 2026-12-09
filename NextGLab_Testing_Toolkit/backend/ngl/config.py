@@ -48,6 +48,10 @@ class Settings(BaseSettings):
         default="",
         validation_alias=AliasChoices("GEMINI_API_KEY", "GOOGLE_API_KEY"),
     )
+    deepseek_api_key: str = Field(
+        default="",
+        validation_alias=AliasChoices("DEEPSEEK_API_KEY"),
+    )
     ollama_url: str = "http://127.0.0.1:11434"
     openai_base_url: str = "https://api.openai.com/v1"
 
@@ -208,6 +212,8 @@ class Settings(BaseSettings):
         if self.llm_api_key and not llm.get("api_key"):
             llm["api_key"] = self.llm_api_key
         # Google AI Studio / Gemini keys (testing preset uses gemini/… models).
+        if self.deepseek_api_key and not llm.get("api_key"):
+            llm["api_key"] = self.deepseek_api_key
         if self.gemini_api_key and not llm.get("api_key"):
             llm["api_key"] = self.gemini_api_key
         if self.litellm_base_url and not llm.get("api_base"):

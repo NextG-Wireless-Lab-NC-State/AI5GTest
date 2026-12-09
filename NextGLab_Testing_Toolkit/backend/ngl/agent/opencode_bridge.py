@@ -1184,6 +1184,32 @@ async def prompt_session_stream(
                                 yield {"type": "activity", "line": line_txt}
                                 yield {"type": "status", "status": line_txt}
                             elif etype in {
+                                "session.retry.scheduled",
+                                "provider.rate-limit",
+                                "session.rate-limit",
+                            }:
+                                err = data.get("error") if isinstance(data.get("error"), dict) else {}
+                                msg = str(
+                                    (err or {}).get("message")
+                                    or data.get("message")
+                                    or data.get("error")
+                                    or "Provider rate limit — retrying…"
+                                )
+                                retry_ms = data.get("retryAfterMs") or (err or {}).get(
+                                    "retryAfterMs"
+                                )
+                                wait_hint = (
+                                    f" (retry in {int(retry_ms) / 1000:.0f}s)"
+                                    if retry_ms
+                                    else ""
+                                )
+                                status = f"Rate limited — {msg}{wait_hint}"
+                                yield {"type": "status", "status": status[:240]}
+                                yield {
+                                    "type": "activity",
+                                    "line": f"provider: rate-limit{wait_hint}",
+                                }
+                            elif etype in {
                                 "session.step.started",
                                 "session.execution.started",
                             }:
@@ -1191,7 +1217,10 @@ async def prompt_session_stream(
                                     "type": "status",
                                     "status": f"Step {etype.rsplit('.', 1)[-1]}…",
                                 }
-                            elif etype == "session.step.completed":
+                            elif etype in {
+                                "session.step.completed",
+                                "session.step.ended",
+                            }:
                                 yield {
                                     "type": "status",
                                     "status": "Finished step",
@@ -1258,11 +1287,15 @@ async def prompt_session_stream(
                                 "session.execution.error",
                                 "session.error",
                             }:
-                                saw_failure = str(
-                                    data.get("error")
-                                    or data.get("message")
-                                    or etype
-                                )
+                                err = data.get("error")
+                                if isinstance(err, dict):
+                                    saw_failure = str(
+                                        err.get("message") or err.get("name") or err
+                                    )
+                                else:
+                                    saw_failure = str(
+                                        err or data.get("message") or etype
+                                    )
                                 break
 
                         mr = await api.get(

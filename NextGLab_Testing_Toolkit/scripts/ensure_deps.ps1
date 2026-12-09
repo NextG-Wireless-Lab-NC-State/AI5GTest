@@ -76,7 +76,7 @@ function Ensure-Configs {
   New-Item -ItemType Directory -Force -Path "workspace" | Out-Null
   if (-not (Test-Path .env)) {
     Copy-Item .env.example .env
-    Info "Created .env from .env.example — set GEMINI_API_KEY / LLM keys"
+    Info "Created .env from .env.example — set DEEPSEEK_API_KEY / LLM keys"
   }
   if (-not (Test-Path "config\toolkit.yaml")) {
     Copy-Item "config\toolkit.example.yaml" "config\toolkit.yaml"

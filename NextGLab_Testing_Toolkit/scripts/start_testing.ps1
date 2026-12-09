@@ -1,4 +1,4 @@
-# Opt-in testing mode — ensures deps by default, then starts the stack.
+# Opt-in testing mode — DeepSeek Chat preset + bundled SUT captures.
 $ErrorActionPreference = "Stop"
 $Root = Split-Path -Parent $PSScriptRoot
 Set-Location $Root
@@ -29,12 +29,11 @@ $ToolkitCfg = Join-Path $Root "config\testing\toolkit.yaml"
 if (-not (Test-Path $Preset)) { throw "Missing testing preset $Preset" }
 if (-not (Test-Path $ToolkitCfg)) { throw "Missing $ToolkitCfg" }
 
-$Key = $env:GEMINI_API_KEY
-if (-not $Key) { $Key = $env:GOOGLE_API_KEY }
+$Key = $env:DEEPSEEK_API_KEY
 if (-not $Key) { $Key = $env:LITELLM_API_KEY }
 if (-not $Key) { $Key = $env:LLM_API_KEY }
 if (-not $Key) {
-  throw "testing mode needs GEMINI_API_KEY in .env (local only — never commit). See config/testing/README.md"
+  throw "testing mode needs DEEPSEEK_API_KEY in .env (local only — never commit). See config/testing/README.md"
 }
 
 Copy-Item -Force $Preset $LocalCfg
@@ -52,10 +51,12 @@ $env:NGL_TOOLKIT_CONFIG = $ToolkitCfg
 $env:LITELLM_CONFIG_PATH = $LocalCfg
 $env:AI5G_LLM_BACKEND = if ($env:AI5G_LLM_BACKEND) { $env:AI5G_LLM_BACKEND } else { "litellm" }
 $env:LLM_BACKEND = if ($env:LLM_BACKEND) { $env:LLM_BACKEND } else { "litellm" }
-$env:DEFAULT_LLM_MODEL = if ($env:DEFAULT_LLM_MODEL) { $env:DEFAULT_LLM_MODEL } else { "gemini/gemma-4-26b-a4b-it" }
-$env:OPENCODE_MODEL = if ($env:OPENCODE_MODEL) { $env:OPENCODE_MODEL } else { "google/gemma-4-26b-a4b-it" }
-$env:GEMINI_API_KEY = $Key
+$env:DEFAULT_LLM_MODEL = if ($env:DEFAULT_LLM_MODEL) { $env:DEFAULT_LLM_MODEL } else { "deepseek/deepseek-chat" }
+$env:OPENCODE_MODEL = if ($env:OPENCODE_MODEL) { $env:OPENCODE_MODEL } else { "deepseek/deepseek-chat" }
+$env:DEEPSEEK_API_KEY = $Key
 if (-not $env:LITELLM_API_KEY) { $env:LITELLM_API_KEY = $Key }
+Remove-Item Env:GEMINI_API_KEY -ErrorAction SilentlyContinue
+Remove-Item Env:GOOGLE_API_KEY -ErrorAction SilentlyContinue
 if (-not $env:OPENCODE_PASSWORD) { $env:OPENCODE_PASSWORD = "ngl-testing-local" }
 $env:PYTHONPATH = Join-Path $Root "backend"
 $ocBin = Join-Path $env:USERPROFILE ".opencode\bin"

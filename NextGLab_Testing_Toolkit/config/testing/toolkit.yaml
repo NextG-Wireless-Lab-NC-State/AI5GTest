@@ -34,8 +34,8 @@ sut:
     - '**/*.key'
 
 llm:
-  model: gemini/gemma-4-26b-a4b-it
-  api_base: ''
+  model: deepseek/deepseek-chat
+  api_base: https://api.deepseek.com
   temperature: 0.2
   top_p: 0.7
   max_tokens: 4000

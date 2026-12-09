@@ -231,10 +231,15 @@ async def chat_stream(body: ChatMessageIn):
                     store.update_run(run_id, status="error")
                     return
                 elif et == "done":
-                    result = ev.get("result") or {}
-                    content = result.get("content") or ""
-                    options = result.get("options") or []
-                    artifacts = result.get("artifacts") or {}
+                    # Bridge yields flat fields; tolerate nested result for compatibility.
+                    result = ev.get("result") if isinstance(ev.get("result"), dict) else {}
+                    content = str(
+                        ev.get("content") or result.get("content") or content or ""
+                    )
+                    options = list(ev.get("options") or result.get("options") or [])
+                    artifacts = dict(
+                        ev.get("artifacts") or result.get("artifacts") or {}
+                    )
         except Exception as exc:  # noqa: BLE001
             yield _sse({"type": "error", "error": str(exc)})
             store.update_run(run_id, status="error")

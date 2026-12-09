@@ -6,16 +6,16 @@ Opt-in only. Normal `./scripts/start_stack.sh` is unchanged and does **not** use
 
 | Path | Purpose |
 |---|---|
-| `litellm-config.preset.json` | Shared LLM model (`gemini/gemma-4-26b-a4b-it`) — **no API key** |
+| `litellm-config.preset.json` | Shared LLM model (`deepseek/deepseek-chat`) — **no API key** |
 | `toolkit.yaml` | Points SUT at `sut/testing` (pre-linked sample captures) |
 | `../../sut/testing/` | Sample stack config + protocol JSON captures for library cases |
 
 ## What stays local (never GitHub)
 
-Put your Google AI Studio key in **`.env`** (gitignored):
+Put your DeepSeek API key in **`.env`** (gitignored):
 
 ```bash
-GEMINI_API_KEY=your-key-here
+DEEPSEEK_API_KEY=your-key-here
 # optional aliases also work:
 # LITELLM_API_KEY=...
 # LLM_API_KEY=...
@@ -25,8 +25,9 @@ GEMINI_API_KEY=your-key-here
 
 - `NGL_TOOLKIT_CONFIG=config/testing/toolkit.yaml`
 - `LITELLM_CONFIG_PATH=config/testing/litellm-config.local.json`
-- `DEFAULT_LLM_MODEL=gemini/gemma-4-26b-a4b-it` (LiteLLM Val/Gen)
-- `OPENCODE_MODEL=google/gemma-4-26b-a4b-it` (OpenCode Agent catalog)
+- `DEFAULT_LLM_MODEL=deepseek/deepseek-chat` (LiteLLM Val/Gen)
+- `OPENCODE_MODEL=deepseek/deepseek-chat` (OpenCode Agent)
+- `DEEPSEEK_API_KEY` exported for both LiteLLM and OpenCode
 - Installs OpenCode CLI if missing (required for Agent chat)
 
 ## Run
@@ -34,14 +35,14 @@ GEMINI_API_KEY=your-key-here
 ```bash
 # once
 ./scripts/bootstrap.sh
-# edit .env — set GEMINI_API_KEY
+# edit .env — set DEEPSEEK_API_KEY
 
 ./scripts/start_testing.sh
 ```
 
 ```powershell
 .\scripts\bootstrap.ps1
-# edit .env — set GEMINI_API_KEY
+# edit .env — set DEEPSEEK_API_KEY
 
 .\scripts\start_testing.ps1
 ```

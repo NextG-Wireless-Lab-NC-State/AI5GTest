@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Opt-in testing mode: Gemma 4 26B preset + bundled SUT captures.
+# Opt-in testing mode: DeepSeek Chat preset + bundled SUT captures.
 # Ensures required deps by default, then starts API + dashboard + OpenCode.
 # Secrets stay in .env (never committed).
 set -euo pipefail
@@ -28,10 +28,10 @@ TOOLKIT_CFG="$ROOT/config/testing/toolkit.yaml"
 [[ -f "$PRESET" ]] || { echo "ERROR: missing $PRESET" >&2; exit 1; }
 [[ -f "$TOOLKIT_CFG" ]] || { echo "ERROR: missing $TOOLKIT_CFG" >&2; exit 1; }
 
-KEY="${GEMINI_API_KEY:-${GOOGLE_API_KEY:-${LITELLM_API_KEY:-${LLM_API_KEY:-}}}}"
+KEY="${DEEPSEEK_API_KEY:-${LITELLM_API_KEY:-${LLM_API_KEY:-}}}"
 if [[ -z "$KEY" ]]; then
-  echo "ERROR: testing mode needs a Google AI Studio key in .env" >&2
-  echo "  Set GEMINI_API_KEY=... (local only — never commit). See config/testing/README.md" >&2
+  echo "ERROR: testing mode needs a DeepSeek API key in .env" >&2
+  echo "  Set DEEPSEEK_API_KEY=... (local only — never commit). See config/testing/README.md" >&2
   exit 1
 fi
 
@@ -49,11 +49,12 @@ export NGL_TOOLKIT_CONFIG="$TOOLKIT_CFG"
 export LITELLM_CONFIG_PATH="$LOCAL_CFG"
 export AI5G_LLM_BACKEND="${AI5G_LLM_BACKEND:-litellm}"
 export LLM_BACKEND="${LLM_BACKEND:-litellm}"
-# LiteLLM (Val/Gen) uses gemini/…; OpenCode catalog uses google/…
-export DEFAULT_LLM_MODEL="${DEFAULT_LLM_MODEL:-gemini/gemma-4-26b-a4b-it}"
-export OPENCODE_MODEL="${OPENCODE_MODEL:-google/gemma-4-26b-a4b-it}"
-export GEMINI_API_KEY="$KEY"
+export DEFAULT_LLM_MODEL="${DEFAULT_LLM_MODEL:-deepseek/deepseek-chat}"
+export OPENCODE_MODEL="${OPENCODE_MODEL:-deepseek/deepseek-chat}"
+export DEEPSEEK_API_KEY="$KEY"
 export LITELLM_API_KEY="${LITELLM_API_KEY:-$KEY}"
+# Prefer DeepSeek for testing; do not fall back to Google keys.
+unset GEMINI_API_KEY GOOGLE_API_KEY || true
 export PATH="${HOME}/.opencode/bin:${PATH}"
 export PYTHONPATH="${ROOT}/backend:${PYTHONPATH:-}"
 

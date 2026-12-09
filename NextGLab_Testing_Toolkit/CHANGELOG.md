@@ -51,11 +51,12 @@ Local notes (America/New_York).
 
 ## 2026-12-09 — Opt-in testing mode
 
-- `scripts/start_testing.sh` / `.ps1` — Gemma 4 26B (`gemini/gemma-4-26b-a4b-it`) preset + `sut/testing` captures
+- `scripts/start_testing.sh` / `.ps1` — DeepSeek Chat (`deepseek/deepseek-chat`) preset + `sut/testing` captures
 - Committed: `config/testing/*` preset (no secrets), sample SUT JSON captures
-- Local only: `GEMINI_API_KEY` in `.env`; `config/testing/litellm-config.local.json` gitignored
+- Local only: `DEEPSEEK_API_KEY` in `.env`; `config/testing/litellm-config.local.json` gitignored
 - Default `start_stack` unchanged; `NGL_TOOLKIT_CONFIG` / `LITELLM_CONFIG_PATH` env overrides for testing
-- Bootstrap / start scripts **install OpenCode** when missing (Agent is required); testing mode uses `OPENCODE_MODEL=google/gemma-4-26b-a4b-it`
+- Bootstrap / start scripts **install OpenCode** when missing (Agent is required); testing mode uses `OPENCODE_MODEL=deepseek/deepseek-chat`
+- Agent chat stream: bridge surfaces provider rate-limit retries; `/api/chat/stream` forwards bridge `content` on `done`
 - `scripts/ensure_deps.sh` / `.ps1` — shared default installer (venv + pip `[pcap]`, dashboard npm, OpenCode, tshark when apt/sudo allow); bootstrap and all start scripts call it before launching
 
 ## 2026-12-08 (evening) — Val→Debug, PCAP analyzer, Files workspace

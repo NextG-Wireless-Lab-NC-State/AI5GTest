@@ -1,8 +1,8 @@
 {
   "llm": {
-    "model": "gemini/gemma-4-26b-a4b-it",
+    "model": "deepseek/deepseek-chat",
     "api_key": null,
-    "api_base": null,
+    "api_base": "https://api.deepseek.com",
     "temperature": 0.2,
     "top_p": 0.7,
     "max_tokens": 4000
@@ -14,5 +14,5 @@
     "agent": {},
     "fixer": {}
   },
-  "_comment": "Testing API preset (Gemma 4 26B via Google AI Studio). Do not put secrets here — set GEMINI_API_KEY or LITELLM_API_KEY in .env. start_testing copies this to litellm-config.local.json (gitignored)."
+  "_comment": "Testing API preset (DeepSeek Chat). Do not put secrets here — set DEEPSEEK_API_KEY in .env. start_testing copies this to litellm-config.local.json (gitignored)."
 }

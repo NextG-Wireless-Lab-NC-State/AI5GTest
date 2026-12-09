@@ -119,7 +119,7 @@ ngl_ensure_opencode() {
 
 ngl_ensure_configs() {
   mkdir -p data/{faiss,exports,logs,runs,uploads} sut/captures workspace
-  [[ -f .env ]] || { cp .env.example .env; info "Created .env from .env.example — set GEMINI_API_KEY / LLM keys"; }
+  [[ -f .env ]] || { cp .env.example .env; info "Created .env from .env.example — set DEEPSEEK_API_KEY / LLM keys"; }
   [[ -f config/toolkit.yaml ]] || cp config/toolkit.example.yaml config/toolkit.yaml
   [[ -f config/litellm-config.json ]] || cp config/litellm-config.example.json config/litellm-config.json
   ok "config/.env scaffold"

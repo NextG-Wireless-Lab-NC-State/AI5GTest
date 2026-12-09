@@ -14,7 +14,7 @@ ngl_ensure_deps
 
 echo ""
 echo "Bootstrap complete."
-echo "  1. Edit .env (LLM / GEMINI_API_KEY / OPENCODE_*)"
+echo "  1. Edit .env (LLM / DEEPSEEK_API_KEY / OPENCODE_*)"
 echo "  2. ./scripts/doctor.sh"
 echo "  3. ./scripts/start_stack.sh   # or ./scripts/start_testing.sh"
 "$ROOT/scripts/doctor.sh" || true
