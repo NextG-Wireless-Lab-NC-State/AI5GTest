@@ -56,6 +56,7 @@ Local notes (America/New_York).
 - Local only: `GEMINI_API_KEY` in `.env`; `config/testing/litellm-config.local.json` gitignored
 - Default `start_stack` unchanged; `NGL_TOOLKIT_CONFIG` / `LITELLM_CONFIG_PATH` env overrides for testing
 - Bootstrap / start scripts **install OpenCode** when missing (Agent is required); testing mode uses `OPENCODE_MODEL=google/gemma-4-26b-a4b-it`
+- `scripts/ensure_deps.sh` / `.ps1` — shared default installer (venv + pip `[pcap]`, dashboard npm, OpenCode, tshark when apt/sudo allow); bootstrap and all start scripts call it before launching
 
 ## 2026-12-08 (evening) — Val→Debug, PCAP analyzer, Files workspace
 

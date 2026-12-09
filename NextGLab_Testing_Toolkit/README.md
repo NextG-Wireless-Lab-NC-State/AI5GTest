@@ -27,20 +27,18 @@ Core Python deps live in `pyproject.toml` (`pip install -e ".[pcap]"`). First Ge
 ### Quick verify
 
 ```powershell
-.\scripts\bootstrap.ps1
-# edit .env, litellm-config.json, toolkit.yaml
-.\scripts\doctor.ps1   # must pass before you rely on the Agent
-.\scripts\start_stack.ps1
+.\scripts\bootstrap.ps1   # installs Python venv, dashboard, OpenCode, tries tshark
+# edit .env (LLM / GEMINI_API_KEY) — secrets stay local
+.\scripts\start_stack.ps1 # also re-ensures deps by default before starting
 ```
 
 ```bash
-./scripts/bootstrap.sh
-# edit .env, litellm-config.json, toolkit.yaml
-./scripts/doctor.sh
-./scripts/start_stack.sh
+./scripts/bootstrap.sh    # installs Python venv, dashboard, OpenCode, tries tshark
+# edit .env (LLM / GEMINI_API_KEY) — secrets stay local
+./scripts/start_stack.sh  # also re-ensures deps by default before starting
 ```
 
-Doctor exits non-zero until Python, Node, PCAP tooling, agent CLI, and config files are in place.
+`scripts/ensure_deps.*` is the shared installer used by bootstrap and start. Doctor still reports anything that could not be auto-installed.
 
 ### Testing mode (opt-in)
 
