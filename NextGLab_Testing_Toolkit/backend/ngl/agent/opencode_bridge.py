@@ -698,28 +698,68 @@ def _parse_jsonish(raw: str) -> Any:
 
 
 def extract_artifacts(messages: list[Any]) -> dict[str, Any]:
-    """Pull steps_path / validation_id / debug_id from tool parts of the current turn."""
+    """Pull case / experiment / validation / log ids from tool parts of the turn."""
     steps_path: str | None = None
     validation_id: str | None = None
     debug_id: str | None = None
+    case_id: str | None = None
+    experiment_id: str | None = None
+    log_artifact_id: str | None = None
+    val_summary: dict[str, Any] | None = None
     files_edited: list[str] = []
 
-    def _consider(obj: Any) -> None:
-        nonlocal steps_path, validation_id, debug_id
+    def _consider(obj: Any, *, tool_name: str = "") -> None:
+        nonlocal steps_path, validation_id, debug_id, case_id, experiment_id
+        nonlocal log_artifact_id, val_summary
         if not isinstance(obj, dict):
             return
+        meta = obj.get("meta") if isinstance(obj.get("meta"), dict) else {}
         if not steps_path and (obj.get("steps_path") or obj.get("path")):
             p = obj.get("steps_path") or obj.get("path")
             if p and ("export" in str(p).lower() or str(p).endswith(".json")):
                 steps_path = str(p)
         if not validation_id and obj.get("validation_id"):
             validation_id = str(obj["validation_id"])
-        if not validation_id and obj.get("id") and obj.get("kind") == "validation":
-            validation_id = str(obj["id"])
+        if not validation_id and obj.get("id") and (
+            obj.get("kind") == "validation" or "validation" in tool_name.lower()
+        ):
+            # create_run also returns id — only treat as validation artifact when kind matches
+            if obj.get("kind") == "validation" or tool_name.lower() in {
+                "run_validation",
+                "val_run",
+            }:
+                validation_id = str(obj["id"])
         if not debug_id and obj.get("debug_id"):
             debug_id = str(obj["debug_id"])
         if not debug_id and obj.get("id") and obj.get("kind") == "debug":
             debug_id = str(obj["id"])
+        if not case_id and (obj.get("case_id") or meta.get("case_id")):
+            case_id = str(obj.get("case_id") or meta.get("case_id"))
+        if not log_artifact_id and (
+            obj.get("log_artifact_id") or meta.get("log_artifact_id")
+        ):
+            log_artifact_id = str(obj.get("log_artifact_id") or meta.get("log_artifact_id"))
+        # Experiment / workspace run id from create_run
+        low = tool_name.lower()
+        if not experiment_id and low in {"create_run", "create-run"} and obj.get("id"):
+            experiment_id = str(obj["id"])
+        if not experiment_id and obj.get("run_id") and low in {
+            "run_validation",
+            "create_run",
+            "run_debug",
+        }:
+            experiment_id = str(obj["run_id"])
+        if not experiment_id and meta.get("kind") == "validation" and obj.get("id"):
+            experiment_id = str(obj["id"])
+        if isinstance(obj.get("summary"), dict):
+            val_summary = obj["summary"]
+        if obj.get("results") and isinstance(obj["results"], list) and not val_summary:
+            yes = sum(
+                1
+                for r in obj["results"]
+                if str((r or {}).get("label", "")).upper() == "YES"
+            )
+            val_summary = {"total_rows": len(obj["results"]), "yes": yes}
 
     for msg in messages:
         if not isinstance(msg, dict):
@@ -735,14 +775,20 @@ def extract_artifacts(messages: list[Any]) -> dict[str, Any]:
             out_text = _tool_output_text(state)
             parsed = _parse_jsonish(out_text)
             if isinstance(parsed, dict):
-                _consider(parsed)
+                _consider(parsed, tool_name=name)
             elif isinstance(parsed, list):
                 for item in parsed:
-                    _consider(item)
+                    _consider(item, tool_name=name)
 
             if isinstance(inp, dict):
                 if inp.get("filename") and not steps_path:
                     steps_path = str(inp.get("filename"))
+                if inp.get("case_id") and not case_id:
+                    case_id = str(inp["case_id"])
+                if inp.get("log_artifact_id") and not log_artifact_id:
+                    log_artifact_id = str(inp["log_artifact_id"])
+                if inp.get("run_id") and not experiment_id:
+                    experiment_id = str(inp["run_id"])
                 path = str(inp.get("path") or "")
                 if path and name in {"write", "edit"} and path not in files_edited:
                     files_edited.append(path)
@@ -750,8 +796,11 @@ def extract_artifacts(messages: list[Any]) -> dict[str, Any]:
             low = name.lower()
             if "export" in low and isinstance(parsed, dict) and parsed.get("path"):
                 steps_path = str(parsed["path"])
-            if "validation" in low and isinstance(parsed, dict) and parsed.get("id"):
-                validation_id = str(parsed["id"])
+            if "validation" in low and isinstance(parsed, dict):
+                if parsed.get("validation_id"):
+                    validation_id = str(parsed["validation_id"])
+                elif parsed.get("id"):
+                    validation_id = str(parsed["id"])
             if "debug" in low and isinstance(parsed, dict) and parsed.get("id"):
                 debug_id = str(parsed["id"])
 
@@ -762,11 +811,22 @@ def extract_artifacts(messages: list[Any]) -> dict[str, Any]:
         open_hint["validation_id"] = validation_id
     if debug_id:
         open_hint["debug_id"] = debug_id
+    if case_id:
+        open_hint["case_id"] = case_id
+    if experiment_id:
+        open_hint["experiment_id"] = experiment_id
+    if log_artifact_id:
+        open_hint["log_artifact_id"] = log_artifact_id
 
     return {
         "steps_path": steps_path,
         "validation_id": validation_id,
         "debug_id": debug_id,
+        "case_id": case_id,
+        "experiment_id": experiment_id,
+        "run_id_validation": experiment_id,
+        "log_artifact_id": log_artifact_id,
+        "val_summary": val_summary,
         "files_edited": files_edited,
         "open": open_hint or None,
     }
@@ -779,9 +839,19 @@ def persist_run_artifacts(run_id: str, artifacts: dict[str, Any]) -> None:
     from ngl import store
 
     patch: dict[str, Any] = {}
-    for key in ("steps_path", "validation_id", "debug_id"):
+    for key in (
+        "steps_path",
+        "validation_id",
+        "debug_id",
+        "case_id",
+        "experiment_id",
+        "log_artifact_id",
+        "val_summary",
+    ):
         if artifacts.get(key):
             patch[key] = artifacts[key]
+    if artifacts.get("experiment_id"):
+        patch["linked_experiment_id"] = artifacts["experiment_id"]
     if not patch:
         return
     try:

@@ -1,0 +1,41 @@
+{
+  "id": "tc-11-ue-attach-over-e1-f1",
+  "title": "TC-11: UE-attach over E1-F1",
+  "category": "Access",
+  "query": "UE attach procedure over E1 and F1 including bearer context setup between gNB-CU-CP and gNB-CU-UP",
+  "steps": [
+    "The UE sends an RRCSetupRequest to the gNB-DU.",
+    "The gNB-DU forwards an INITIAL UL RRC MESSAGE TRANSFER to the gNB-CU-CP.",
+    "The gNB-CU-CP sends a DL RRC MESSAGE TRANSFER to the gNB-DU.",
+    "The gNB-DU sends an RRCSetup message to the UE.",
+    "The UE responds with RRCSetupComplete to the gNB-DU.",
+    "The gNB-DU sends an UL RRC MESSAGE TRANSFER to the gNB-CU-CP.",
+    "The gNB-CU-CP forwards an INITIAL UE MESSAGE to the AMF.",
+    "The AMF sends an INITIAL CONTEXT SETUP REQUEST to the gNB-CU-CP.",
+    "The gNB-CU-CP sends a BEARER CONTEXT SETUP REQUEST to the gNB-CU-UP.",
+    "The gNB-CU-UP responds with a BEARER CONTEXT SETUP RESPONSE to the gNB-CU-CP.",
+    "The gNB-CU-CP sends a UE CONTEXT SETUP REQUEST to the gNB-DU.",
+    "The gNB-DU sends a SecurityModeCommand to the UE.",
+    "The UE responds with a SecurityModeComplete message to the gNB-DU.",
+    "The gNB-DU sends a UE CONTEXT SETUP RESPONSE to the gNB-CU-CP.",
+    "The gNB-CU-CP sends a BEARER CONTEXT MODIFICATION REQUEST to the gNB-CU-UP.",
+    "The gNB-CU-UP responds with a BEARER CONTEXT MODIFICATION RESPONSE to the gNB-CU-CP.",
+    "The gNB-DU encapsulates the RRC message in the UL RRC MESSAGE TRANSFER message and sends it to the gNB-CU-CP.",
+    "The gNB-CU-CP generates the RRCReconfiguration message and encapsulates it in the DL RRC MESSAGE TRANSFER message to the gNB-DU.",
+    "The gNB-DU sends the RRCReconfiguration message to the UE.",
+    "The UE sends the RRCReconfigurationComplete message to the gNB-DU.",
+    "The gNB-DU encapsulates the RRC message in the UL RRC MESSAGE TRANSFER message and sends it to the gNB-CU-CP.",
+    "The gNB-CU-CP sends an INITIAL CONTEXT SETUP RESPONSE to the AMF."
+  ],
+  "tags": [
+    "rrc",
+    "f1ap",
+    "e1ap",
+    "ngap",
+    "attach",
+    "tc-11"
+  ],
+  "status": "ready",
+  "last_run": null,
+  "source": "AI5GTest-Demo/gen.py TC-11 (reconfig hops corrected vs Val results)"
+}

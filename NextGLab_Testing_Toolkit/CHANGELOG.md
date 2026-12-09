@@ -1,0 +1,73 @@
+# Changelog
+
+Local notes (America/New_York).
+
+## Starting point
+
+- Toolkit existed with LLM/FAISS settings wired, but the console was hard to operate
+- Workspace was Run / Runs / live trace / Val-Debug tabs — not one place per test case
+- “Testbed” naming collided with lab SUT; OpenCode showed up in user-facing copy
+- Agent had no clear prior-chat history; chat IDs and validation run IDs got mixed
+- SUT connect was broken or confusing (405/404); sample dumps looked like real lab captures
+- Library was stub cases (short F1/UE access, empty PDU/Xn) — not the demo procedures
+- No path from “ask the agent / drop a PCAP” to a finished Experiment with results
+- README and install story treated agent, PCAP tools, and SUT as optional extras
+
+## 2026-12-07
+
+### Workspace
+
+- Rebuilt around **Experiment**: open a library case → setup, Start validate, Pause, Cancel, live progress, prior experiments for that case
+- Top chrome cut to **Library / SUT / Settings**
+- Renamed Testbed → **Stack**; Agent header is a single **Agent · status** row
+- Persistent agent **chat history** + New chat; `agentRunId` vs validation `runId` (`kind=agent` | `kind=validation`)
+- Stripped OpenCode / port noise from UI copy
+
+### SUT
+
+- Working **Connect** flow (`POST /api/sut/connect`); stack files and captures stay hidden until connected
+- Clear “lab stack + captures” framing; Propose fixes from Debug; sample-dump UI removed
+
+### Library
+
+- Imported full procedural flows from AI5GTest-Demo:
+  - TC-03 Registration Update, TC-05 UE Context Release, TC-06 F1 Setup
+  - TC-07 UE Initial Access, TC-09 RRC Connected→Inactive, TC-11 UE-attach over E1-F1
+  - Inter-gNB-DU Mobility, UE-Initiated Detach (E-UTRAN)
+- Corrected TC-11 reconfiguration hops against Val results; dropped empty stubs
+
+### Agent + captures
+
+- Attach **PCAP / PCAPNG / JSON** in chat; convert to Val windows (`tshark` / `pyshark`)
+- Agent resolves a **named test case**, collects/imports/ingests logs, runs Val, opens **Experiment** with results
+- MCP `ingest_capture`; validation results stored on the experiment run
+
+### Product / install
+
+- Personal repo reduced to **toolkit-only** product tree
+- README is how an operator uses the product (no localhost IP dump)
+- **Required** wiring: Agent runtime, LLM gateway, tshark + pyshark, connected SUT, Python, Node
+- `bootstrap` + `doctor` so a clone fails loud if the agent-first loop cannot run
+
+## 2026-12-08 (evening) — Val→Debug, PCAP analyzer, Files workspace
+
+### Validate → Debug
+
+- Experiment: **Validate first**, then Debug / AutoFix (Debug is the heavier follow-up)
+- UI disables Debug / AutoFix until a validation run exists
+- API `/api/debug/run` requires `validation_id` or `used_indices`
+- Agent docs / MCP: always `run_validation` before `run_debug`
+
+### PCAP analyzer
+
+- Lab PCAP Analyzer landed as `tools/pcap_analyzer` (mergecap + pyshark → Val JSON)
+- API `POST /api/artifacts/process-pcap` and MCP `process_pcap`
+- Prefer writing converted JSON under `workspace/` for the Files tab
+
+### Files workspace
+
+- `workspace/` for agent-created scripts, converted PCAPs, and notes (gitignored content)
+- Dashboard **Files** tab: browse / open / edit / save (dev surface, separate from SUT)
+- API `/api/workspace` (info, tree, read, write, patch)
+- MCP `workspace_info`, `workspace_tree`, `workspace_read`, `workspace_write`, `workspace_patch`
+- OpenCode can write custom code into `workspace/`; operators can see and edit it

@@ -10,7 +10,6 @@ dashboard/dist/
 data/faiss/
 data/exports/*
 data/logs/*
-!data/logs/sample_logs.json
 data/runs/*
 data/uploads/*
 !data/testcases/*.json
@@ -23,4 +22,11 @@ data/*.sqlite3-*
 _inspect_*/
 *.egg-info/
 sut/.nextglab_backups/
+sut/captures/*
+!sut/captures/.gitkeep
+workspace/*
+!workspace/.gitkeep
+!workspace/README.md
+workspace/.pcap_work/
+config/litellm-config.json
 

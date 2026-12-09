@@ -1,0 +1,18 @@
+{
+  "id": "tc-06-f1-setup-for-nr",
+  "title": "TC-06: F1 Setup for NR SA",
+  "category": "F1AP",
+  "query": "Give the procedure for F1 Setup, successful operation between gNB-CU and gNB-DU for O-RAN NR C-Plane",
+  "steps": [
+    "The gNB-DU sends an F1 SETUP REQUEST to the gNB-CU.",
+    "The gNB-CU responds with an F1 SETUP RESPONSE to the gNB-DU."
+  ],
+  "tags": [
+    "f1ap",
+    "setup",
+    "tc-06"
+  ],
+  "status": "ready",
+  "last_run": null,
+  "source": "AI5GTest-Demo/gen.py TC-06"
+}

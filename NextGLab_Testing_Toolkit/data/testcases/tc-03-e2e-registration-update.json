@@ -1,0 +1,36 @@
+{
+  "id": "tc-03-e2e-registration-update",
+  "title": "TC-03: E2E Registration Update without Follow-on Request",
+  "category": "Registration",
+  "query": "E2E registration update without follow-on request involving UE, gNB-DU, gNB-CU, and AMF",
+  "steps": [
+    "The UE sends an RRCSetupRequest message to the gNB-DU.",
+    "The gNB-DU encapsulates the RRC message in an INITIAL UL RRC MESSAGE TRANSFER and forwards it to the gNB-CU.",
+    "The gNB-CU generates an RRCSetup message for the UE and encapsulates it in a DL RRC MESSAGE TRANSFER.",
+    "The gNB-DU sends the RRCSetup message to the UE.",
+    "The UE responds with an RRCSetupComplete (Registration Request) message to the gNB-DU.",
+    "The gNB-DU encapsulates the RRCSetupComplete message in an UL RRC MESSAGE TRANSFER (Registration Request) and sends it to the gNB-CU.",
+    "The gNB-CU sends an INITIAL UE MESSAGE (Registration Request) to the AMF.",
+    "The AMF sends a DL NAS TRANSPORT (Registration Accept) message to the gNB-CU.",
+    "The gNB-CU encapsulates the Registration Accept message in a DL RRC MESSAGE TRANSFER (Registration Accept) and sends it to the gNB-DU.",
+    "The gNB-DU forwards the Registration Accept message to the UE.",
+    "The UE responds with a Registration Complete message to the gNB-DU.",
+    "The gNB-DU encapsulates the Registration Complete message in an UL RRC MESSAGE TRANSFER (Registration Complete) and sends it to the gNB-CU.",
+    "The gNB-CU sends a UL NAS TRANSPORT (Registration Complete) to the AMF.",
+    "The AMF sends a UE CONTEXT RELEASE COMMAND to the gNB-CU.",
+    "The gNB-CU forwards the UE CONTEXT RELEASE COMMAND to the gNB-DU.",
+    "The gNB-DU sends an RRCRelease message to the UE.",
+    "The gNB-DU responds with a UE CONTEXT RELEASE COMPLETE message to the gNB-CU.",
+    "The gNB-CU sends a UE CONTEXT RELEASE COMPLETE message to the AMF."
+  ],
+  "tags": [
+    "rrc",
+    "f1ap",
+    "ngap",
+    "registration",
+    "tc-03"
+  ],
+  "status": "ready",
+  "last_run": null,
+  "source": "AI5GTest-Demo/gen.py TC-03"
+}

@@ -1,5 +1,6 @@
 import { useStore, type WorkspaceTab } from '../store'
 import { Experiment } from './Experiment'
+import { FilesPanel } from './FilesPanel'
 import { Library } from './Library'
 import { LlmSettings } from './LlmSettings'
 import { SutPanel } from './SutPanel'
@@ -7,6 +8,7 @@ import { SutPanel } from './SutPanel'
 const TABS: { id: WorkspaceTab; label: string }[] = [
   { id: 'library', label: 'Library' },
   { id: 'sut', label: 'SUT' },
+  { id: 'files', label: 'Files' },
   { id: 'settings', label: 'Settings' },
 ]
 
@@ -42,6 +44,7 @@ export function CenterWorkspace() {
       <div className="relative min-h-0 flex-1 overflow-hidden">
         {workspaceTab === 'library' && (showExperiment ? <Experiment /> : <Library />)}
         {workspaceTab === 'sut' && <SutPanel />}
+        {workspaceTab === 'files' && <FilesPanel />}
         {workspaceTab === 'settings' && <LlmSettings />}
       </div>
     </div>

@@ -1,8 +1,17 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { Square, Send } from 'lucide-react'
+import { Paperclip, Square, Send, X } from 'lucide-react'
 import { api } from '../api'
 import { ChatMarkdown } from '../components/ChatMarkdown'
 import { uid, useStore } from '../store'
+
+type PendingCapture = {
+  id: string
+  fileName: string
+  logArtifactId: string
+  windows?: number
+  path?: string
+  convertedFromPcap?: boolean
+}
 
 export function Conversation() {
   const {
@@ -23,8 +32,11 @@ export function Conversation() {
   const [streamAct, setStreamAct] = useState<string[]>([])
   const [priors, setPriors] = useState<Record<string, unknown>[]>([])
   const [forceNew, setForceNew] = useState(false)
+  const [pending, setPending] = useState<PendingCapture[]>([])
+  const [uploading, setUploading] = useState(false)
   const bottomRef = useRef<HTMLDivElement>(null)
   const abortRef = useRef<AbortController | null>(null)
+  const fileRef = useRef<HTMLInputElement>(null)
 
   const refreshPriors = useCallback(async () => {
     try {
@@ -74,45 +86,193 @@ export function Conversation() {
     if (agentRunId && messages.length === 0 && !streaming) {
       hydrateThread(agentRunId)
     }
-    // only on mount / when agentRunId appears with empty messages
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: 'smooth' })
-  }, [messages, streamAct])
+  }, [messages, streamAct, pending])
 
-  function applyArtifacts(artifacts: Record<string, unknown>) {
+  async function openExperimentFromArtifacts(artifacts: Record<string, unknown>) {
     const caseId = String(artifacts.case_id || artifacts.caseId || '')
     const expId = String(
-      artifacts.experiment_id || artifacts.validation_run_id || artifacts.run_id_validation || '',
+      artifacts.experiment_id ||
+        artifacts.validation_run_id ||
+        artifacts.run_id_validation ||
+        artifacts.linked_experiment_id ||
+        '',
     )
     const validationId = String(artifacts.validation_id || '')
-    if (caseId && useStore.getState().testcases.some((t) => t.id === caseId)) {
-      loadCase(caseId)
-      pushActivity(`Agent opened experiment for case ${caseId}`)
-    } else if (caseId) {
-      set({ activeCaseId: caseId, experimentOpen: true, workspaceTab: 'library' })
+    const logArtifactId = String(artifacts.log_artifact_id || '')
+    const open = (artifacts.open as Record<string, unknown>) || {}
+
+    const resolvedCase = caseId || String(open.case_id || '')
+    const resolvedExp = expId || String(open.experiment_id || '')
+    const resolvedVal = validationId || String(open.validation_id || '')
+    const resolvedLog = logArtifactId || String(open.log_artifact_id || '')
+
+    if (resolvedCase && useStore.getState().testcases.some((t) => t.id === resolvedCase)) {
+      loadCase(resolvedCase)
+      pushActivity(`Agent opened experiment for case ${resolvedCase}`)
+    } else if (resolvedCase) {
+      set({ activeCaseId: resolvedCase, experimentOpen: true, workspaceTab: 'library' })
+    } else {
+      set({ experimentOpen: true, workspaceTab: 'library' })
     }
-    if (expId) {
-      localStorage.setItem('nextglab_run_id', expId)
-      set({ runId: expId, experimentOpen: true, workspaceTab: 'library' })
+
+    if (resolvedLog) {
+      set({
+        logArtifactId: resolvedLog,
+        logFileName: String(
+          (artifacts as any).log_name || pending[0]?.fileName || 'capture.json',
+        ),
+      })
     }
-    if (validationId) {
-      set({ validationId, experimentOpen: true, workspaceTab: 'library' })
+
+    if (resolvedExp) {
+      localStorage.setItem('nextglab_run_id', resolvedExp)
+      try {
+        const row = await api.getRun(resolvedExp)
+        const meta = (row.meta || {}) as Record<string, unknown>
+        const priorSteps = (row.steps as string[]) || (meta.steps as string[]) || []
+        const status = String(row.status || 'completed')
+        set({
+          runId: resolvedExp,
+          experimentOpen: true,
+          workspaceTab: 'library',
+          stepsText: priorSteps.length
+            ? priorSteps.map((s, i) => `${i + 1}. ${s}`).join('\n')
+            : useStore.getState().stepsText,
+          logArtifactId: resolvedLog || String(meta.log_artifact_id || '') || null,
+          logPath: String(meta.log_file || ''),
+          logFileName: String(meta.log_name || useStore.getState().logFileName || ''),
+          valResults: (row.val_results as any) || (meta.val_results as any) || [],
+          valLivePoints: (row.val_live_points as any) || (meta.val_live_points as any) || [],
+          anomalies: (row.anomalies as any) || (meta.anomalies as any) || [],
+          validationId: resolvedVal || String(meta.validation_id || '') || null,
+          experimentStatus:
+            status === 'failed'
+              ? 'failed'
+              : status === 'paused'
+                ? 'paused'
+                : status === 'stopped'
+                  ? 'stopped'
+                  : 'completed',
+          valStatusText: status,
+          valLiveRunning: false,
+          runStage: 'validate',
+          runStages: {
+            ...useStore.getState().runStages,
+            validate: status === 'failed' ? 'failed' : 'done',
+          },
+        })
+        pushActivity(`Experiment ${resolvedExp.slice(0, 8)} · ${status}`)
+        return
+      } catch {
+        set({ runId: resolvedExp, experimentOpen: true, workspaceTab: 'library' })
+      }
+    }
+
+    if (resolvedVal) {
+      set({ validationId: resolvedVal, experimentOpen: true, workspaceTab: 'library' })
+      try {
+        const log = await api.getLog(resolvedVal)
+        const body = (log as any).body
+        if (Array.isArray(body)) {
+          set({
+            valResults: body,
+            experimentStatus: 'completed',
+            valLiveRunning: false,
+            runStage: 'validate',
+            runStages: { ...useStore.getState().runStages, validate: 'done' },
+          })
+        }
+      } catch {
+        /* ignore */
+      }
+    }
+  }
+
+  function applyArtifacts(artifacts: Record<string, unknown>) {
+    void openExperimentFromArtifacts(artifacts)
+  }
+
+  async function onPickFiles(files: FileList | null) {
+    if (!files?.length || streaming) return
+    setUploading(true)
+    try {
+      for (const file of Array.from(files)) {
+        const lower = file.name.toLowerCase()
+        if (
+          !lower.endsWith('.pcap') &&
+          !lower.endsWith('.pcapng') &&
+          !lower.endsWith('.cap') &&
+          !lower.endsWith('.json')
+        ) {
+          pushActivity(`Skip ${file.name}: use .pcap / .pcapng / .json`)
+          continue
+        }
+        const res = await api.uploadCapture(file)
+        const art = res.artifact || {}
+        const id = String(res.log_artifact_id || art.id || '')
+        if (!id) throw new Error(`Upload failed for ${file.name}`)
+        const windows =
+          typeof res.windows === 'number'
+            ? res.windows
+            : typeof (art.meta as any)?.windows === 'number'
+              ? Number((art.meta as any).windows)
+              : undefined
+        setPending((prev) => [
+          ...prev,
+          {
+            id: uid(),
+            fileName: String(art.name || file.name),
+            logArtifactId: id,
+            windows,
+            path: String(res.path || art.path || ''),
+            convertedFromPcap: Boolean(res.converted_from_pcap),
+          },
+        ])
+        pushActivity(
+          `Attached ${file.name}` +
+            (windows != null ? ` · ${windows} windows` : '') +
+            (res.converted_from_pcap ? ' · converted from PCAP' : ''),
+        )
+      }
+    } catch (e: any) {
+      pushActivity(`Upload failed: ${e?.message || e}`)
+    } finally {
+      setUploading(false)
+      if (fileRef.current) fileRef.current.value = ''
     }
   }
 
   async function send(text: string) {
     const message = text.trim()
-    if (!message || streaming) return
+    if ((!message && pending.length === 0) || streaming || uploading) return
+
+    const attachments = pending.map((p) => ({
+      log_artifact_id: p.logArtifactId,
+      name: p.fileName,
+      windows: p.windows,
+      path: p.path,
+      converted_from_pcap: p.convertedFromPcap,
+    }))
+    const display =
+      message ||
+      (attachments.length
+        ? `Validate with attached capture${attachments.length > 1 ? 's' : ''}: ${attachments
+            .map((a) => a.name)
+            .join(', ')}`
+        : '')
 
     setDraft('')
-    appendMessage({ id: uid(), role: 'user', content: message })
+    setPending([])
+    appendMessage({ id: uid(), role: 'user', content: display })
     appendMessage({ id: uid(), role: 'assistant', content: '' })
     set({ streaming: true, statusLine: 'working' })
     setStreamAct([])
-    pushActivity(`Agent ← ${message.slice(0, 80)}`)
+    pushActivity(`Agent ← ${display.slice(0, 80)}`)
 
     const ac = new AbortController()
     abortRef.current = ac
@@ -122,9 +282,10 @@ export function Conversation() {
     try {
       for await (const ev of api.postChatStream(
         {
-          message,
+          message: display,
           run_id: startNew ? undefined : agentRunId || undefined,
           new_run: startNew,
+          attachments: attachments.length ? attachments : undefined,
         },
         ac.signal,
       )) {
@@ -190,8 +351,11 @@ export function Conversation() {
     clearAgentChat()
     setForceNew(true)
     setStreamAct([])
+    setPending([])
     pushActivity('New agent chat')
   }
+
+  const canSend = Boolean(draft.trim() || pending.length) && !streaming && !uploading
 
   return (
     <div className="flex h-full flex-col">
@@ -239,6 +403,10 @@ export function Conversation() {
       <div className="flex-1 overflow-y-auto px-3 py-3 space-y-3">
         {messages.length === 0 && (
           <div className="flex flex-col gap-2">
+            <p className="text-[11px] text-slate-500">
+              Attach a PCAP or JSON capture, then send — the agent picks a library case, runs
+              validation, and opens the Experiment when done.
+            </p>
             {starters.map((s) => (
               <button
                 key={s}
@@ -276,29 +444,73 @@ export function Conversation() {
         )}
         <div ref={bottomRef} />
       </div>
-      <div className="border-t border-console-border p-2 flex gap-2">
-        <textarea
-          className="input min-h-[44px] max-h-28 resize-y"
-          placeholder="Message…"
-          value={draft}
-          onChange={(e) => setDraft(e.target.value)}
-          onKeyDown={(e) => {
-            if (e.key === 'Enter' && !e.shiftKey) {
-              e.preventDefault()
-              send(draft)
-            }
-          }}
-          disabled={streaming}
-        />
-        {streaming ? (
-          <button className="btn-ghost" onClick={interrupt} title="Stop">
-            <Square className="h-4 w-4" />
-          </button>
-        ) : (
-          <button className="btn" onClick={() => send(draft)} disabled={!draft.trim()}>
-            <Send className="h-4 w-4" />
-          </button>
+      <div className="border-t border-console-border p-2 space-y-2">
+        {pending.length > 0 && (
+          <div className="flex flex-wrap gap-1.5">
+            {pending.map((p) => (
+              <span
+                key={p.id}
+                className="inline-flex items-center gap-1 rounded border border-console-border bg-console-bg px-2 py-0.5 text-[10px] font-mono text-slate-300"
+              >
+                {p.fileName}
+                {p.windows != null ? ` · ${p.windows}w` : ''}
+                <button
+                  type="button"
+                  className="text-slate-500 hover:text-rose-300"
+                  onClick={() => setPending((prev) => prev.filter((x) => x.id !== p.id))}
+                  aria-label={`Remove ${p.fileName}`}
+                >
+                  <X className="h-3 w-3" />
+                </button>
+              </span>
+            ))}
+          </div>
         )}
+        <div className="flex gap-2">
+          <input
+            ref={fileRef}
+            type="file"
+            accept=".pcap,.pcapng,.cap,.json,application/json"
+            className="hidden"
+            multiple
+            onChange={(e) => onPickFiles(e.target.files)}
+          />
+          <button
+            type="button"
+            className="btn-ghost shrink-0"
+            title="Attach PCAP or JSON capture"
+            disabled={streaming || uploading}
+            onClick={() => fileRef.current?.click()}
+          >
+            <Paperclip className={`h-4 w-4 ${uploading ? 'animate-pulse' : ''}`} />
+          </button>
+          <textarea
+            className="input min-h-[44px] max-h-28 resize-y"
+            placeholder={
+              pending.length
+                ? 'Optional note — send to validate with attachment…'
+                : 'Message… or attach a PCAP / JSON capture'
+            }
+            value={draft}
+            onChange={(e) => setDraft(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault()
+                send(draft)
+              }
+            }}
+            disabled={streaming}
+          />
+          {streaming ? (
+            <button className="btn-ghost" onClick={interrupt} title="Stop">
+              <Square className="h-4 w-4" />
+            </button>
+          ) : (
+            <button className="btn" onClick={() => send(draft)} disabled={!canSend}>
+              <Send className="h-4 w-4" />
+            </button>
+          )}
+        </div>
       </div>
     </div>
   )

@@ -1,0 +1,31 @@
+{
+  "id": "inter-gnb-du-mobility",
+  "title": "Inter-gNB-DU Mobility for intra-NR",
+  "category": "Mobility",
+  "query": "Give the Inter-gNB-DU Mobility for intra-NR procedure between the UE, gNB-CU, and gNB-DU",
+  "steps": [
+    "The UE sends a MeasurementReport message to the source gNB-DU.",
+    "The source gNB-DU sends an UL RRC MESSAGE TRANSFER message to the gNB-CU to convey the received MeasurementReport message.",
+    "The gNB-CU may send a UE CONTEXT MODIFICATION REQUEST message to the source gNB-DU to query the latest configuration.",
+    "The source gNB-DU responds with a UE CONTEXT MODIFICATION RESPONSE message that includes full configuration information.",
+    "The gNB-CU sends a UE CONTEXT SETUP REQUEST message to the target gNB-DU to create a UE context and setup one or more data bearers. The UE CONTEXT SETUP REQUEST message includes a HandoverPreparationInformation.",
+    "The target gNB-DU responds to the gNB-CU with a UE CONTEXT SETUP RESPONSE message.",
+    "The gNB-CU sends a UE CONTEXT MODIFICATION REQUEST message to the source gNB-DU to stop data transmission for the UE.",
+    "The source gNB-DU responds with a UE CONTEXT MODIFICATION RESPONSE message to the gNB-CU.",
+    "The gNB-CU generates an RRCReconfiguration message and encapsulates it in a DL RRC MESSAGE TRANSFER message to the source gNB-DU.",
+    "The source gNB-DU sends the RRCReconfiguration message to the UE.",
+    "The UE performs random access toward the target gNB-DU and sends an RRCReconfigurationComplete message to the target gNB-DU.",
+    "The target gNB-DU encapsulates the RRC message in an UL RRC MESSAGE TRANSFER message and sends it to the gNB-CU.",
+    "The gNB-CU sends a UE CONTEXT RELEASE COMMAND message to the source gNB-DU.",
+    "The source gNB-DU responds to the gNB-CU with a UE CONTEXT RELEASE COMPLETE message."
+  ],
+  "tags": [
+    "mobility",
+    "f1ap",
+    "rrc",
+    "handover"
+  ],
+  "status": "ready",
+  "last_run": null,
+  "source": "AI5GTest-Demo/Inter_gNB_DU_Mobility_for_5G_NSA_and_SA.json (O-RAN 8.2.1.1)"
+}

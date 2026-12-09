@@ -16,18 +16,55 @@ from ngl.config import get_settings
 router = APIRouter(prefix="/chat", tags=["chat"])
 
 
+class ChatAttachment(BaseModel):
+    log_artifact_id: str
+    name: str = ""
+    windows: int | None = None
+    path: str = ""
+    converted_from_pcap: bool = False
+
+
 class ChatMessageIn(BaseModel):
     run_id: str | None = None
     content: str | None = None
     message: str | None = None
     role: str = "user"
     new_run: bool = False
+    attachments: list[ChatAttachment] = []
 
     def text(self) -> str:
         value = (self.content or self.message or "").strip()
-        if not value:
+        if not value and not self.attachments:
             raise ValueError("content or message required")
         return value
+
+    def agent_prompt(self) -> str:
+        """User text plus structured capture context for the agent."""
+        base = (self.content or self.message or "").strip()
+        if not self.attachments:
+            return base
+        lines = [
+            "Operator attached protocol capture(s) for validation. "
+            "Do not wait for extra confirmation: pick the best matching library "
+            "test case (list_testcases / get_testcase), create_run with the "
+            "log_artifact_id below, run_validation with case_id + run_id + "
+            "log_artifact_id, then summarize pass/fail. The console will open "
+            "the Experiment pane from your tool results.",
+            "",
+            "Attached captures:",
+        ]
+        for att in self.attachments:
+            bits = [f"- {att.name or 'capture'} · log_artifact_id={att.log_artifact_id}"]
+            if att.windows is not None:
+                bits.append(f"windows={att.windows}")
+            if att.converted_from_pcap:
+                bits.append("converted_from_pcap=true")
+            if att.path:
+                bits.append(f"path={att.path}")
+            lines.append(" · ".join(bits))
+        if base:
+            lines.extend(["", "Operator message:", base])
+        return "\n".join(lines)
 
 
 @router.get("/starters")
@@ -51,26 +88,38 @@ async def chat_interrupt(run_id: str = Query(...)):
     return {"ok": True, "session_id": sid}
 
 
-async def _ensure_run(body: ChatMessageIn) -> tuple[str, str]:
-    text = body.text()
-    agent_meta = {"kind": "agent"}
+async def _ensure_run(body: ChatMessageIn) -> tuple[str, str, str]:
+    """Returns (run_id, display_user_text, agent_prompt)."""
+    display = body.text() or (
+        f"Attached {len(body.attachments)} capture(s)" if body.attachments else ""
+    )
+    prompt = body.agent_prompt()
+    agent_meta: dict[str, Any] = {"kind": "agent"}
+    if body.attachments:
+        agent_meta["attachments"] = [a.model_dump() for a in body.attachments]
     if body.new_run or not body.run_id:
-        run = store.create_run(title=text[:80], meta=agent_meta)
+        run = store.create_run(title=display[:80] or "Agent chat", meta=agent_meta)
         run_id = run["id"]
     else:
         run_id = body.run_id
         if not store.get_run(run_id):
             run = store.create_run(
-                title=text[:80],
+                title=display[:80] or "Agent chat",
                 meta={**agent_meta, "resumed": True},
             )
             run_id = run["id"]
         else:
-            # Ensure kind is tagged for prior-chat listing
             store.update_run(run_id, meta=agent_meta)
-    store.append_message(run_id, "user", text)
+    store.append_message(
+        run_id,
+        "user",
+        display,
+        meta={"attachments": [a.model_dump() for a in body.attachments]}
+        if body.attachments
+        else None,
+    )
     store.update_run(run_id, status="running")
-    return run_id, text
+    return run_id, display, prompt
 
 
 @router.post("")
@@ -79,7 +128,7 @@ async def chat(body: ChatMessageIn):
     if not settings.uses_agent_engine:
         raise HTTPException(400, "Agent backend is not enabled")
     try:
-        run_id, text = await _ensure_run(body)
+        run_id, display, prompt = await _ensure_run(body)
     except ValueError as exc:
         raise HTTPException(400, str(exc)) from exc
 
@@ -95,8 +144,8 @@ async def chat(body: ChatMessageIn):
             "artifacts": {},
         }
 
-    sid = await opencode_bridge.ensure_session(run_id, title=text[:80])
-    result = await opencode_bridge.prompt_session(sid, text)
+    sid = await opencode_bridge.ensure_session(run_id, title=display[:80] or "Agent chat")
+    result = await opencode_bridge.prompt_session(sid, prompt)
     content = result.get("content") or ""
     options = result.get("options") or []
     artifacts = result.get("artifacts") or {}
@@ -125,7 +174,7 @@ async def chat_stream(body: ChatMessageIn):
     if not settings.uses_agent_engine:
         raise HTTPException(400, "Agent backend is not enabled")
     try:
-        run_id, text = await _ensure_run(body)
+        run_id, display, prompt = await _ensure_run(body)
     except ValueError as exc:
         raise HTTPException(400, str(exc)) from exc
 
@@ -154,7 +203,9 @@ async def chat_stream(body: ChatMessageIn):
             )
             return
 
-        sid = await opencode_bridge.ensure_session(run_id, title=text[:80])
+        sid = await opencode_bridge.ensure_session(
+            run_id, title=display[:80] or "Agent chat"
+        )
         yield _sse({"type": "status", "status": "AGENT"})
 
         content = ""
@@ -162,7 +213,7 @@ async def chat_stream(body: ChatMessageIn):
         artifacts: dict[str, Any] = {}
         activity: list[str] = []
         try:
-            async for ev in opencode_bridge.prompt_session_stream(sid, text):
+            async for ev in opencode_bridge.prompt_session_stream(sid, prompt):
                 et = ev.get("type")
                 if et == "token":
                     yield _sse({"type": "token", "delta": ev.get("delta") or ""})

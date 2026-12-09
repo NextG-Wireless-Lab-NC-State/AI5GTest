@@ -62,6 +62,9 @@ export function Experiment() {
   const steps = useMemo(() => parseSteps(stepsText), [stepsText])
   const hops = useMemo(() => parseProcedure(steps), [steps])
   const hasLog = Boolean(logArtifactId || logPath.trim())
+  /** Debug is the heavier follow-up — only after a validation run exists. */
+  const canDebug = Boolean(validationId || valResults.length)
+  const canAutofix = canDebug && anomalies.length > 0
   const stepsTotal = Math.max(steps.length, draftSteps.length, 1)
   const needsGen = Boolean(active && !(active.steps?.length) && !steps.length)
   const priorLocked = valLiveRunning
@@ -340,6 +343,10 @@ export function Experiment() {
       alert('Attach a protocol log first')
       return
     }
+    if (!canDebug) {
+      alert('Run Validate first. Debug is the heavier follow-up on validation results.')
+      return
+    }
     setBusy('debug')
     set({ runStage: 'debug', runStages: { ...useStore.getState().runStages, debug: 'running' } })
     try {
@@ -347,8 +354,8 @@ export function Experiment() {
         steps,
         case_id: activeCaseId || undefined,
         run_id: runId || undefined,
+        validation_id: validationId || undefined,
       }
-      if (validationId) body.validation_id = validationId
       if (logArtifactId) body.log_artifact_id = logArtifactId
       else body.log_file = logPath.trim()
       const res = await api.postDebugRun(body)
@@ -521,7 +528,12 @@ export function Experiment() {
           <button
             className="btn-ghost text-xs"
             onClick={debug}
-            disabled={!!busy || valLiveRunning || !steps.length}
+            disabled={!!busy || valLiveRunning || !steps.length || !canDebug}
+            title={
+              canDebug
+                ? 'Debug unmatched steps (heavier than Validate)'
+                : 'Run Validate first — Debug needs validation results'
+            }
           >
             {busy === 'debug' ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
             Debug
@@ -529,7 +541,12 @@ export function Experiment() {
           <button
             className="btn-ghost text-xs"
             onClick={autofix}
-            disabled={!!busy || valLiveRunning || !anomalies.length}
+            disabled={!!busy || valLiveRunning || !canAutofix}
+            title={
+              canAutofix
+                ? 'Propose step/SUT fixes from Debug anomalies'
+                : 'Validate then Debug before AutoFix'
+            }
           >
             {busy === 'autofix' ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
             AutoFix + SUT
@@ -570,7 +587,7 @@ export function Experiment() {
               logFileName: e.target.value ? '' : logFileName,
             })
           }
-          placeholder="or relative path e.g. data/logs/demo_tc05_logs.json"
+          placeholder="or relative path under the connected SUT (e.g. captures/ngap_window.json)"
         />
       </section>
 
@@ -664,7 +681,7 @@ export function Experiment() {
             </div>
             <p className="text-[11px] text-slate-300 whitespace-pre-wrap">
               {experimentStatus === 'setup' && !valStatusText
-                ? 'Setup — attach a protocol log, then Start validate.'
+                ? 'Setup — attach a protocol log, Start validate, then Debug if needed (Debug is the heavier step).'
                 : valStatusText || '—'}
             </p>
             {valLastExplanation && (

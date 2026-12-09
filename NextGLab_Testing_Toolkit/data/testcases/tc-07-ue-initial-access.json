@@ -1,0 +1,36 @@
+{
+  "id": "tc-07-ue-initial-access",
+  "title": "TC-07: UE Initial Access",
+  "category": "Access",
+  "query": "Give the UE Initial Access procedure between gNB-DU, gNB-CU, and AMF",
+  "steps": [
+    "The UE sends an RRCSetupRequest message to the gNB-DU.",
+    "The gNB-DU includes the RRC message and, if the UE is admitted, the corresponding low layer configuration for the UE in the INITIAL UL RRC MESSAGE TRANSFER message and transfers it to the gNB-CU. The INITIAL UL RRC MESSAGE TRANSFER message includes the C-RNTI allocated by the gNB-DU.",
+    "The gNB-CU allocates a gNB-CU UE F1AP ID for the UE and generates an RRCSetup message towards the UE. The RRC message is encapsulated in the DL RRC MESSAGE TRANSFER message.",
+    "The gNB-DU sends the RRCSetup message to the UE.",
+    "The UE sends the RRCSetupComplete message to the gNB-DU.",
+    "The gNB-DU encapsulates the RRC message in the UL RRC MESSAGE TRANSFER message and sends it to the gNB-CU.",
+    "The gNB-CU sends the INITIAL UE MESSAGE message to the AMF.",
+    "The AMF sends the INITIAL CONTEXT SETUP REQUEST message to the gNB-CU.",
+    "The gNB-CU sends the UE CONTEXT SETUP REQUEST message to establish the UE context in the gNB-DU. In this message, it may also encapsulate the SecurityModeCommand message.",
+    "The gNB-DU sends the SecurityModeCommand message to the UE.",
+    "The gNB-DU sends the UE CONTEXT SETUP RESPONSE message to the gNB-CU.",
+    "The UE responds with the SecurityModeComplete message to the gNB-DU.",
+    "The gNB-DU encapsulates the RRC message in the UL RRC MESSAGE TRANSFER message and sends it to the gNB-CU.",
+    "The gNB-CU generates the RRCReconfiguration message and encapsulates it in the DL RRC MESSAGE TRANSFER message.",
+    "The gNB-DU sends the RRCReconfiguration message to the UE.",
+    "The UE sends the RRCReconfigurationComplete message to the gNB-DU.",
+    "The gNB-DU encapsulates the RRC message in the UL RRC MESSAGE TRANSFER message and sends it to the gNB-CU.",
+    "The gNB-CU sends the INITIAL CONTEXT SETUP RESPONSE message to the AMF."
+  ],
+  "tags": [
+    "rrc",
+    "f1ap",
+    "ngap",
+    "access",
+    "tc-07"
+  ],
+  "status": "ready",
+  "last_run": null,
+  "source": "AI5GTest-Demo/gen.py TC-07 + Initial_UE_Access.json"
+}

@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "nextglab-testing-toolkit"
 version = "1.0.0"
-description = "NextGLab Testing Toolkit — AI-RAN/O-RAN Val/Debug/Gen console with OpenCode agent and SUT remediation"
+description = "NextGLab Testing Toolkit — AI-RAN/O-RAN Val/Debug/Gen console with agent and SUT remediation"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
@@ -32,7 +32,10 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+# Required for product PCAP ingest (bootstrap installs this). System tshark must also be on PATH.
+pcap = ["pyshark>=0.6"]
 dev = ["pytest>=8.0"]
+
 
 [tool.setuptools.packages.find]
 where = ["backend"]

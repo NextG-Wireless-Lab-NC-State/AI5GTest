@@ -3,18 +3,32 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 
+echo "Bootstrapping NextGLab Testing Toolkit…"
+echo "Required: Python 3.10+, Node 20+, Wireshark tshark, agent runtime, LLM gateway, SUT path (see README)."
+
+if ! command -v python3 >/dev/null 2>&1; then
+  echo "ERROR: Python 3 not found. Install Python 3.10+ then re-run bootstrap." >&2
+  exit 1
+fi
+
 python3 -m venv .venv
 # shellcheck disable=SC1091
 source .venv/bin/activate
 pip install -U pip
-pip install -e .
+if ! pip install -e ".[pcap]"; then
+  echo "WARN: pip install -e '.[pcap]' failed; installing core only"
+  pip install -e .
+fi
 
 if [[ ! -f .env ]]; then
   cp .env.example .env
-  echo "Created .env from .env.example"
+  echo "Created .env from .env.example — edit LLM / agent settings"
 fi
 
 mkdir -p data/{faiss,exports,logs,runs,uploads}
+if [[ ! -f config/toolkit.yaml ]]; then
+  cp config/toolkit.example.yaml config/toolkit.yaml
+fi
 if [[ ! -f config/litellm-config.json ]]; then
   cp config/litellm-config.example.json config/litellm-config.json
 fi
@@ -24,11 +38,20 @@ if command -v pnpm >/dev/null 2>&1; then
 elif command -v npm >/dev/null 2>&1; then
   (cd dashboard && npm install)
 else
-  echo "Install Node 20+ and pnpm/npm for the dashboard"
+  echo "WARN: Install Node 20+ and pnpm/npm for the dashboard"
 fi
 
+if ! command -v tshark >/dev/null 2>&1; then
+  echo "REQUIRED: tshark not on PATH — install Wireshark CLI tools. Doctor will fail until fixed."
+fi
 if ! command -v opencode >/dev/null 2>&1; then
-  echo "WARN: opencode CLI not on PATH — install OpenCode for the Agent Window"
+  echo "REQUIRED: Agent CLI not on PATH — install/configure agent runtime (.env OPENCODE_*). Doctor will fail until fixed."
 fi
 
-echo "Bootstrap complete. Next: ./scripts/start_stack.sh"
+echo ""
+echo "Bootstrap complete."
+echo "  1. Edit .env and config/litellm-config.json (and toolkit.yaml sut.root)"
+echo "  2. ./scripts/doctor.sh"
+echo "  3. ./scripts/start_stack.sh"
+chmod +x "$ROOT/scripts/doctor.sh" 2>/dev/null || true
+"$ROOT/scripts/doctor.sh" || true

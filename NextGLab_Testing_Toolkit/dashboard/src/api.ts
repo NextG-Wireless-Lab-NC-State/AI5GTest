@@ -213,12 +213,60 @@ export const api = {
       headers: JSON_HEADERS,
       body: JSON.stringify(body),
     }).then(handle<Record<string, unknown>>),
+  getWorkspace: () => fetch('/api/workspace').then(handle<Record<string, unknown>>),
+  getWorkspaceTree: (limit = 400) =>
+    fetch(`/api/workspace/tree?limit=${limit}`).then(
+      handle<{ items: { path: string; size: number; editable: boolean }[]; count: number }>,
+    ),
+  getWorkspaceFile: (path: string) =>
+    fetch(`/api/workspace/file?path=${encodeURIComponent(path)}`).then(
+      handle<{ path: string; content: string; size: number }>,
+    ),
+  putWorkspaceFile: (body: { path: string; content: string; reason?: string }) =>
+    fetch('/api/workspace/file', {
+      method: 'PUT',
+      headers: JSON_HEADERS,
+      body: JSON.stringify(body),
+    }).then(handle<Record<string, unknown>>),
+  postWorkspacePatch: (body: { path: string; old: string; new: string; reason?: string }) =>
+    fetch('/api/workspace/patch', {
+      method: 'POST',
+      headers: JSON_HEADERS,
+      body: JSON.stringify(body),
+    }).then(handle<Record<string, unknown>>),
+  processPcap: (body: {
+    files: string[]
+    output_name?: string
+    register_as_logs?: boolean
+    dest?: string
+  }) =>
+    fetch('/api/artifacts/process-pcap', {
+      method: 'POST',
+      headers: JSON_HEADERS,
+      body: JSON.stringify(body),
+    }).then(handle<Record<string, unknown>>),
   uploadArtifact: async (kind: string, file: File) => {
     const fd = new FormData()
     fd.append('kind', kind)
     fd.append('file', file)
     return fetch('/api/artifacts/upload', { method: 'POST', body: fd }).then(
       handle<Record<string, unknown>>,
+    )
+  },
+  /** Upload PCAP / PCAPNG / JSON capture; server converts PCAPs to Val windows. */
+  uploadCapture: async (file: File) => {
+    const fd = new FormData()
+    fd.append('kind', 'capture')
+    fd.append('file', file)
+    return fetch('/api/artifacts/upload', { method: 'POST', body: fd }).then(
+      handle<{
+        ok?: boolean
+        artifact?: { id?: string; name?: string; path?: string; meta?: Record<string, unknown> }
+        log_artifact_id?: string
+        windows?: number
+        path?: string
+        converted_from_pcap?: boolean
+      }>,
     )
   },
   getChatStarters: () =>
@@ -230,7 +278,18 @@ export const api = {
       method: 'POST',
     }).then(handle<Record<string, unknown>>),
   postChatStream: async function* (
-    body: { message: string; run_id?: string; new_run?: boolean },
+    body: {
+      message: string
+      run_id?: string
+      new_run?: boolean
+      attachments?: {
+        log_artifact_id: string
+        name?: string
+        windows?: number
+        path?: string
+        converted_from_pcap?: boolean
+      }[]
+    },
     signal?: AbortSignal,
   ): AsyncGenerator<ChatStreamEvent, void, unknown> {
     const res = await fetch('/api/chat/stream', {

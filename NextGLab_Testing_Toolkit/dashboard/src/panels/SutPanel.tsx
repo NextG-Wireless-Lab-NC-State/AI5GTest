@@ -1,12 +1,7 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { Loader2, RefreshCw, Save } from 'lucide-react'
 import { api } from '../api'
 import { useStore } from '../store'
-
-function isSampleCapture(path: string, name: string): boolean {
-  const p = `${path}/${name}`.toLowerCase()
-  return p.includes('sample') || p.includes('demo_') || p.includes('/demo')
-}
 
 function isNoiseFile(path: string): boolean {
   const base = path.split(/[/\\]/).pop()?.toLowerCase() || ''
@@ -52,15 +47,6 @@ export function SutPanel() {
   useEffect(() => {
     refresh()
   }, [refresh])
-
-  const realCaptures = useMemo(
-    () => captures.filter((c) => !isSampleCapture(c.path, c.name)),
-    [captures],
-  )
-  const sampleCaptures = useMemo(
-    () => captures.filter((c) => isSampleCapture(c.path, c.name)),
-    [captures],
-  )
 
   async function connect() {
     const root = rootDraft.trim()
@@ -238,9 +224,9 @@ export function SutPanel() {
               After you run the procedure on the stack, import a capture to attach it to the open experiment
               {activeCaseId || experimentOpen ? '' : ' (open a library case first)'}.
             </p>
-            {realCaptures.length > 0 && (
+            {captures.length > 0 ? (
               <div className="flex flex-wrap gap-1.5">
-                {realCaptures.map((c) => (
+                {captures.map((c) => (
                   <button
                     key={c.path}
                     className="btn-ghost text-[10px] font-mono"
@@ -253,31 +239,10 @@ export function SutPanel() {
                   </button>
                 ))}
               </div>
-            )}
-            {!realCaptures.length && (
+            ) : (
               <p className="text-[11px] text-slate-600">
-                No live captures found yet. Drop protocol JSON under the connected stack path, then refresh.
+                No captures found yet. Drop protocol JSON under the connected stack path, then refresh.
               </p>
-            )}
-            {sampleCaptures.length > 0 && (
-              <details className="text-[11px] text-slate-500">
-                <summary className="cursor-pointer text-slate-500 hover:text-slate-300">
-                  Sample dumps (try-out only · not your lab)
-                </summary>
-                <div className="mt-1.5 flex flex-wrap gap-1.5">
-                  {sampleCaptures.map((c) => (
-                    <button
-                      key={c.path}
-                      className="btn-ghost text-[10px] font-mono opacity-80"
-                      disabled={!!busy}
-                      onClick={() => importCapture(c.path)}
-                      title={c.path}
-                    >
-                      {c.name}
-                    </button>
-                  ))}
-                </div>
-              </details>
             )}
           </div>
 

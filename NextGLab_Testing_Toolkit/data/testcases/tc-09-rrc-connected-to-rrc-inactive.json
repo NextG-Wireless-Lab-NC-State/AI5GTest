@@ -1,0 +1,20 @@
+{
+  "id": "tc-09-rrc-connected-to-rrc-inactive",
+  "title": "TC-09: E2E RRC Connected to RRC Inactive",
+  "category": "RRC",
+  "query": "Transition from RRC Connected to RRC Inactive with suspend configuration",
+  "steps": [
+    "The gNB-CU generates an RRCRelease message which includes suspend configuration towards the UE. The RRC message is encapsulated in the UE CONTEXT RELEASE COMMAND message to the gNB-DU.",
+    "The gNB-DU forwards the RRCRelease message to the UE.",
+    "The gNB-DU responds to the gNB-CU with a UE CONTEXT RELEASE COMPLETE message."
+  ],
+  "tags": [
+    "rrc",
+    "f1ap",
+    "inactive",
+    "tc-09"
+  ],
+  "status": "ready",
+  "last_run": null,
+  "source": "AI5GTest-Demo/gen.py TC-09"
+}

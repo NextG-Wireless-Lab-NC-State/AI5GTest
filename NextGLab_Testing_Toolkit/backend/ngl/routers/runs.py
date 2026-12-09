@@ -86,11 +86,26 @@ def list_runs(
 def create_run(body: CreateRunRequest):
     """Start a workspace run record for one case + one protocol log."""
     title = (body.title or body.case_title or "Validation run").strip()
+    steps = list(body.steps or [])
+    case_title = body.case_title or title
+    if body.case_id and not steps:
+        try:
+            from ngl.routers.testcases import _load, _path_for
+
+            path = _path_for(body.case_id)
+            if path.is_file():
+                data = _load(path)
+                steps = [str(s) for s in (data.get("steps") or []) if str(s).strip()]
+                case_title = str(data.get("title") or case_title)
+                if not body.title:
+                    title = case_title
+        except Exception:  # noqa: BLE001
+            pass
     meta: dict[str, Any] = {
         "kind": body.kind,
         "case_id": body.case_id,
-        "case_title": body.case_title or title,
-        "steps": body.steps,
+        "case_title": case_title,
+        "steps": steps,
         "log_artifact_id": body.log_artifact_id,
         "log_file": body.log_file,
         "log_name": body.log_name,
@@ -100,7 +115,15 @@ def create_run(body: CreateRunRequest):
     }
     row = store.create_run(title=title, meta=meta)
     store.update_run(row["id"], status="pending")
-    return store.get_run(row["id"]) or row
+    full = store.get_run(row["id"]) or row
+    # Top-level mirrors so agent artifact extraction / UI open Experiment easily.
+    return {
+        **full,
+        "case_id": body.case_id,
+        "log_artifact_id": body.log_artifact_id,
+        "experiment_id": full.get("id") or row["id"],
+        "kind": body.kind,
+    }
 
 
 class PatchRunRequest(BaseModel):

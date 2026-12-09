@@ -1,61 +1,112 @@
 # NextGLab Testing Toolkit
 
-Enterprise console for **AI-RAN / O-RAN** procedural testing: Gen-LLM (RAG steps), Val-LLM, Debug-LLM, live Val/Debug logs, LLM configuration, test-case library, and an **OpenCode agent** that remediates the **system under test** from validation failures.
+Product console for **AI-RAN / O-RAN procedural testing**. The intended loop is **Agent-first**: you name a test case (or attach a capture), the agent is connected to the library, SUT, Gen/Val/Debug, and capture tools, it collects or ingests logs, runs validation, and the **Experiment** pane shows the result.
 
-| Surface | Default | Role |
-|---------|---------|------|
-| Dashboard | http://127.0.0.1:5173 | Stack, library → experiment, SUT captures, settings, agent |
-| API | http://127.0.0.1:8000 | Control plane |
-| OpenCode | http://127.0.0.1:4096 | Agent + MCP |
+You can also drive Library → Experiment by hand; that is the same backend, not a separate product mode.
 
-## Configure (required)
+## Prerequisites (required to run the product)
 
-1. Copy env and toolkit configs:
+Someone cloning this repo must install **all** of the following. The agent cannot “collect logs and run a named test case” unless these pieces are up and wired together. Bootstrap installs Python extras; **doctor** fails if required tools are missing.
 
-```bash
-cp .env.example .env
-cp config/toolkit.example.yaml config/toolkit.yaml   # already present in repo
-cp config/litellm-config.example.json config/litellm-config.json
-```
+| Requirement | Why it is required | Typical install |
+|---|---|---|
+| **Python 3.10+** (3.11 recommended) | API + Gen/Val/Debug + PCAP ingest | [python.org](https://www.python.org/downloads/) or OS package manager |
+| **Node.js 20+** and **npm** or **pnpm** | Operator dashboard (Agent + Experiment UI) | [nodejs.org](https://nodejs.org/) |
+| **Git** | Clone this repo | OS / Xcode CLT / Git for Windows |
+| **LLM gateway** (LiteLLM or OpenAI-compatible) | Every Gen / Val / Debug / Agent model call | Set `LITELLM_BASE_URL`, `LITELLM_API_KEY`, model id in `.env` and `config/litellm-config.json` |
+| **Agent runtime** (local agent CLI + service on the URL in `.env`) | Agent chat, MCP tools to library / SUT / Val | Install the agent CLI, set `OPENCODE_*` (see `.env.example`), keep the agent service running with the toolkit |
+| **Wireshark `tshark` on PATH** (preferred) **and** Python **`pyshark`** via `pip install -e ".[pcap]"` | Agent/chat PCAP ingest and conversion to Val windows | [wireshark.org](https://www.wireshark.org/) — enable CLI/`tshark` on PATH. Bootstrap installs the `[pcap]` extra. |
+| **Connected SUT directory** | Agent finds lab captures/configs and remediates | Point `sut.root` in `config/toolkit.yaml`, **Connect** in the SUT tab (stack configs + `captures/`) |
 
-2. Set in `.env` / `config/litellm-config.json`:
-   - `LITELLM_BASE_URL`, `LITELLM_API_KEY` (or provider key)
-   - `llm.model` (e.g. your LiteLLM model id)
-   - `OPENCODE_MODEL`, `OPENCODE_PASSWORD` for the agent
+Core Python deps live in `pyproject.toml` (`pip install -e ".[pcap]"`). First Gen-LLM use downloads Hugging Face models from `toolkit.yaml` (network + disk).
 
-3. Point `config/toolkit.yaml` → `sut.root` at your stack/config tree (default `./sut`).
+**Only optional:** GPU (`cuda` / `mps`) for faster Gen embeddings — default is `cpu`.
 
-4. Gen models (`gen.hf_repo`, encoder, reranker) are set in `toolkit.yaml` — not hardcoded in UI.
+**JSON log windows** are still a valid capture format under the SUT or as a chat upload, but they do **not** replace installing `tshark`/`pyshark`. The product expects PCAP-capable ingest so the agent can take real lab dumps.
 
-## Run
+### Quick verify
 
 ```powershell
-cd NextGLab_Testing_Toolkit
 .\scripts\bootstrap.ps1
-# edit .env + litellm-config.json
+# edit .env, litellm-config.json, toolkit.yaml
+.\scripts\doctor.ps1   # must pass before you rely on the Agent
 .\scripts\start_stack.ps1
 ```
 
-Linux/macOS: `./scripts/bootstrap.sh` then `./scripts/start_stack.sh`.
+```bash
+./scripts/bootstrap.sh
+# edit .env, litellm-config.json, toolkit.yaml
+./scripts/doctor.sh
+./scripts/start_stack.sh
+```
 
-## Operator loop
+Doctor exits non-zero until Python, Node, PCAP tooling, agent CLI, and config files are in place.
 
-1. **Library** — open an existing case to **show its procedure** (from → message → to), or **Add** a draft for Gen-LLM  
-2. **Active Run** — library cases skip Gen-LLM; new cases use Gen-LLM → save → then validate / debug / autofix  
-3. **Val/Debug Logs** — inspect every Val/Debug run body  
-4. **SUT** — browse and apply remediations the agent proposes from anomalies  
-5. **Agent** — conversational control with MCP access to the entire API  
+## How to use it
 
-**Gen-LLM** drafts procedures that are **not** in the library. Existing library cases are shown as stored steps, not regenerated.
+### 1. Set up once
+
+1. Clone this repository and `cd` into it.
+2. Run bootstrap — venv, `pip install -e ".[pcap]"`, example configs, dashboard packages.
+3. Edit `.env` (LLM + **agent** URL/password/model), `config/litellm-config.json`, and `config/toolkit.yaml` (`sut.root`).
+4. Install/start the **agent runtime** so it can reach the toolkit API and MCP tools.
+5. `doctor` must pass, then `start_stack`, then open the dashboard URL the script prints.
+6. **Connect** the SUT in the UI to the lab stack that holds configs and captures.
+
+### 2. Agent loop (primary)
+
+1. Open **Agent**.
+2. Ask by name, e.g. “Collect logs and run **TC-06 F1 Setup**” or “Validate **TC-07 UE Initial Access** with the latest SUT capture.”
+3. The agent should:
+   - resolve the case from the library (`list_testcases` / `get_testcase`);
+   - ensure SUT is connected (`sut_info`), list/import captures (`list_sut_captures` / `import_sut_capture`) or ingest an attached/path PCAP (`ingest_capture`);
+   - `create_run` + `run_validation`;
+   - summarize results so the console opens the **Experiment** pane.
+4. Or **attach a PCAP / JSON** in the chat composer and name the case — same path, no second confirmation needed.
+
+### 3. Connect the system under test
+
+1. Open the **SUT** tab → path to lab stack → **Connect**.
+2. Captures (JSON windows and/or PCAPs the agent can ingest) live under that tree, often `captures/`.
+3. Without a connected SUT, the agent cannot collect lab logs or remediate configs.
+
+### 4. Manual Library → Experiment (same APIs)
+
+1. **Library** → open a case → **Experiment**.
+2. Attach a capture → **Start validate** → pause/cancel as needed.
+3. On failure: Debug / logs, then SUT remediations (or ask the Agent).
+
+### 5. Author a new procedure
+
+1. Add a draft in **Library** (or ask the Agent).
+2. Gen-LLM drafts steps only for cases **not** already in the library; then save and validate.
+
+### 6. Tune models
+
+**Settings** for shared LLM / FAISS. Gen retrieval models stay in `toolkit.yaml`.
+
+## What each piece is for
+
+| Piece | Role in the product |
+|---|---|
+| **Agent** | Primary operator interface — library, captures, Val/Debug, SUT |
+| **Library** | Procedural test cases (from → message → to) |
+| **Experiment** | Validate first, then Debug (heavier); prior runs |
+| **SUT** | Lab stack connection; captures + remediations |
+| **Files** | Agent-created scripts / converted PCAPs / notes (`workspace/`) |
+| **Settings** | LLM / FAISS wiring for Gen, Val, Debug, Agent |
+| **Gen / Val / Debug** | Draft; validate; debug only after Val |
+| **PCAP analyzer** | `tools/pcap_analyzer` + MCP `process_pcap` → Val JSON |
 
 ## Layout
 
 ```
-backend/ngl/     FastAPI + pipelines + OpenCode bridge + SUT adapter
-dashboard/       Operator console
-config/          toolkit.yaml + LiteLLM
-data/            testcases, logs, runs, faiss, starters.json
-sut/             Default system-under-test workspace
-scripts/         bootstrap, start_stack, OpenCode, MCP
-AGENTS.md        Agent contracts
+backend/ngl/     API, Gen/Val/Debug, agent bridge, SUT, PCAP ingest
+dashboard/       Agent + Library + Experiment + SUT + Settings
+config/          toolkit + LLM examples
+data/            testcases, runs, logs, FAISS cache
+sut/             Default SUT workspace (point toolkit.yaml at your lab)
+scripts/         bootstrap, doctor, start helpers
+AGENTS.md        Agent / MCP contracts
+pyproject.toml   Python package + required [pcap] extra
 ```

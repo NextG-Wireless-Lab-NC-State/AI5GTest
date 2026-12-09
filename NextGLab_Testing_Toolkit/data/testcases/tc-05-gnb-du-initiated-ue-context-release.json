@@ -1,0 +1,24 @@
+{
+  "id": "tc-05-gnb-du-initiated-ue-context-release",
+  "title": "TC-05: gNB-DU Initiated UE Context Release",
+  "category": "Release",
+  "query": "gNB-DU initiated UE context release procedure across gNB-DU, gNB-CU, AMF, and UE",
+  "steps": [
+    "The gNB-DU sends a UE Context Release Request to the gNB-CU.",
+    "The gNB-CU forwards the UE Context Release Request to the AMF.",
+    "The AMF responds with a UE Context Release Command to the gNB-CU.",
+    "The gNB-CU sends the UE Context Release Command to the gNB-DU.",
+    "The gNB-DU sends an RRCRelease message to the UE.",
+    "The gNB-DU responds to the gNB-CU with a UE Context Release Complete message.",
+    "The gNB-CU sends a UE Context Release Complete message to the AMF."
+  ],
+  "tags": [
+    "f1ap",
+    "ngap",
+    "release",
+    "tc-05"
+  ],
+  "status": "ready",
+  "last_run": null,
+  "source": "AI5GTest-Demo/gen.py TC-05 + final.json"
+}

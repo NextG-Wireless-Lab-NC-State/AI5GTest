@@ -11,6 +11,18 @@ Prefer **nextglab-testing MCP** tools. Do not invent APIs, message names, or lab
 - If the test case **already exists in the library** (`list_testcases` / `get_testcase` has steps): **do not call Gen-LLM**. Present the stored procedure as steps — for each hop: **from → message → to** (and interface when present). Then validate / debug against logs.
 - **Gen-LLM** (`gen_load` / `gen_search`) is **only** for procedures **not** in the library (new draft cases with empty steps). After drafting, `save_testcase` so it becomes a library procedure.
 
+## Named test case + collect logs (primary)
+
+- Operator may say “collect logs and run TC-06” (or attach a capture). Check `sut_info` / `env_connection` first.
+- Resolve the case from the library, then `list_sut_captures` → `import_sut_capture`, or `process_pcap` / `ingest_capture` / chat `log_artifact_id`.
+- `create_run(case_id, log_artifact_id=…)` then **`run_validation` first**. Only then `run_debug` (heavier) with `validation_id`.
+- Write converted JSON and helper scripts under `workspace/` (`workspace_write` / `process_pcap` dest) so the **Files** tab can show them.
+- The agent is expected to be connected to library, SUT, Val/Debug, PCAP analyzer, and Files workspace.
+
+## Chat-attached captures
+
+- Operator may attach `.pcap` / `.pcapng` / `.json`. Uploads become `log_artifact_id` for the same create_run → run_validation path.
+
 ## Contracts
 
 - Test cases: `data/testcases/*.json` via `list_testcases` / `get_testcase` / `save_testcase`.

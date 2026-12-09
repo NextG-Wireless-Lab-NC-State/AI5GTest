@@ -79,7 +79,7 @@ export type ValLivePoint = {
 export type ExperimentStatus = 'setup' | 'running' | 'paused' | 'stopped' | 'completed' | 'failed'
 
 /** Top-level workspace tabs only — Experiment opens from a library case. */
-export type WorkspaceTab = 'library' | 'sut' | 'settings'
+export type WorkspaceTab = 'library' | 'sut' | 'files' | 'settings'
 
 type State = {
   /** Validation experiment id (case + protocol log). */

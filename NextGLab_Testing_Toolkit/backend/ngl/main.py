@@ -19,6 +19,7 @@ from ngl.routers import (
     stack,
     testcases,
     val,
+    workspace,
 )
 
 settings = get_settings()
@@ -44,6 +45,7 @@ app.include_router(testcases.router, prefix="/api")
 app.include_router(settings_router.router, prefix="/api")
 app.include_router(stack.router, prefix="/api")
 app.include_router(sut.router, prefix="/api")
+app.include_router(workspace.router, prefix="/api")
 app.include_router(logs.router, prefix="/api")
 
 

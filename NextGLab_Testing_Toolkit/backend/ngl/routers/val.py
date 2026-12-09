@@ -61,7 +61,22 @@ def _resolve_steps(req: ValRunRequest) -> list[str]:
         return [s.strip() for s in req.steps if s and s.strip()]
     if req.steps_path:
         return load_steps(req.steps_path)
-    raise HTTPException(400, "steps or steps_path required")
+    if req.run_id:
+        row = store.get_run(req.run_id)
+        meta = (row or {}).get("meta") or {}
+        steps = meta.get("steps") or (row or {}).get("steps") or []
+        if isinstance(steps, list) and steps:
+            return [str(s).strip() for s in steps if str(s).strip()]
+    if req.case_id:
+        from ngl.routers.testcases import _load, _path_for
+
+        path = _path_for(req.case_id)
+        if path.is_file():
+            data = _load(path)
+            steps = data.get("steps") or []
+            if isinstance(steps, list) and steps:
+                return [str(s).strip() for s in steps if str(s).strip()]
+    raise HTTPException(400, "steps, steps_path, run_id, or case_id required")
 
 
 @router.post("/run")
@@ -93,11 +108,7 @@ def val_run(req: ValRunRequest):
         path=str(out_path.resolve()),
         meta={**summary, "case_id": req.case_id, "run_id": req.run_id},
     )
-    if req.run_id:
-        try:
-            store.update_run(req.run_id, meta={"validation_id": art["id"], "case_id": req.case_id})
-        except Exception:  # noqa: BLE001
-            pass
+    _write_experiment_results(req, art["id"], results, summary)
     log_entry = append_run_log(
         kind="validation",
         path=str(out_path.resolve()),
@@ -114,7 +125,55 @@ def val_run(req: ValRunRequest):
         "path": str(out_path.resolve()),
         "results": results,
         "summary": summary,
+        "case_id": req.case_id,
+        "run_id": req.run_id,
+        "experiment_id": req.run_id,
     }
+
+
+def _live_points_from_results(results: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    points: list[dict[str, Any]] = []
+    for row in results:
+        step = int(row.get("step") or 0)
+        label = str(row.get("label") or "").upper()
+        points.append(
+            {
+                "step": step,
+                "ok": label == "YES",
+                "label": label,
+                "confidence": row.get("confidence_score"),
+            }
+        )
+    return points
+
+
+def _write_experiment_results(
+    req: ValRunRequest,
+    validation_id: str,
+    results: list[dict[str, Any]],
+    summary: dict[str, Any],
+) -> None:
+    if not req.run_id:
+        return
+    yes = int(summary.get("yes") or 0)
+    total_steps = int(summary.get("steps") or 0)
+    status = "completed" if yes == total_steps and total_steps > 0 else "failed"
+    try:
+        store.update_run(
+            req.run_id,
+            status=status,
+            meta={
+                "validation_id": validation_id,
+                "case_id": req.case_id,
+                "log_artifact_id": req.log_artifact_id,
+                "log_file": req.log_file,
+                "val_results": results,
+                "val_live_points": _live_points_from_results(results),
+                "val_summary": summary,
+            },
+        )
+    except Exception:  # noqa: BLE001
+        pass
 
 
 def _persist_validation(
@@ -136,11 +195,7 @@ def _persist_validation(
         path=str(out_path.resolve()),
         meta={**summary, "case_id": req.case_id, "run_id": req.run_id},
     )
-    if req.run_id:
-        try:
-            store.update_run(req.run_id, meta={"validation_id": art["id"], "case_id": req.case_id})
-        except Exception:  # noqa: BLE001
-            pass
+    _write_experiment_results(req, art["id"], results, summary)
     log_entry = append_run_log(
         kind="validation",
         path=str(out_path.resolve()),
@@ -154,6 +209,9 @@ def _persist_validation(
         "log_id": log_entry["id"],
         "path": str(out_path.resolve()),
         "summary": summary,
+        "case_id": req.case_id,
+        "run_id": req.run_id,
+        "experiment_id": req.run_id,
     }
 
 

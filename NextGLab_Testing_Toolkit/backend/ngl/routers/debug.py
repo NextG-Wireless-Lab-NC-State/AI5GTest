@@ -74,6 +74,13 @@ def debug_run(req: DebugRunRequest):
         raise HTTPException(400, "No steps provided")
     if not log_data:
         raise HTTPException(400, "Log data is empty")
+    # Debug is the heavier follow-up — require a prior validation artifact unless
+    # the caller already supplied used_indices from a Val pass.
+    if not req.validation_id and not req.used_indices:
+        raise HTTPException(
+            400,
+            "Run Validate first, then Debug with validation_id (Debug needs Val results)",
+        )
 
     used: Set[int] = set(req.used_indices or [])
     val_results: list[dict[str, Any]] | None = None

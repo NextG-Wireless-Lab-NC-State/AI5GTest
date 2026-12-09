@@ -125,6 +125,82 @@ def import_sut_capture(path: str, dest_name: str = "") -> dict[str, Any]:
 
 
 @tool
+def ingest_capture(path: str, name: str = "") -> dict[str, Any]:
+    """Register a PCAP/PCAPNG/JSON capture for Val (converts PCAP → log windows).
+
+    Prefer this when the operator gave a filesystem path. Chat uploads already
+    yield a log_artifact_id — pass that to create_run / run_validation directly.
+    """
+    body: dict[str, Any] = {"kind": "logs", "path": path}
+    if name:
+        body["name"] = name
+    return _http("POST", "/api/artifacts/register", json=body)
+
+
+@tool
+def process_pcap(
+    file_1: str,
+    file_2: str = "",
+    file_3: str = "",
+    output_name: str = "decoded.json",
+    dest: str = "workspace",
+    register_as_logs: bool = True,
+) -> dict[str, Any]:
+    """Run toolkit PCAP analyzer (mergecap + pyshark) → Val JSON windows.
+
+    Writes under workspace/ by default so the Files tab can show/edit the result.
+    Then use log_artifact_id with create_run / run_validation.
+    """
+    files = [p for p in (file_1, file_2, file_3) if p]
+    return _http(
+        "POST",
+        "/api/artifacts/process-pcap",
+        json={
+            "files": files,
+            "output_name": output_name,
+            "dest": dest,
+            "register_as_logs": register_as_logs,
+        },
+        timeout=1800.0,
+    )
+
+
+@tool
+def workspace_info() -> dict[str, Any]:
+    """Root of the operator/agent Files workspace (scripts, converted captures)."""
+    return _http("GET", "/api/workspace")
+
+
+@tool
+def workspace_tree(limit: int = 200) -> dict[str, Any]:
+    return _http("GET", "/api/workspace/tree", params={"limit": limit})
+
+
+@tool
+def workspace_read(path: str) -> dict[str, Any]:
+    return _http("GET", "/api/workspace/file", params={"path": path})
+
+
+@tool
+def workspace_write(path: str, content: str, reason: str = "") -> dict[str, Any]:
+    """Create/overwrite a file under workspace/ (visible in Files tab)."""
+    return _http(
+        "PUT",
+        "/api/workspace/file",
+        json={"path": path, "content": content, "reason": reason},
+    )
+
+
+@tool
+def workspace_patch(path: str, old: str, new: str, reason: str = "") -> dict[str, Any]:
+    return _http(
+        "POST",
+        "/api/workspace/patch",
+        json={"path": path, "old": old, "new": new, "reason": reason},
+    )
+
+
+@tool
 def gen_status() -> dict[str, Any]:
     return _http("GET", "/api/gen/status")
 

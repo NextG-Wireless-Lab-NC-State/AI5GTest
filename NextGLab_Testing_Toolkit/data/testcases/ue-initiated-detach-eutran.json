@@ -1,0 +1,28 @@
+{
+  "id": "ue-initiated-detach-eutran",
+  "title": "UE-Initiated Detach Procedure for E-UTRAN",
+  "category": "Detach",
+  "query": "Give the complete procedure for UE-initiated detach procedure - UE Camping on E-UTRAN involving UE, eNB, MME, SGW, PGW",
+  "steps": [
+    "The UE sends a Detach Request message to the MME.",
+    "The MME sends a Delete Session Request message to the S-GW.",
+    "The S-GW sends a Delete Session Request message to the P-GW.",
+    "The P-GW acknowledges with a Delete Session Response to the S-GW and may initiate IP-CAN session termination with the PCRF.",
+    "The S-GW sends a Delete Session Response to the MME.",
+    "If detach type indicates IMSI Detach only or combined EPS and IMSI Detach, the MME sends an IMSI Detach Indication to the MSC/VLR.",
+    "If detach type indicates EPS Detach only, the MME sends an EPS Detach Indication to the MSC/VLR.",
+    "The MME sends a Detach Accept message to the UE when required by detach type.",
+    "The MME sends a UE Context Release Command to the eNB.",
+    "The eNB sends an RRCConnectionRelease message to the UE.",
+    "The eNB responds with a UE Context Release Complete message to the MME."
+  ],
+  "tags": [
+    "detach",
+    "epc",
+    "eutran",
+    "nas"
+  ],
+  "status": "ready",
+  "last_run": null,
+  "source": "AI5GTest-Demo/UE_Initiated_Detach_Procedure_for_E_UTRAN.json + TS 23.401 5.3.8.2"
+}
