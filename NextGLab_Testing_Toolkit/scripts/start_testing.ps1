@@ -88,6 +88,22 @@ try {
   Write-Warning "API not ready yet: $_"
 }
 
+$ocHeaders = @{ Authorization = "Basic " + [Convert]::ToBase64String([Text.Encoding]::ASCII.GetBytes("opencode:$($env:OPENCODE_PASSWORD)")) }
+$mcpStatus = $null
+for ($i = 0; $i -lt 30; $i++) {
+  try {
+    $mcp = Invoke-RestMethod -Uri "http://127.0.0.1:4096/api/mcp" -Headers $ocHeaders -TimeoutSec 2
+    $srv = @($mcp.data) | Where-Object { $_.name -eq "nextglab-testing" } | Select-Object -First 1
+    if ($srv) { $mcpStatus = $srv.status }
+    if ($mcpStatus -and ($mcpStatus.status -eq "connected" -or $mcpStatus.status -eq "failed")) { break }
+  } catch { }
+  Start-Sleep -Seconds 1
+}
+if (-not $mcpStatus -or $mcpStatus.status -ne "connected") {
+  throw "Agent toolkit tools (nextglab-testing MCP) did not connect: $($mcpStatus | ConvertTo-Json -Compress). See data\runs\agent.log."
+}
+Write-Host "Agent tools: nextglab-testing MCP connected"
+
 Write-Host "Dashboard: http://127.0.0.1:5173/"
 Write-Host "API:       http://127.0.0.1:8000/health"
 Write-Host "Normal (non-testing) start: .\scripts\start_stack.ps1"

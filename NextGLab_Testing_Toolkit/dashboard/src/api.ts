@@ -13,6 +13,7 @@ export type ChatStreamEvent =
   | { type: 'status'; status: string }
   | { type: 'activity'; line: string }
   | { type: 'latency'; ttft_ms?: number }
+  | { type: 'artifacts'; artifacts: Record<string, unknown> }
   | { type: 'done'; result: Record<string, unknown> }
   | { type: 'error'; error: string }
 
@@ -324,6 +325,11 @@ export const api = {
           else if (type === 'status') yield { type: 'status', status: String(ev.status || 'working') }
           else if (type === 'activity') yield { type: 'activity', line: String(ev.line || '') }
           else if (type === 'latency') yield { type: 'latency', ttft_ms: ev.ttft_ms as number }
+          else if (type === 'artifacts')
+            yield {
+              type: 'artifacts',
+              artifacts: (ev.artifacts as Record<string, unknown>) || {},
+            }
           else if (type === 'done')
             yield { type: 'done', result: (ev.result as Record<string, unknown>) || {} }
           else if (type === 'error') yield { type: 'error', error: String(ev.error || 'error') }

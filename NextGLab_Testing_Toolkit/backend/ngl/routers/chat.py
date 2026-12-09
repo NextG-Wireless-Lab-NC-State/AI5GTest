@@ -226,6 +226,10 @@ async def chat_stream(body: ChatMessageIn):
                     yield _sse({"type": "activity", "line": line})
                 elif et == "latency":
                     yield _sse({"type": "latency", "ttft_ms": ev.get("ttft_ms")})
+                elif et == "artifacts":
+                    live = ev.get("artifacts") or {}
+                    opencode_bridge.persist_run_artifacts(run_id, live)
+                    yield _sse({"type": "artifacts", "artifacts": live})
                 elif et == "error":
                     yield _sse({"type": "error", "error": ev.get("error") or "error"})
                     store.update_run(run_id, status="error")

@@ -88,6 +88,22 @@ OC_PID=$!
 
 sleep 2
 curl -s http://127.0.0.1:8000/api/env/connection | python3 -m json.tool || true
+
+mcp_state=""
+for _ in $(seq 1 30); do
+  mcp_state="$(curl -s --max-time 2 -u "opencode:${OPENCODE_PASSWORD}" http://127.0.0.1:4096/api/mcp 2>/dev/null || true)"
+  [[ "$mcp_state" == *'"status":"connected"'* || "$mcp_state" == *'"status":"failed"'* ]] && break
+  sleep 1
+done
+if [[ "$mcp_state" != *'"nextglab-testing"'*'"status":"connected"'* ]]; then
+  echo "" >&2
+  echo "ERROR: Agent toolkit tools (nextglab-testing MCP) did not connect." >&2
+  echo "  /api/mcp: ${mcp_state:-no response}" >&2
+  echo "  The Agent cannot list cases or run validation without them. See data/runs/agent.log." >&2
+  kill "$API_PID" "$UI_PID" "$OC_PID" 2>/dev/null || true
+  exit 1
+fi
+echo "Agent tools: nextglab-testing MCP connected"
 echo ""
 echo "Dashboard: http://127.0.0.1:5173/"
 echo "API:       http://127.0.0.1:8000/health"

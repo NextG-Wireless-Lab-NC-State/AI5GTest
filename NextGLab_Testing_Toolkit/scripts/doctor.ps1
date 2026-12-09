@@ -86,6 +86,30 @@ if (Get-Command opencode -ErrorAction SilentlyContinue) {
   $fail++
 }
 
+# Toolkit MCP inside the running agent runtime
+$ocUrl = if ($env:OPENCODE_BASE_URL) { $env:OPENCODE_BASE_URL } else { "http://127.0.0.1:4096" }
+$ocPw = $env:OPENCODE_PASSWORD
+if (-not $ocPw -and (Test-Path ".\.env")) {
+  $pwLine = Select-String -Path ".\.env" -Pattern '^OPENCODE_PASSWORD=(.*)$' | Select-Object -First 1
+  if ($pwLine) { $ocPw = $pwLine.Matches[0].Groups[1].Value }
+}
+try {
+  $headers = @{}
+  if ($ocPw) {
+    $headers["Authorization"] = "Basic " + [Convert]::ToBase64String([Text.Encoding]::ASCII.GetBytes("opencode:$ocPw"))
+  }
+  $mcp = Invoke-RestMethod -Uri ($ocUrl.TrimEnd('/') + "/api/mcp") -Headers $headers -TimeoutSec 3
+  $srv = @($mcp.data) | Where-Object { $_.name -eq "nextglab-testing" } | Select-Object -First 1
+  if ($srv -and $srv.status.status -eq "connected") {
+    Ok "Agent toolkit tools (nextglab-testing MCP) connected"
+  } else {
+    Bad "Agent toolkit tools (nextglab-testing MCP) not connected: $($srv.status | ConvertTo-Json -Compress)"
+    $fail++
+  }
+} catch {
+  Warn "Agent runtime not running at $ocUrl — cannot check toolkit tools (re-run doctor after start)"
+}
+
 # Soft check: sut.root configured (connection is runtime)
 if (Test-Path ".\config\toolkit.yaml") {
   $sutLine = Select-String -Path ".\config\toolkit.yaml" -Pattern '^\s*root:' | Select-Object -First 1

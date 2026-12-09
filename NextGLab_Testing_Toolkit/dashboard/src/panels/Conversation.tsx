@@ -5,6 +5,10 @@ import { ChatMarkdown } from '../components/ChatMarkdown'
 import { SUT_CAPTURE_DRAG_TYPE } from './SutPanel'
 import { uid, useStore } from '../store'
 
+const ACTIVE_RUN_STATUSES = new Set(['pending', 'running', 'validating'])
+const RUN_POLL_MS = 4000
+const RUN_POLL_MAX_MS = 20 * 60 * 1000
+
 type PendingCapture = {
   id: string
   fileName: string
@@ -39,6 +43,7 @@ export function Conversation() {
   const bottomRef = useRef<HTMLDivElement>(null)
   const abortRef = useRef<AbortController | null>(null)
   const fileRef = useRef<HTMLInputElement>(null)
+  const runPollRef = useRef<ReturnType<typeof setTimeout> | null>(null)
 
   const refreshPriors = useCallback(async () => {
     try {
@@ -95,38 +100,106 @@ export function Conversation() {
     bottomRef.current?.scrollIntoView({ behavior: 'smooth' })
   }, [messages, streamAct, pending])
 
+  function stopRunPoll() {
+    if (runPollRef.current) {
+      clearTimeout(runPollRef.current)
+      runPollRef.current = null
+    }
+  }
+
+  useEffect(() => stopRunPoll, [])
+
+  async function applyRunRow(expId: string, resolvedVal: string, resolvedLog: string) {
+    const row = await api.getRun(expId)
+    const meta = (row.meta || {}) as Record<string, unknown>
+    const priorSteps = (row.steps as string[]) || (meta.steps as string[]) || []
+    const status = String(row.status || 'completed')
+    const inFlight = ACTIVE_RUN_STATUSES.has(status)
+    const state = useStore.getState()
+    set({
+      runId: expId,
+      experimentOpen: true,
+      workspaceTab: 'library',
+      stepsText: priorSteps.length
+        ? priorSteps.map((s, i) => `${i + 1}. ${s}`).join('\n')
+        : state.stepsText,
+      logArtifactId: resolvedLog || String(meta.log_artifact_id || '') || null,
+      logPath: String(meta.log_file || ''),
+      logFileName: String(meta.log_name || state.logFileName || ''),
+      valResults: (row.val_results as any) || (meta.val_results as any) || [],
+      valLivePoints: (row.val_live_points as any) || (meta.val_live_points as any) || [],
+      anomalies: (row.anomalies as any) || (meta.anomalies as any) || [],
+      validationId: resolvedVal || String(meta.validation_id || '') || null,
+      experimentStatus: inFlight
+        ? 'running'
+        : status === 'failed'
+          ? 'failed'
+          : status === 'paused'
+            ? 'paused'
+            : status === 'stopped'
+              ? 'stopped'
+              : 'completed',
+      valStatusText: inFlight ? 'Agent is validating…' : status,
+      valLiveRunning: false,
+      runStage: 'validate',
+      runStages: {
+        ...state.runStages,
+        validate: inFlight ? 'running' : status === 'failed' ? 'failed' : 'done',
+      },
+    })
+    return { status, inFlight, caseId: String(meta.case_id || '') }
+  }
+
+  function pollRun(expId: string, resolvedVal: string, resolvedLog: string, startedAt: number) {
+    stopRunPoll()
+    runPollRef.current = setTimeout(async () => {
+      if (useStore.getState().runId !== expId) return
+      try {
+        const { status, inFlight } = await applyRunRow(expId, resolvedVal, resolvedLog)
+        if (inFlight && Date.now() - startedAt < RUN_POLL_MAX_MS) {
+          pollRun(expId, resolvedVal, resolvedLog, startedAt)
+        } else if (!inFlight) {
+          pushActivity(`Experiment ${expId.slice(0, 8)} · ${status}`)
+        }
+      } catch {
+        pollRun(expId, resolvedVal, resolvedLog, startedAt)
+      }
+    }, RUN_POLL_MS)
+  }
+
   async function openExperimentFromArtifacts(artifacts: Record<string, unknown>) {
-    const caseId = String(artifacts.case_id || artifacts.caseId || '')
-    const expId = String(
+    const open = (artifacts.open as Record<string, unknown>) || {}
+    const resolvedCase = String(artifacts.case_id || artifacts.caseId || open.case_id || '')
+    const resolvedExp = String(
       artifacts.experiment_id ||
         artifacts.validation_run_id ||
         artifacts.run_id_validation ||
         artifacts.linked_experiment_id ||
+        open.experiment_id ||
         '',
     )
-    const validationId = String(artifacts.validation_id || '')
-    const logArtifactId = String(artifacts.log_artifact_id || '')
-    const open = (artifacts.open as Record<string, unknown>) || {}
+    const resolvedVal = String(artifacts.validation_id || open.validation_id || '')
+    const resolvedLog = String(artifacts.log_artifact_id || open.log_artifact_id || '')
 
-    const resolvedCase = caseId || String(open.case_id || '')
-    const resolvedExp = expId || String(open.experiment_id || '')
-    const resolvedVal = validationId || String(open.validation_id || '')
-    const resolvedLog = logArtifactId || String(open.log_artifact_id || '')
+    // Chat-only turns (listing cases, Q&A) must not open an empty Experiment.
+    if (!resolvedCase && !resolvedExp && !resolvedVal) return
 
-    if (resolvedCase && useStore.getState().testcases.some((t) => t.id === resolvedCase)) {
-      loadCase(resolvedCase)
-      pushActivity(`Agent opened experiment for case ${resolvedCase}`)
-    } else if (resolvedCase) {
-      set({ activeCaseId: resolvedCase, experimentOpen: true, workspaceTab: 'library' })
-    } else {
-      set({ experimentOpen: true, workspaceTab: 'library' })
+    const state = useStore.getState()
+    const sameCase = state.experimentOpen && state.activeCaseId === resolvedCase
+    if (resolvedCase && !sameCase) {
+      if (state.testcases.some((t) => t.id === resolvedCase)) {
+        loadCase(resolvedCase)
+        pushActivity(`Agent opened experiment for case ${resolvedCase}`)
+      } else {
+        set({ activeCaseId: resolvedCase, experimentOpen: true, workspaceTab: 'library' })
+      }
     }
 
     if (resolvedLog) {
       set({
         logArtifactId: resolvedLog,
         logFileName: String(
-          (artifacts as any).log_name || pending[0]?.fileName || 'capture.json',
+          (artifacts as any).log_name || pending[0]?.fileName || useStore.getState().logFileName || 'capture.json',
         ),
       })
     }
@@ -134,41 +207,20 @@ export function Conversation() {
     if (resolvedExp) {
       localStorage.setItem('nextglab_run_id', resolvedExp)
       try {
-        const row = await api.getRun(resolvedExp)
-        const meta = (row.meta || {}) as Record<string, unknown>
-        const priorSteps = (row.steps as string[]) || (meta.steps as string[]) || []
-        const status = String(row.status || 'completed')
-        set({
-          runId: resolvedExp,
-          experimentOpen: true,
-          workspaceTab: 'library',
-          stepsText: priorSteps.length
-            ? priorSteps.map((s, i) => `${i + 1}. ${s}`).join('\n')
-            : useStore.getState().stepsText,
-          logArtifactId: resolvedLog || String(meta.log_artifact_id || '') || null,
-          logPath: String(meta.log_file || ''),
-          logFileName: String(meta.log_name || useStore.getState().logFileName || ''),
-          valResults: (row.val_results as any) || (meta.val_results as any) || [],
-          valLivePoints: (row.val_live_points as any) || (meta.val_live_points as any) || [],
-          anomalies: (row.anomalies as any) || (meta.anomalies as any) || [],
-          validationId: resolvedVal || String(meta.validation_id || '') || null,
-          experimentStatus:
-            status === 'failed'
-              ? 'failed'
-              : status === 'paused'
-                ? 'paused'
-                : status === 'stopped'
-                  ? 'stopped'
-                  : 'completed',
-          valStatusText: status,
-          valLiveRunning: false,
-          runStage: 'validate',
-          runStages: {
-            ...useStore.getState().runStages,
-            validate: status === 'failed' ? 'failed' : 'done',
-          },
-        })
-        pushActivity(`Experiment ${resolvedExp.slice(0, 8)} · ${status}`)
+        const { status, inFlight, caseId } = await applyRunRow(
+          resolvedExp,
+          resolvedVal,
+          resolvedLog,
+        )
+        if (!resolvedCase && caseId && useStore.getState().activeCaseId !== caseId) {
+          set({ activeCaseId: caseId })
+        }
+        if (inFlight) {
+          pollRun(resolvedExp, resolvedVal, resolvedLog, Date.now())
+        } else {
+          stopRunPoll()
+          pushActivity(`Experiment ${resolvedExp.slice(0, 8)} · ${status}`)
+        }
         return
       } catch {
         set({ runId: resolvedExp, experimentOpen: true, workspaceTab: 'library' })
@@ -373,6 +425,8 @@ export function Conversation() {
         } else if (ev.type === 'activity') {
           setStreamAct((prev) => [...prev, ev.line].slice(-8))
           pushActivity(ev.line)
+        } else if (ev.type === 'artifacts') {
+          applyArtifacts(ev.artifacts)
         } else if (ev.type === 'error') {
           content = content || `Error: ${ev.error}`
           patchLastAssistant(content)

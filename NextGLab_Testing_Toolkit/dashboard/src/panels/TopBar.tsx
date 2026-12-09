@@ -38,6 +38,7 @@ export function TopBar() {
   const gen = nodes.gen || nodes.generator
   const val = nodes.val || nodes.validator
   const agent = nodes.agent
+  const tools = nodes.agent_tools
 
   return (
     <header className="flex items-center justify-between gap-3 border-b border-console-border px-4 py-2.5 bg-[linear-gradient(90deg,#070b10_0%,#12181f_50%,#070b10_100%)]">
@@ -71,6 +72,7 @@ export function TopBar() {
           status={agent?.status || 'unknown'}
           detail={agent?.detail || String(eff.agent || '')}
         />
+        <Pill label="Tools" status={tools?.status || 'unknown'} detail={tools?.detail} />
       </div>
     </header>
   )

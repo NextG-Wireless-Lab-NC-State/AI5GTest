@@ -38,7 +38,7 @@
     "servers": {
       "nextglab-testing": {
         "type": "local",
-        "command": ["python", "scripts/ngl_testing_mcp.py"],
+        "command": ["node", "scripts/run_ngl_mcp.mjs"],
         "environment": {
           "NEXTGLAB_API_BASE": "http://127.0.0.1:8000"
         },

@@ -84,6 +84,19 @@ else
   fail=$((fail + 1))
 fi
 
+OC_URL="${OPENCODE_BASE_URL:-$(grep -E '^OPENCODE_BASE_URL=' .env 2>/dev/null | cut -d= -f2-)}"
+OC_URL="${OC_URL:-http://127.0.0.1:4096}"
+OC_PW="${OPENCODE_PASSWORD:-$(grep -E '^OPENCODE_PASSWORD=' .env 2>/dev/null | cut -d= -f2-)}"
+mcp_json="$(curl -s --max-time 3 ${OC_PW:+-u "opencode:${OC_PW}"} "${OC_URL%/}/api/mcp" 2>/dev/null || true)"
+if [[ -z "$mcp_json" ]]; then
+  warn "Agent runtime not running at ${OC_URL} — cannot check toolkit tools (re-run doctor after start)"
+elif [[ "$mcp_json" == *'"nextglab-testing"'*'"status":"connected"'* ]]; then
+  ok "Agent toolkit tools (nextglab-testing MCP) connected"
+else
+  bad "Agent toolkit tools (nextglab-testing MCP) not connected: ${mcp_json:0:300}"
+  fail=$((fail + 1))
+fi
+
 if [[ -f config/toolkit.yaml ]] && grep -qE '^\s*root:' config/toolkit.yaml; then
   ok "toolkit.yaml has sut.root — Connect SUT in the UI before asking the agent to collect logs"
 fi

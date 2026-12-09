@@ -108,6 +108,20 @@ async def get_stack():
     if agent_ok and not agent_model:
         agent_node = _status(None, f"(unset model) · {settings.opencode_base_url}")
 
+    tools = (
+        await opencode_bridge.toolkit_mcp_status()
+        if agent_ok
+        else {"status": "unknown", "error": "agent offline"}
+    )
+    tools_state = tools.get("status")
+    tools_node = _status(
+        True if tools_state == "connected" else (None if tools_state == "unknown" else False),
+        tools_state if tools_state == "connected" else f"{tools_state} · {tools.get('error')}",
+    )
+    if agent_ok and tools_state != "connected":
+        agent_node["status"] = "degraded"
+        agent_node["detail"] += " · toolkit tools not connected"
+
     faiss_node = _status(
         True if gen["ready"] else (True if faiss_on_disk else False),
         (
@@ -130,6 +144,7 @@ async def get_stack():
         "gen": gen_node,
         "val": val_node,
         "agent": agent_node,
+        "agent_tools": tools_node,
         # Graph aliases
         "generator": gen_node,
         "validator": val_node,

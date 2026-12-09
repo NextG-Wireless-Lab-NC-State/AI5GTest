@@ -48,6 +48,30 @@ async def opencode_reachable(*, timeout_s: float = 2.0) -> bool:
         return False
 
 
+TOOLKIT_MCP_NAME = "nextglab-testing"
+
+
+async def toolkit_mcp_status(*, timeout_s: float = 2.0) -> dict[str, Any]:
+    """Status of the toolkit MCP server inside the agent runtime."""
+    try:
+        async with _client(timeout=timeout_s) as client:
+            r = await client.get(f"{opencode_base()}/api/mcp")
+            r.raise_for_status()
+            servers = _unwrap(r.json())
+    except Exception as exc:  # noqa: BLE001
+        return {"status": "unknown", "error": str(exc)}
+    if not servers:
+        return {"status": "unknown", "error": "agent runtime still starting MCP servers"}
+    for srv in servers if isinstance(servers, list) else []:
+        if isinstance(srv, dict) and srv.get("name") == TOOLKIT_MCP_NAME:
+            st = srv.get("status") if isinstance(srv.get("status"), dict) else {}
+            return {
+                "status": str(st.get("status") or "unknown"),
+                "error": str(st.get("error") or ""),
+            }
+    return {"status": "missing", "error": f"{TOOLKIT_MCP_NAME} not configured"}
+
+
 async def _create_session(client: httpx.AsyncClient, *, title: str) -> str:
     settings = get_settings()
     body: dict[str, Any] = {"title": title[:120]}
@@ -697,6 +721,34 @@ def _parse_jsonish(raw: str) -> Any:
         return None
 
 
+_TOOL_PREFIXES = ("nextglab-testing_", "nextglab-testing.", "nextglab_testing_", "ngl-testing_")
+
+
+def short_tool_name(name: str) -> str:
+    """MCP tools arrive as `<server>_<tool>`; artifact rules key on the bare tool name."""
+    for prefix in _TOOL_PREFIXES:
+        if name.startswith(prefix):
+            return name[len(prefix):]
+    return name
+
+
+_OPEN_KEYS = ("case_id", "experiment_id", "validation_id")
+
+
+def tool_result_artifacts(name: str, inp: Any, content: Any) -> dict[str, Any]:
+    """Artifacts from one finished tool call (used mid-stream on session.tool.success)."""
+    part = {
+        "type": "tool",
+        "name": name,
+        "state": {"input": inp if isinstance(inp, dict) else {}, "content": content},
+    }
+    return extract_artifacts([{"type": "assistant", "content": [part]}])
+
+
+def has_open_target(artifacts: dict[str, Any] | None) -> bool:
+    return bool(artifacts) and any(artifacts.get(k) for k in _OPEN_KEYS)
+
+
 def extract_artifacts(messages: list[Any]) -> dict[str, Any]:
     """Pull case / experiment / validation / log ids from tool parts of the turn."""
     steps_path: str | None = None
@@ -720,15 +772,13 @@ def extract_artifacts(messages: list[Any]) -> dict[str, Any]:
                 steps_path = str(p)
         if not validation_id and obj.get("validation_id"):
             validation_id = str(obj["validation_id"])
-        if not validation_id and obj.get("id") and (
-            obj.get("kind") == "validation" or "validation" in tool_name.lower()
+        # create_run returns kind=validation too, but its id is the experiment run.
+        if (
+            not validation_id
+            and obj.get("id")
+            and tool_name.lower() in {"run_validation", "val_run"}
         ):
-            # create_run also returns id — only treat as validation artifact when kind matches
-            if obj.get("kind") == "validation" or tool_name.lower() in {
-                "run_validation",
-                "val_run",
-            }:
-                validation_id = str(obj["id"])
+            validation_id = str(obj["id"])
         if not debug_id and obj.get("debug_id"):
             debug_id = str(obj["debug_id"])
         if not debug_id and obj.get("id") and obj.get("kind") == "debug":
@@ -739,6 +789,8 @@ def extract_artifacts(messages: list[Any]) -> dict[str, Any]:
             obj.get("log_artifact_id") or meta.get("log_artifact_id")
         ):
             log_artifact_id = str(obj.get("log_artifact_id") or meta.get("log_artifact_id"))
+        if not experiment_id and obj.get("experiment_id"):
+            experiment_id = str(obj["experiment_id"])
         # Experiment / workspace run id from create_run
         low = tool_name.lower()
         if not experiment_id and low in {"create_run", "create-run"} and obj.get("id"):
@@ -769,11 +821,20 @@ def extract_artifacts(messages: list[Any]) -> dict[str, Any]:
                 continue
             if str(part.get("type") or "") != "tool":
                 continue
-            name = str(part.get("name") or "")
+            name = short_tool_name(str(part.get("name") or ""))
             state = part.get("state") if isinstance(part.get("state"), dict) else {}
             inp = state.get("input") if isinstance(state.get("input"), dict) else {}
             out_text = _tool_output_text(state)
             parsed = _parse_jsonish(out_text)
+            if parsed is None and out_text:
+                # Large results (run_validation) are truncated by the agent runtime.
+                ids = {
+                    k: m.group(1)
+                    for k in ("validation_id", "experiment_id", "case_id", "log_artifact_id")
+                    if (m := re.search(rf'"{k}"\s*:\s*"([^"]+)"', out_text))
+                }
+                if ids:
+                    parsed = ids
             if isinstance(parsed, dict):
                 _consider(parsed, tool_name=name)
             elif isinstance(parsed, list):
@@ -818,7 +879,7 @@ def extract_artifacts(messages: list[Any]) -> dict[str, Any]:
     if log_artifact_id:
         open_hint["log_artifact_id"] = log_artifact_id
 
-    return {
+    out = {
         "steps_path": steps_path,
         "validation_id": validation_id,
         "debug_id": debug_id,
@@ -830,6 +891,7 @@ def extract_artifacts(messages: list[Any]) -> dict[str, Any]:
         "files_edited": files_edited,
         "open": open_hint or None,
     }
+    return {k: v for k, v in out.items() if v}
 
 
 def persist_run_artifacts(run_id: str, artifacts: dict[str, Any]) -> None:
@@ -894,7 +956,7 @@ def _format_tool_activity(
     error: str | None = None,
 ) -> str:
     """Compact one-line tool activity for the chat bubble (UI-only)."""
-    short = name.replace("ngl-testing_", "")
+    short = short_tool_name(name)
     detail = ""
     if phase == "started":
         if isinstance(inp, dict):
@@ -1045,6 +1107,22 @@ async def prompt_session_stream(
                         if hello.get("type") == "server.connected":
                             break
 
+                    # Timing out a bare anext() cancels it, which finalizes the async
+                    # generator and silently ends the stream during long tool calls.
+                    # A pump task keeps the SSE read alive; we time out on the queue.
+                    line_q: asyncio.Queue[str | None] = asyncio.Queue()
+
+                    async def _pump() -> None:
+                        try:
+                            async for item in line_iter:
+                                await line_q.put(item)
+                        except Exception as exc:  # noqa: BLE001
+                            logger.debug("opencode.event_stream_closed", error=str(exc))
+                        finally:
+                            await line_q.put(None)
+
+                    pump_task = asyncio.create_task(_pump())  # noqa: F841
+
                     t0 = time.perf_counter()
                     yield {
                         "type": "status",
@@ -1056,6 +1134,9 @@ async def prompt_session_stream(
                     ended_text = ""
                     saw_success = False
                     saw_failure: str | None = None
+                    tool_names: dict[str, str] = {}
+                    tool_inputs: dict[str, dict[str, Any]] = {}
+                    live_artifacts: dict[str, Any] = {}
 
                     for attempt in range(2):
                         streamed = []
@@ -1071,11 +1152,7 @@ async def prompt_session_stream(
 
                         while True:
                             try:
-                                line = await asyncio.wait_for(
-                                    anext(line_iter), timeout=8.0
-                                )
-                            except StopAsyncIteration:
-                                break
+                                line = await asyncio.wait_for(line_q.get(), timeout=8.0)
                             except TimeoutError:
                                 elapsed_s = int(time.perf_counter() - t0)
                                 yield {
@@ -1086,6 +1163,8 @@ async def prompt_session_stream(
                                     ),
                                 }
                                 continue
+                            if line is None:
+                                break
 
                             if not line.startswith("data:"):
                                 continue
@@ -1124,90 +1203,104 @@ async def prompt_session_stream(
                                     yield {"type": "token", "delta": delta}
                             elif etype == "session.text.ended":
                                 ended_text = str(data.get("text") or ended_text)
-                            elif etype in {
-                                "session.tool.started",
-                                "session.tool.called",
-                                "session.tool.input.started",
-                            }:
-                                tool = str(
-                                    data.get("tool")
-                                    or data.get("name")
-                                    or data.get("title")
-                                    or "tool"
+                            elif etype == "session.tool.input.started":
+                                call_id = str(data.get("id") or "")
+                                tool = str(data.get("name") or "tool")
+                                if call_id:
+                                    tool_names[call_id] = tool
+                                yield {
+                                    "type": "status",
+                                    "status": f"tool: {short_tool_name(tool)}…",
+                                }
+                            elif etype == "session.tool.called":
+                                call_id = str(data.get("id") or "")
+                                tool = tool_names.get(call_id) or str(
+                                    data.get("name") or "tool"
                                 )
-                                inp = data.get("input") or data.get("args")
+                                inp = data.get("input")
+                                if call_id and isinstance(inp, dict):
+                                    tool_inputs[call_id] = inp
                                 line_txt = _format_tool_activity(
                                     phase="started", name=tool, inp=inp
                                 )
                                 yield {"type": "activity", "line": line_txt}
                                 yield {"type": "status", "status": line_txt}
-                            elif etype in {
-                                "session.tool.completed",
-                                "session.tool.finished",
-                                "session.tool.success",
-                            }:
-                                tool = str(
-                                    data.get("tool")
-                                    or data.get("name")
-                                    or data.get("title")
-                                    or "tool"
-                                )
-                                out = data.get("output") or data.get("result")
-                                if isinstance(data.get("content"), (dict, list, str)):
-                                    out = out or data.get("content")
-                                if isinstance(out, str):
-                                    parsed = _parse_jsonish(out)
-                                    out = parsed if parsed is not None else out
+                            elif etype == "session.tool.success":
+                                call_id = str(data.get("id") or "")
+                                tool = tool_names.get(call_id) or "tool"
+                                content = data.get("content")
+                                out: Any = _tool_output_text({"content": content})
+                                parsed = _parse_jsonish(out)
+                                if parsed is not None:
+                                    out = parsed
                                 line_txt = _format_tool_activity(
                                     phase="completed", name=tool, out=out
                                 )
                                 yield {"type": "activity", "line": line_txt}
                                 yield {"type": "status", "status": line_txt}
-                            elif etype in {
-                                "session.tool.failed",
-                                "session.tool.error",
-                            }:
-                                tool = str(
-                                    data.get("tool")
-                                    or data.get("name")
-                                    or data.get("title")
-                                    or "tool"
+                                found = tool_result_artifacts(
+                                    tool, tool_inputs.get(call_id), content
                                 )
-                                err = str(
-                                    data.get("error")
-                                    or data.get("message")
-                                    or "failed"
-                                )
+                                fresh = {
+                                    k: v
+                                    for k, v in found.items()
+                                    if k != "open" and v and live_artifacts.get(k) != v
+                                }
+                                if fresh:
+                                    live_artifacts.update(fresh)
+                                    if has_open_target(live_artifacts):
+                                        yield {
+                                            "type": "artifacts",
+                                            "artifacts": dict(live_artifacts),
+                                        }
+                            elif etype == "session.tool.failed":
+                                call_id = str(data.get("id") or "")
+                                tool = tool_names.get(call_id) or "tool"
+                                err_obj = data.get("error")
+                                if isinstance(err_obj, dict):
+                                    err = str(
+                                        err_obj.get("message")
+                                        or err_obj.get("name")
+                                        or err_obj
+                                    )
+                                else:
+                                    err = str(
+                                        err_obj
+                                        or _tool_output_text(
+                                            {"content": data.get("content")}
+                                        )
+                                        or "failed"
+                                    )
                                 line_txt = _format_tool_activity(
                                     phase="failed", name=tool, error=err
                                 )
                                 yield {"type": "activity", "line": line_txt}
                                 yield {"type": "status", "status": line_txt}
-                            elif etype in {
-                                "session.retry.scheduled",
-                                "provider.rate-limit",
-                                "session.rate-limit",
-                            }:
-                                err = data.get("error") if isinstance(data.get("error"), dict) else {}
-                                msg = str(
-                                    (err or {}).get("message")
-                                    or data.get("message")
-                                    or data.get("error")
-                                    or "Provider rate limit — retrying…"
-                                )
-                                retry_ms = data.get("retryAfterMs") or (err or {}).get(
-                                    "retryAfterMs"
-                                )
-                                wait_hint = (
-                                    f" (retry in {int(retry_ms) / 1000:.0f}s)"
-                                    if retry_ms
-                                    else ""
-                                )
-                                status = f"Rate limited — {msg}{wait_hint}"
-                                yield {"type": "status", "status": status[:240]}
+                            elif etype == "session.retry.scheduled":
+                                err = data.get("error")
+                                if isinstance(err, dict):
+                                    msg = str(
+                                        err.get("message")
+                                        or err.get("name")
+                                        or "provider error"
+                                    )
+                                else:
+                                    msg = str(err or "provider error")
+                                wait_hint = ""
+                                at = data.get("at")
+                                if isinstance(at, (int, float)):
+                                    secs = max(0, int(at / 1000 - time.time()))
+                                    wait_hint = f" (retry in {secs}s)"
+                                attempt_no = data.get("attempt")
+                                if attempt_no:
+                                    wait_hint += f" · attempt {attempt_no}"
+                                yield {
+                                    "type": "status",
+                                    "status": f"Provider error — {msg}{wait_hint}"[:240],
+                                }
                                 yield {
                                     "type": "activity",
-                                    "line": f"provider: rate-limit{wait_hint}",
+                                    "line": f"provider: retry scheduled{wait_hint}",
                                 }
                             elif etype in {
                                 "session.step.started",
@@ -1401,7 +1494,7 @@ async def prompt_session_stream(
                         break
 
                     turn = messages_for_current_turn(messages)
-                    artifacts = extract_artifacts(turn)
+                    artifacts = {**live_artifacts, **extract_artifacts(turn)}
                     if not raw_content.strip():
                         if saw_failure:
                             yield {"type": "error", "error": saw_failure}
