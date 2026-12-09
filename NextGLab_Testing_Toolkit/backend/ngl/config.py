@@ -41,9 +41,13 @@ class Settings(BaseSettings):
 
     agent_backend: Literal["opencode", "legacy"] = "opencode"
     llm_backend: Literal["vllm", "ollama", "openai", "litellm"] = "litellm"
-    llm_api_key: str = ""
+    llm_api_key: str = Field(default="", validation_alias=AliasChoices("LLM_API_KEY", "llm_api_key"))
     litellm_base_url: str = Field(default="", validation_alias=AliasChoices("LITELLM_BASE_URL"))
     litellm_api_key: str = Field(default="", validation_alias=AliasChoices("LITELLM_API_KEY"))
+    gemini_api_key: str = Field(
+        default="",
+        validation_alias=AliasChoices("GEMINI_API_KEY", "GOOGLE_API_KEY"),
+    )
     ollama_url: str = "http://127.0.0.1:11434"
     openai_base_url: str = "https://api.openai.com/v1"
 
@@ -70,7 +74,10 @@ class Settings(BaseSettings):
     genllm_data_dir: Path | None = None
     genllm_faiss_dir: Path | None = None
     genllm_export_dir: Path | None = None
-    litellm_config_path: Path = Field(default=_REPO_ROOT / "config" / "litellm-config.json")
+    litellm_config_path: Path = Field(
+        default=_REPO_ROOT / "config" / "litellm-config.json",
+        validation_alias=AliasChoices("LITELLM_CONFIG_PATH", "NGL_LITELLM_CONFIG"),
+    )
 
     backend_host: str = "0.0.0.0"
     backend_port: int = 8000
@@ -200,6 +207,9 @@ class Settings(BaseSettings):
             llm["api_key"] = self.litellm_api_key
         if self.llm_api_key and not llm.get("api_key"):
             llm["api_key"] = self.llm_api_key
+        # Google AI Studio / Gemini keys (testing preset uses gemini/… models).
+        if self.gemini_api_key and not llm.get("api_key"):
+            llm["api_key"] = self.gemini_api_key
         if self.litellm_base_url and not llm.get("api_base"):
             llm["api_base"] = self.litellm_base_url
         cfg["llm"] = llm

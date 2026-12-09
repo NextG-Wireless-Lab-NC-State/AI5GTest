@@ -1,0 +1,62 @@
+# Testing-mode toolkit overlay. Used only when NGL_TOOLKIT_CONFIG points here
+# (scripts/start_testing.sh). Default lab runs keep using config/toolkit.yaml.
+
+product:
+  name: NextGLab Testing Toolkit (testing)
+  short_name: NextGLab-Test
+  org: NextG Wireless Lab
+
+paths:
+  data_dir: ./data
+  testcases_dir: ./data/testcases
+  logs_dir: ./data/logs
+  exports_dir: ./data/exports
+  runs_dir: ./data/runs
+  faiss_dir: ./data/faiss
+
+sut:
+  enabled: true
+  # Bundled sample stack + protocol JSON captures for library cases.
+  root: ./sut/testing
+  linked: true
+  editable_globs:
+    - '**/*.conf'
+    - '**/*.yaml'
+    - '**/*.yml'
+    - '**/*.json'
+    - '**/*.py'
+    - '**/*.sh'
+    - '**/*.txt'
+  deny_globs:
+    - '**/.env'
+    - '**/secrets/**'
+    - '**/*.pem'
+    - '**/*.key'
+
+llm:
+  model: gemini/gemma-4-26b-a4b-it
+  api_base: ''
+  temperature: 0.2
+  top_p: 0.7
+  max_tokens: 4000
+  device: cpu
+  roles:
+    generator: {}
+    validator: {}
+    agent: {}
+    fixer: {}
+
+gen:
+  hf_repo: prnshv/3gpp_RAG
+  embedding_model: BAAI/bge-large-en-v1.5
+  reranker_model: BAAI/bge-reranker-v2-m3
+  retrieve_k: 100
+  device: cpu
+
+agent:
+  name: nextglab-testing
+  backend: opencode
+  base_url: http://127.0.0.1:4096
+
+dashboard:
+  poll_interval_ms: 5000

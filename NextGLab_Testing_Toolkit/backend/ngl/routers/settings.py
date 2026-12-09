@@ -10,7 +10,7 @@ from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
 
 from ngl.config import get_settings, repo_root
-from ngl.toolkit_config import clear_toolkit_cache, load_toolkit, repo_root as tk_root
+from ngl.toolkit_config import clear_toolkit_cache, load_toolkit, toolkit_yaml_path
 
 router = APIRouter(prefix="/settings", tags=["settings"])
 
@@ -60,7 +60,7 @@ def _config_path() -> Path:
 
 
 def _toolkit_yaml_path() -> Path:
-    return tk_root() / "config" / "toolkit.yaml"
+    return toolkit_yaml_path()
 
 
 def _mask_key(key: Any) -> str | None:
@@ -124,9 +124,17 @@ def read_llm_settings() -> dict[str, Any]:
     return {
         "model": shared,
         "api_base": llm.get("api_base") or settings.litellm_base_url or None,
-        "api_key_set": bool(llm.get("api_key") or settings.litellm_api_key or settings.llm_api_key),
+        "api_key_set": bool(
+            llm.get("api_key")
+            or settings.litellm_api_key
+            or settings.llm_api_key
+            or settings.gemini_api_key
+        ),
         "api_key_masked": _mask_key(
-            llm.get("api_key") or settings.litellm_api_key or settings.llm_api_key
+            llm.get("api_key")
+            or settings.litellm_api_key
+            or settings.llm_api_key
+            or settings.gemini_api_key
         ),
         "temperature": float(llm.get("temperature", 0.2)),
         "top_p": float(llm.get("top_p", 0.7)),

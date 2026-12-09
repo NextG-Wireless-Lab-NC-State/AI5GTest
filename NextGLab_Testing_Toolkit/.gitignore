@@ -29,4 +29,5 @@ workspace/*
 !workspace/README.md
 workspace/.pcap_work/
 config/litellm-config.json
+config/testing/litellm-config.local.json
 

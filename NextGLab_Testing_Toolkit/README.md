@@ -42,6 +42,15 @@ Core Python deps live in `pyproject.toml` (`pip install -e ".[pcap]"`). First Ge
 
 Doctor exits non-zero until Python, Node, PCAP tooling, agent CLI, and config files are in place.
 
+### Testing mode (opt-in)
+
+For a shared API preset (Gemma 4 26B) plus a bundled SUT with sample protocol JSON captures, use **testing mode** instead of `start_stack`. It does not change the default lab start path.
+
+1. Put your Google AI Studio key in `.env` as `GEMINI_API_KEY=…` (gitignored — never commit).
+2. Run `./scripts/start_testing.sh` (or `.\scripts\start_testing.ps1`).
+
+Details: `config/testing/README.md`. The committed preset has **no** API key; only the model / SUT wiring is in git.
+
 ## How to use it
 
 ### 1. Set up once

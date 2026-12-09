@@ -49,6 +49,13 @@ Local notes (America/New_York).
 - **Required** wiring: Agent runtime, LLM gateway, tshark + pyshark, connected SUT, Python, Node
 - `bootstrap` + `doctor` so a clone fails loud if the agent-first loop cannot run
 
+## 2026-12-09 — Opt-in testing mode
+
+- `scripts/start_testing.sh` / `.ps1` — Gemma 4 26B (`gemini/gemma-4-26b-a4b-it`) preset + `sut/testing` captures
+- Committed: `config/testing/*` preset (no secrets), sample SUT JSON captures
+- Local only: `GEMINI_API_KEY` in `.env`; `config/testing/litellm-config.local.json` gitignored
+- Default `start_stack` unchanged; `NGL_TOOLKIT_CONFIG` / `LITELLM_CONFIG_PATH` env overrides for testing
+
 ## 2026-12-08 (evening) — Val→Debug, PCAP analyzer, Files workspace
 
 ### Validate → Debug

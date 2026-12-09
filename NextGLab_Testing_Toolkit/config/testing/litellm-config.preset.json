@@ -1,0 +1,18 @@
+{
+  "llm": {
+    "model": "gemini/gemma-4-26b-a4b-it",
+    "api_key": null,
+    "api_base": null,
+    "temperature": 0.2,
+    "top_p": 0.7,
+    "max_tokens": 4000
+  },
+  "device": "cpu",
+  "roles": {
+    "generator": {},
+    "validator": {},
+    "agent": {},
+    "fixer": {}
+  },
+  "_comment": "Testing API preset (Gemma 4 26B via Google AI Studio). Do not put secrets here — set GEMINI_API_KEY or LITELLM_API_KEY in .env. start_testing copies this to litellm-config.local.json (gitignored)."
+}

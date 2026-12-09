@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
@@ -12,6 +13,21 @@ _REPO_ROOT = Path(__file__).resolve().parents[2]
 
 def repo_root() -> Path:
     return _REPO_ROOT
+
+
+def toolkit_yaml_path() -> Path:
+    """Active toolkit.yaml. Override with NGL_TOOLKIT_CONFIG (testing mode)."""
+    override = (
+        os.environ.get("NGL_TOOLKIT_CONFIG")
+        or os.environ.get("NEXTGLAB_TOOLKIT_CONFIG")
+        or ""
+    ).strip()
+    if override:
+        p = Path(override)
+        if not p.is_absolute():
+            p = (_REPO_ROOT / p).resolve()
+        return p
+    return (_REPO_ROOT / "config" / "toolkit.yaml").resolve()
 
 
 def _deep_merge(base: dict[str, Any], overlay: dict[str, Any]) -> dict[str, Any]:
@@ -44,7 +60,7 @@ def _load_yaml(path: Path) -> dict[str, Any]:
 @lru_cache
 def load_toolkit() -> dict[str, Any]:
     example = _REPO_ROOT / "config" / "toolkit.example.yaml"
-    active = _REPO_ROOT / "config" / "toolkit.yaml"
+    active = toolkit_yaml_path()
     base: dict[str, Any] = {}
     if example.is_file():
         base = _load_yaml(example)
@@ -75,8 +91,8 @@ def sut_config() -> dict[str, Any]:
 
 
 def update_sut_root(root: str, *, enabled: bool | None = None) -> dict[str, Any]:
-    """Persist sut.root (and optional enabled) into config/toolkit.yaml."""
-    active = _REPO_ROOT / "config" / "toolkit.yaml"
+    """Persist sut.root (and optional enabled) into the active toolkit.yaml."""
+    active = toolkit_yaml_path()
     if not active.is_file():
         raise FileNotFoundError(f"Missing {active}")
     try:

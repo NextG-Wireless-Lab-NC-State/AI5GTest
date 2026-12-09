@@ -1,0 +1,20 @@
+# Sample SUT stack for testing mode — safe to remediate.
+
+stack:
+  name: testing-oran
+  interfaces:
+    mac-nr:
+      enabled: true
+      peers: [UE, gNB-DU]
+    f1ap:
+      enabled: true
+      peers: [gNB-DU, gNB-CU-CP]
+    ngap:
+      enabled: true
+      peers: [gNB-CU, AMF]
+    e1ap:
+      enabled: true
+      peers: [gNB-CU-CP, gNB-CU-UP]
+
+message_aliases: {}
+entity_ids: {}
